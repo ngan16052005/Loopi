@@ -1,0 +1,1314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <!-- Top App Bar: Facebook "Bài viết mới" Composer Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutComposerTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="54dp"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/btnBackCreatePost"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:padding="12dp"
+            android:src="@drawable/cs_ic_composer_close"
+            app:tint="@color/fb_text_primary"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Đóng"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/tvCreatePostHeader"
+            style="@style/TextAppearance.Loopi.FormTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="92dp"
+            android:layout_marginEnd="92dp"
+            android:paddingVertical="8dp"
+            android:text="Bài viết mới"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="18sp"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/btnSubmitPost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:minWidth="68dp"
+            android:minHeight="38dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:background="@drawable/bg_fb_composer_next_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="Tiếp"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="14.5sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fb_surface_gray" />
+
+    <!-- Scrollable Composer Canvas + Marketplace Details -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollCreatePost"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/formPostContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:focusableInTouchMode="true">
+
+            <!-- Group Context Banner (shown only when posting into a group) -->
+            <LinearLayout
+                android:id="@+id/cardGroupPostBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_fb_composer_media_tile"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_fb_group_square">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_groups_filled"
+                        app:tint="@color/loopi_primary" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGroupBannerName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:maxLines="1"
+                        android:text="Hội nhóm Loopi"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvGroupApprovalBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="Đăng trực tiếp lên bảng tin nhóm"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Full-Bleed Borderless Facebook Writing Surface -->
+            <LinearLayout
+                android:id="@+id/cardComposeContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="38dp">
+
+                <!-- Author Row (50dp Circular Avatar + Bold 16.5sp Name) -->
+                <LinearLayout
+                    android:id="@+id/cardComposerHeader"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        app:cardBackgroundColor="#DFE3E8"
+                        app:cardCornerRadius="25dp"
+                        app:cardElevation="0dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cs_ic_fb_avatar_silhouette" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivComposerAuthorAvatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Loopi.AccountAvatar" />
+
+                        <TextView
+                            android:id="@+id/tvComposerAuthorInitials"
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:importantForAccessibility="no"
+                            android:text="L"
+                            android:textColor="@color/account_avatar_text"
+                            android:textSize="16sp"
+                            android:visibility="gone" />
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvComposerAuthorName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:maxLines="1"
+                            android:text="Thành viên Loopi"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="16.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvGroupAuthorSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:text="Đăng với tư cách thành viên nhóm"
+                            android:textColor="@color/fb_text_secondary"
+                            android:textSize="12.5sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Horizontal Pill Strip (Category, Price, Location, Condition/Contact) -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="2dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/btnChoosePostType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="9dp"
+                            android:background="@drawable/bg_fb_composer_action_chip"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:drawablePadding="6dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center_vertical"
+                            android:singleLine="true"
+                            android:text="Thanh lý đồ cũ"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipQuickPrice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="9dp"
+                            android:background="@drawable/bg_fb_composer_action_chip"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:drawablePadding="6dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center_vertical"
+                            android:singleLine="true"
+                            android:text="Giá / Giao dịch"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipQuickLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="9dp"
+                            android:background="@drawable/bg_fb_composer_action_chip"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:drawablePadding="6dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center_vertical"
+                            android:singleLine="true"
+                            android:text="Vị trí"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipQuickStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:minHeight="40dp"
+                            android:paddingHorizontal="14dp"
+                            android:paddingVertical="9dp"
+                            android:background="@drawable/bg_fb_composer_action_chip"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:drawablePadding="6dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center_vertical"
+                            android:singleLine="true"
+                            android:text="Tình trạng / Liên hệ"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/tvGroupComposerPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:paddingHorizontal="16dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Chia sẻ món đồ cần pass, tìm đồ hoặc trao đổi cùng thành viên trong nhóm."
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12.5sp"
+                    android:visibility="gone" />
+
+                <!-- Borderless Title & "Bạn đang nghĩ gì?" Writing Canvas -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:paddingHorizontal="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvPostTitleLabel"
+                        style="@style/Widget.Loopi.FormLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/etPostTitle"
+                        android:text="Tiêu đề bài đăng *"
+                        android:visibility="gone" />
+
+                    <EditText
+                        android:id="@+id/etPostTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapSentences"
+                        android:maxLength="90"
+                        android:minHeight="42dp"
+                        android:nextFocusForward="@id/etPostDesc"
+                        android:paddingHorizontal="0dp"
+                        android:paddingVertical="8dp"
+                        android:singleLine="true"
+                        android:textColor="@color/fb_text_primary"
+                        android:textColorHint="#8A8D91"
+                        android:textSize="16.5sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:id="@+id/dividerPostTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/fb_surface_gray" />
+
+                    <TextView
+                        android:id="@+id/tvErrorTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="Vui lòng nhập tiêu đề bài đăng (tối thiểu 6 ký tự)"
+                        android:textColor="#D93025"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvDescSectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:labelFor="@id/etPostDesc"
+                        android:text="@string/post_description_label"
+                        android:visibility="gone" />
+
+                    <EditText
+                        android:id="@+id/etPostDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@null"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="top|start"
+                        android:hint="Bạn đang nghĩ gì?"
+                        android:importantForAutofill="no"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:lineSpacingExtra="4dp"
+                        android:maxLength="2000"
+                        android:minHeight="376dp"
+                        android:nextFocusForward="@id/etPostPrice"
+                        android:paddingHorizontal="0dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="8dp"
+                        android:textColor="@color/fb_text_primary"
+                        android:textColorHint="@color/fb_text_secondary"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/tvDescCharCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="0 / 2000"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="11.5sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvErrorDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="Vui lòng mô tả ít nhất 10 ký tự để mọi người hiểu rõ hơn."
+                        android:textColor="#D93025"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Sleek Photo Attachment & Preview Area (visible above bottom tray) -->
+                <FrameLayout
+                    android:id="@+id/cardPickImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_fb_composer_media_tile"
+                    android:clickable="true"
+                    android:contentDescription="Chọn hoặc thay ảnh bài đăng, tối đa 5 ảnh"
+                    android:focusable="true"
+                    android:minHeight="52dp"
+                    android:minWidth="48dp">
+
+                    <LinearLayout
+                        android:id="@+id/layoutPhotoEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="52dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <FrameLayout
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:background="@drawable/bg_fb_icon_circle_blue">
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_camera_chat"
+                                app:tint="@color/loopi_primary" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvEmptyPhotoTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/be_vietnam_pro"
+                                android:maxLines="1"
+                                android:text="Thêm ảnh món đồ"
+                                android:textColor="@color/fb_text_primary"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvPhotoSectionHint"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/be_vietnam_pro"
+                                android:maxLines="1"
+                                android:text="@string/post_photo_format_limit"
+                                android:textColor="@color/fb_text_secondary"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btnPickFromDevice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip_soft_blue_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:minHeight="34dp"
+                            android:minWidth="48dp"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:text="Chọn ảnh"
+                            android:textColor="@color/loopi_primary"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnSelectSamplePhoto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@android:color/transparent"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center"
+                            android:minHeight="48dp"
+                            android:minWidth="48dp"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="10dp"
+                            android:text="Dùng ảnh mẫu"
+                            android:textColor="@color/loopi_forest"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardPostPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="188dp"
+                        android:visibility="gone"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp">
+
+                        <ImageView
+                            android:id="@+id/ivPostPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Ảnh đầu tiên của bài đăng"
+                            android:scaleType="centerCrop" />
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/tvPhotoCountBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_margin="10dp"
+                        android:background="@drawable/bg_status_tag_pill"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="center"
+                        android:minHeight="28dp"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="5dp"
+                        android:text=""
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/btnChangeSamplePhoto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|end"
+                        android:layout_margin="10dp"
+                        android:background="@drawable/bg_circle_white_shadow"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="center"
+                        android:minHeight="48dp"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp"
+                        android:text="Ảnh mẫu"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/scrollPostPhotoThumbnails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="16dp"
+                    android:fillViewport="false"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/layoutPostPhotoThumbnails"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/tvPostPhotosHint"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/post_photos_hint"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddPostPhotos"
+                    style="@style/Widget.Loopi.SecondaryButton"
+                    app:cornerRadius="10dp"
+                    app:strokeColor="@color/loopi_divider"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/post_photos_add"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Facebook Section Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:background="@color/fb_surface_gray" />
+
+            <!-- Marketplace Details: Room Status, Price & Location -->
+            <LinearLayout
+                android:id="@+id/cardComposeMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Chi tiết bài đăng"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Cập nhật giá và khu vực để người quan tâm dễ tìm thấy tin của bạn."
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12.5sp" />
+
+                <LinearLayout
+                    android:id="@+id/layoutRoomStatusChoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:text="Trạng thái phòng *"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/chipRoomAvailable"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_chip_selected_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:minHeight="44dp"
+                            android:minWidth="48dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="Còn phòng"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipRoomShared"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_chip_unselected_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:minHeight="44dp"
+                            android:minWidth="48dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="Tìm ở ghép"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Price -->
+                <TextView
+                    android:id="@+id/tvPriceLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:labelFor="@id/etPostPrice"
+                    android:text="Giá bán thanh lý (VNĐ) *"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etPostPrice"
+                    style="@style/Widget.Loopi.FormInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_fb_form_input_error"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLength="40"
+                    android:minHeight="48dp"
+                    android:nextFocusForward="@id/etPostLocation"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/fb_text_primary"
+                    android:textColorHint="@color/fb_text_secondary"
+                    android:textSize="14.5sp" />
+
+                <TextView
+                    android:id="@+id/tvErrorPrice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Vui lòng nhập mức giá hợp lệ"
+                    android:textColor="#D93025"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <!-- Location -->
+                <TextView
+                    android:id="@+id/tvLocationLabel"
+                    style="@style/Widget.Loopi.FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="0dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:labelFor="@id/etPostLocation"
+                    android:text="Khu vực giao dịch *"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/layoutPostLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:addStatesFromChildren="true"
+                    android:background="@drawable/bg_fb_form_input_error"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="8dp">
+
+                    <EditText
+                        android:id="@+id/etPostLocation"
+                        style="@style/Widget.Loopi.FormInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints="name"
+                        android:background="@null"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:imeOptions="actionNext"
+                        android:inputType="textCapWords"
+                        android:minHeight="48dp"
+                        android:nextFocusForward="@id/etContactName"
+                        android:paddingHorizontal="0dp"
+                        android:paddingVertical="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/fb_text_primary"
+                        android:textColorHint="@color/fb_text_secondary"
+                        android:textSize="14.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnQuickPickCity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_soft_blue_pill"
+                        android:clickable="true"
+                        android:contentDescription="Chọn nhanh tỉnh hoặc thành phố"
+                        android:drawablePadding="4dp"
+                        android:focusable="true"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center"
+                        android:minHeight="36dp"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="6dp"
+                        android:text="Chọn TP"
+                        android:textColor="@color/loopi_primary"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_location_pin"
+                        app:drawableTint="@color/loopi_primary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvErrorLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Vui lòng nhập khu vực giao dịch / địa chỉ"
+                    android:textColor="#D93025"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:background="@color/fb_surface_gray" />
+
+            <!-- Contact Details Section -->
+            <LinearLayout
+                android:id="@+id/cardComposeContact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="18dp"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Thông tin liên hệ"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/Widget.Loopi.FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="0dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:labelFor="@id/etContactName"
+                    android:text="Tên người liên hệ *"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etContactName"
+                    style="@style/Widget.Loopi.FormInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="name"
+                    android:background="@drawable/bg_fb_form_input_error"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:imeOptions="actionNext"
+                    android:inputType="textPersonName"
+                    android:maxLength="60"
+                    android:minHeight="48dp"
+                    android:nextFocusForward="@id/etContactPhone"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/fb_text_primary"
+                    android:textColorHint="@color/fb_text_secondary"
+                    android:textSize="14.5sp" />
+
+                <TextView
+                    android:id="@+id/tvErrorContactName"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="Vui lòng nhập tên người liên hệ."
+                    android:textColor="#D93025"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    style="@style/Widget.Loopi.FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="0dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:labelFor="@id/etContactPhone"
+                    android:text="Số điện thoại / Zalo liên hệ *"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etContactPhone"
+                    style="@style/Widget.Loopi.FormInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:autofillHints="phone"
+                    android:background="@drawable/bg_fb_form_input_error"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:imeOptions="actionDone"
+                    android:inputType="phone"
+                    android:maxLength="18"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/fb_text_primary"
+                    android:textColorHint="@color/fb_text_secondary"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvErrorPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Số điện thoại không hợp lệ (cần từ 9 đến 11 chữ số)"
+                    android:textColor="#D93025"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:text="Bản nháp được lưu tự động."
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Docked 2-Row Facebook Composer Tray -->
+    <LinearLayout
+        android:id="@+id/layoutComposerBottomTray"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/fb_surface_gray" />
+
+        <!-- Upload Progress Status (visible during photo import / cloud publish) -->
+        <LinearLayout
+            android:id="@+id/layoutPostUploadProgress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/progressPostUpload"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="10dp"
+                android:importantForAccessibility="no"
+                android:indeterminateTint="@color/loopi_primary" />
+
+            <TextView
+                android:id="@+id/tvPostUploadStatus"
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/fb_text_primary" />
+        </LinearLayout>
+
+        <!-- Row 1: Horizontal Rectangular Media / Action Tiles -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Tile 1: Thư viện -->
+                <LinearLayout
+                    android:id="@+id/tileComposerGallery"
+                    android:layout_width="90dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_fb_composer_media_tile"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_composer_gallery"
+                        app:tint="@color/fb_text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:maxLines="1"
+                        android:text="Thư viện"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Tile 2: Chuyên mục -->
+                <LinearLayout
+                    android:id="@+id/tileComposerCategory"
+                    android:layout_width="90dp"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_fb_composer_media_tile"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_composer_tag"
+                        app:tint="@color/fb_text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:maxLines="1"
+                        android:text="Chuyên mục"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Tile 3: Vị trí -->
+                <LinearLayout
+                    android:id="@+id/tileComposerLocation"
+                    android:layout_width="90dp"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_fb_composer_media_tile"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_composer_pin"
+                        app:tint="@color/fb_text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:maxLines="1"
+                        android:text="Vị trí"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Tile 4: Chi tiết tin -->
+                <LinearLayout
+                    android:id="@+id/tileComposerDetails"
+                    android:layout_width="90dp"
+                    android:layout_height="64dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_fb_composer_media_tile"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_composer_feeling"
+                        app:tint="@color/fb_text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:maxLines="1"
+                        android:text="Chi tiết tin"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/fb_circle_btn" />
+
+        <!-- Row 2: Bottom Audience & Draft Pill Bar -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnChoosePostTarget"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="200dp"
+                    android:minHeight="38dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp"
+                    android:background="@drawable/bg_fb_composer_bottom_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:drawablePadding="6dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center_vertical"
+                    android:singleLine="true"
+                    android:text="Công khai"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnBottomCategoryPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="38dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp"
+                    android:background="@drawable/bg_fb_composer_bottom_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:drawablePadding="6dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center_vertical"
+                    android:singleLine="true"
+                    android:text="Đồ cũ"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnClearDraft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="38dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp"
+                    android:background="@drawable/bg_fb_composer_bottom_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:drawablePadding="5dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center_vertical"
+                    android:singleLine="true"
+                    android:text="Xóa nháp"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+</LinearLayout>

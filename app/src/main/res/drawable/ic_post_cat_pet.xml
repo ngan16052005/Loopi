@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Soft Neutral Lilac Background -->
+    <path
+        android:fillColor="#F4F3F8"
+        android:pathData="M0,0h200v200h-200z" />
+
+    <path
+        android:fillColor="#E8E5F2"
+        android:pathData="M100,20a80,80 0 1,0 0.1,0z" />
+
+    <!-- Cat Ears -->
+    <!-- Left Ear Outer & Inner -->
+    <path
+        android:fillColor="#8E9AA8"
+        android:pathData="M52,70 L72,30 L90,65 Z" />
+    <path
+        android:fillColor="#F8B4C0"
+        android:pathData="M58,68 L72,40 L84,65 Z" />
+
+    <!-- Right Ear Outer & Inner -->
+    <path
+        android:fillColor="#8E9AA8"
+        android:pathData="M148,70 L128,30 L110,65 Z" />
+    <path
+        android:fillColor="#F8B4C0"
+        android:pathData="M142,68 L128,40 L116,65 Z" />
+
+    <!-- Cat Head (British Shorthair Round Cheeks) -->
+    <path
+        android:fillColor="#A2AFBD"
+        android:pathData="M54,92 C46,115 55,138 80,146 C93,150 107,150 120,146 C145,138 154,115 146,92 C140,68 118,60 100,60 C82,60 60,68 54,92 Z" />
+
+    <!-- Big Amber/Copper Cat Eyes -->
+    <path
+        android:fillColor="#FFB703"
+        android:pathData="M72,96 a10,12 0 1,0 0.1,0z" />
+    <path
+        android:fillColor="#212529"
+        android:pathData="M73,96 a5,9 0 1,0 0.1,0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M75,93 a2.5,2.5 0 1,0 0,5 a2.5,2.5 0 1,0 0,-5 z" />
+
+    <path
+        android:fillColor="#FFB703"
+        android:pathData="M128,96 a10,12 0 1,0 0.1,0z" />
+    <path
+        android:fillColor="#212529"
+        android:pathData="M127,96 a5,9 0 1,0 0.1,0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M129,93 a2.5,2.5 0 1,0 0,5 a2.5,2.5 0 1,0 0,-5 z" />
+
+    <!-- Cute Pink Nose & Mouth -->
+    <path
+        android:fillColor="#F8B4C0"
+        android:pathData="M96,114 h8 l-4,5 z" />
+    <path
+        android:strokeColor="#5C6773"
+        android:strokeWidth="2"
+        android:pathData="M100,119 v5 C95,127 92,125 90,123 M100,124 C105,127 108,125 110,123" />
+
+    <!-- Whiskers -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M48,112 L75,116 M45,120 L75,120 M50,128 L76,124 M152,112 L125,116 M155,120 L125,120 M150,128 L124,124" />
+
+    <!-- Cat Body -->
+    <path
+        android:fillColor="#8E9AA8"
+        android:pathData="M70,146 C60,160 55,178 50,200 h100 C145,178 140,160 130,146 Z" />
+
+    <!-- Red Collar with Gold Bell -->
+    <path
+        android:fillColor="#E63946"
+        android:pathData="M70,144 C80,154 120,154 130,144 L132,150 C120,162 80,162 68,150 Z" />
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M100,157 a6,6 0 1,0 0.1,0z" />
+    <path
+        android:fillColor="#B7860B"
+        android:pathData="M98,159 a2,2 0 1,0 0.1,0z" />
+</vector>

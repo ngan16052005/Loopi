@@ -1,0 +1,1048 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    function isOwner(data) {
+      return signedIn() && data.sellerUid == request.auth.uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && (request.auth.token.get('admin', false) == true
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    function recentAuthentication() {
+      return signedIn()
+        && request.auth.token.get('auth_time', null) is int
+        && request.auth.token.auth_time > 0
+        && request.auth.token.auth_time * 1000 <= request.time.toMillis()
+        && request.time.toMillis() - request.auth.token.auth_time * 1000 <= 300000;
+    }
+
+    function deletionStarted(uid) {
+      return exists(/databases/$(database)/documents/accountDeletions/$(uid));
+    }
+
+    // Write freezes also inspect the after-state: a batch cannot create a
+    // deletion marker and new personal data at the same time.
+    function deletionStartedAfter(uid) {
+      return existsAfter(/databases/$(database)/documents/accountDeletions/$(uid));
+    }
+
+    function deletingOwnAccount(uid) {
+      return signedIn() && request.auth.uid == uid
+        && deletionStarted(uid) && recentAuthentication();
+    }
+
+    match /accountDeletions/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, update, delete: if false;
+      allow create: if signedIn() && request.auth.uid == uid
+        && recentAuthentication()
+        && request.resource.data.keys().hasAll(['status', 'startedAt', 'schemaVersion'])
+        && request.resource.data.keys().hasOnly(['status', 'startedAt', 'schemaVersion'])
+        && request.resource.data.status == 'DELETING'
+        && request.resource.data.startedAt == request.time
+        && request.resource.data.schemaVersion is int
+        && request.resource.data.schemaVersion == 1;
+    }
+
+    // The Worker verifies a project/UID/tombstone-bound HMAC before using this
+    // opaque bounded-scan checkpoint. Rules never grant privileges from it.
+    match /accountDeletionJobs/{uid} {
+      allow get: if deletingOwnAccount(uid);
+      allow list, delete: if false;
+      allow create, update: if deletingOwnAccount(uid)
+        && request.resource.data.keys().hasAll(['payload', 'receipt'])
+        && request.resource.data.keys().hasOnly(['payload', 'receipt'])
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 12000
+        && request.resource.data.receipt is string
+        && request.resource.data.receipt.matches('[0-9a-f]{64}');
+    }
+
+    function validLegacyImagePaths(paths, uid, listingId) {
+      let fbRegex = 'listing-images/' + uid + '/' + listingId + '/[0-9a-f]{64}\\.jpg';
+      return paths.size() <= 5
+        && uid.matches('[A-Za-z0-9_-]{1,128}')
+        && listingId.matches('[A-Za-z0-9_-]{1,128}')
+        && paths.toSet().size() == paths.size()
+        && (paths.size() < 1 || (paths[0] is string && paths[0].matches(fbRegex)))
+        && (paths.size() < 2 || (paths[1] is string && paths[1].matches(fbRegex)))
+        && (paths.size() < 3 || (paths[2] is string && paths[2].matches(fbRegex)))
+        && (paths.size() < 4 || (paths[3] is string && paths[3].matches(fbRegex)))
+        && (paths.size() < 5 || (paths[4] is string && paths[4].matches(fbRegex)));
+    }
+
+    function validLegacyPhotoList(data, listingId) {
+      return !('imagePaths' in data)
+        || ('photos' in data
+          ? data.imagePaths is list && data.imagePaths.size() == 0
+          : data.imagePaths is list
+            && (data.imagePaths.size() == 0 || validLegacyImagePaths(data.imagePaths, data.sellerUid, listingId)));
+    }
+
+    function validPhotoAsset(data, assetKey) {
+      return data.keys().hasAll([
+          'ownerUid', 'listingId', 'hash', 'publicId', 'version', 'assetId', 'state', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'listingId', 'hash', 'publicId', 'version', 'assetId', 'state', 'createdAt'
+        ])
+        && data.ownerUid is string
+        && data.ownerUid.matches('[A-Za-z0-9_-]{1,128}')
+        && data.listingId is string
+        && data.listingId.matches('[A-Za-z0-9_-]{1,128}')
+        && data.hash is string
+        && data.hash.matches('[0-9a-f]{64}')
+        && data.version is int
+        && data.version > 0
+        && data.version <= 9007199254740991
+        && assetKey == data.ownerUid + '~' + data.listingId + '~' + data.hash + '~' + string(data.version)
+        && data.assetId is string
+        && data.assetId.matches('[A-Za-z0-9_-]{1,128}')
+        && data.publicId is string
+        && data.publicId == 'loopi/campusshare-bfa0b/listing-images/' + data.ownerUid
+          + '/' + data.listingId + '/' + data.hash
+        && data.state in ['PENDING', 'ACTIVE', 'RETIRED', 'DELETED']
+        && data.createdAt is timestamp;
+    }
+
+    function validPhotoUploadLease(data, leaseKey) {
+      return data.keys().hasAll([
+          'ownerUid', 'listingId', 'hash', 'publicId', 'createdAt',
+          'expiresAt', 'attemptId', 'state', 'receipt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'listingId', 'hash', 'publicId', 'createdAt',
+          'expiresAt', 'attemptId', 'state', 'receipt'
+        ])
+        && data.ownerUid is string
+        && data.ownerUid.matches('[A-Za-z0-9_-]{1,128}')
+        && data.listingId is string
+        && data.listingId.matches('[A-Za-z0-9_-]{1,128}')
+        && data.hash is string && data.hash.matches('[0-9a-f]{64}')
+        && data.attemptId is string && data.attemptId.matches('[0-9a-f]{32}')
+        && leaseKey == data.ownerUid + '~' + data.attemptId
+        && data.publicId == 'loopi/campusshare-bfa0b/listing-images/' + data.ownerUid
+          + '/' + data.listingId + '/' + data.hash
+        && data.createdAt == request.time
+        && data.expiresAt is timestamp
+        && data.expiresAt > request.time
+        && data.expiresAt <= request.time + duration.value(90, 's')
+        && data.state == 'PENDING'
+        && data.receipt == '';
+    }
+
+    // Every provider upload has its own immutable reservation. A Worker-signed
+    // receipt resolves that exact attempt; account cleanup verifies the HMAC.
+    match /photoUploadLeases/{leaseKey} {
+      allow get: if signedIn()
+        && ((resource == null
+            && request.auth.uid.matches('[A-Za-z0-9_-]{1,128}')
+            && leaseKey.matches(request.auth.uid + '~[0-9a-f]{32}'))
+          || (resource != null && resource.data.ownerUid == request.auth.uid));
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && !deletionStartedAfter(request.auth.uid)
+        && validPhotoUploadLease(request.resource.data, leaseKey);
+      allow update: if signedIn() && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'receipt'])
+        && request.resource.data.state == 'RESOLVED'
+        && request.resource.data.receipt is string
+        && request.resource.data.receipt.matches('[0-9a-f]{64}')
+        && (resource.data.state == 'PENDING'
+          || (resource.data.state == 'RESOLVED'
+            && request.resource.data.receipt == resource.data.receipt));
+      allow delete: if false;
+    }
+
+    function photoAssetAfter(photo) {
+      let key = photo.publicId.replace('^loopi/campusshare-bfa0b/listing-images/', '').replace('/', '~')
+        + '~' + string(photo.version);
+      return getAfter(/databases/$(database)/documents/photoAssets/$(key));
+    }
+
+    function cloudPhotoCanStay(photo, previousPhotos) {
+      let asset = photoAssetAfter(photo);
+      // Only an exact reference already present on this listing may lack a registry row.
+      return asset == null
+        ? photo in previousPhotos && photo.version > 0 && photo.version <= 9007199254740991
+        : asset.data.state == 'ACTIVE';
+    }
+
+    function validListingPhoto(photo, fbRegex, cloudRegex, previousPhotos) {
+      return (photo.provider == 'cloudinary'
+          ? photo.size() == 4
+            && photo.cloudName == 'py4nfxxx'
+            && photo.publicId.matches(cloudRegex)
+            && photo.version is int
+            && cloudPhotoCanStay(photo, previousPhotos)
+          : (photo.provider == 'firebase'
+            && photo.size() == 2
+            && photo.path.matches(fbRegex)));
+    }
+
+    function validProviderPhotoItems(photos, uid, listingId, previousPhotos) {
+      let fbRegex = 'listing-images/' + uid + '/' + listingId + '/[0-9a-f]{64}\\.jpg';
+      let cloudRegex = 'loopi/campusshare-bfa0b/listing-images/' + uid + '/' + listingId + '/[0-9a-f]{64}';
+      let count = photos.size();
+      return count <= 5
+        && uid.matches('[A-Za-z0-9_-]{1,128}')
+        && listingId.matches('[A-Za-z0-9_-]{1,128}')
+        && photos.toSet().size() == count
+        && (count < 1 || validListingPhoto(photos[0], fbRegex, cloudRegex, previousPhotos))
+        && (count < 2 || validListingPhoto(photos[1], fbRegex, cloudRegex, previousPhotos))
+        && (count < 3 || validListingPhoto(photos[2], fbRegex, cloudRegex, previousPhotos))
+        && (count < 4 || validListingPhoto(photos[3], fbRegex, cloudRegex, previousPhotos))
+        && (count < 5 || validListingPhoto(photos[4], fbRegex, cloudRegex, previousPhotos));
+    }
+
+    function validProviderPhotos(data, listingId, previousPhotos) {
+      return !('photos' in data)
+        || (data.photos is list
+          && validProviderPhotoItems(data.photos, data.sellerUid, listingId, previousPhotos));
+    }
+
+    function assetListingUses(data) {
+      let listing = getAfter(/databases/$(database)/documents/listings/$(data.listingId));
+      return listing != null
+        && {
+          'provider': 'cloudinary', 'cloudName': 'py4nfxxx',
+          'publicId': data.publicId, 'version': data.version
+        } in listing.data.get('photos', []);
+    }
+
+    function validPhotoAssetUpdate(before, after) {
+      let state = after.state;
+      let deleting = deletionStarted(before.ownerUid);
+      return signedIn() && before.ownerUid == request.auth.uid
+        && after.diff(before).affectedKeys().hasOnly(['state'])
+        && (state == 'ACTIVE'
+          ? !deletionStartedAfter(before.ownerUid)
+            && before.state == 'PENDING' && assetListingUses(after)
+          : state == 'RETIRED'
+            ? (!deleting || recentAuthentication())
+              && (before.state == 'ACTIVE' ? true
+                : before.state == 'PENDING'
+                  && (deleting || before.createdAt <= request.time - duration.value(7, 'd')))
+              && !assetListingUses(after)
+            : state == 'DELETED' && before.state == 'RETIRED'
+              && (!deleting || recentAuthentication()) && !assetListingUses(after));
+    }
+
+    function validListingScalars(data) {
+      return data.sellerName is string
+        && data.sellerName.size() <= 80
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 120
+        && data.description is string
+        && data.description.size() <= 2000
+        && data.priceAmount is int
+        && data.priceAmount >= 0
+        && data.priceAmount <= 100000000000
+        && data.priceText is string
+        && data.priceText.size() <= 40
+        && data.location is string
+        && data.location.size() > 0
+        && data.location.size() <= 160
+        && data.status in ['ACTIVE', 'SOLD']
+        && data.get('postType', 'DO_CU') in ['DO_CU', 'TRAO_DOI', 'THAT_LAC', 'NHAT_DUOC', 'NHA_TRO', 'TANG_DO']
+        && (data.get('subStatus', '') is string && data.get('subStatus', '').size() <= 40)
+        && (data.get('groupId', '') is string
+          && (data.get('groupId', '') == ''
+            || (data.get('groupId', '').matches('[A-Za-z0-9_-]{1,128}')
+              && exists(/databases/$(database)/documents/groups/$(data.groupId)))))
+        && (data.get('groupName', '') is string && data.get('groupName', '').size() <= 100)
+        && (data.get('groupApprovalStatus', 'APPROVED') in ['APPROVED', 'PENDING', 'REJECTED'])
+        && (data.get('commentsLocked', false) is bool)
+        && (data.get('likeCount', 0) is int && data.get('likeCount', 0) >= 0)
+        && (data.get('commentCount', 0) is int && data.get('commentCount', 0) >= 0)
+        && (data.get('moderationStatus', 'APPROVED') in ['APPROVED', 'PENDING_REVIEW'])
+        && (data.get('moderationReason', '') is string && data.get('moderationReason', '').size() <= 200)
+        && (data.get('reportCount', 0) is int && data.get('reportCount', 0) >= 0);
+    }
+
+    function validListing(data, listingId) {
+      return data.keys().hasAll([
+          'sellerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'sellerUid', 'sellerName', 'title', 'description', 'priceAmount',
+          'priceText', 'location', 'status', 'createdAt', 'updatedAt',
+          'imagePaths', 'photos', 'postType', 'subStatus',
+          'groupId', 'groupName', 'groupApprovalStatus', 'commentsLocked',
+          'likeCount', 'commentCount',
+          'moderationStatus', 'moderationReason', 'reportCount'
+        ])
+        && data.sellerUid is string
+        && data.sellerUid.size() > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.get('groupApprovalStatus', 'APPROVED') in ['APPROVED', 'PENDING']
+        && data.get('likeCount', 0) == 0
+        && data.get('commentCount', 0) == 0
+        && data.get('reportCount', 0) == 0
+        && validListingScalars(data)
+        && validLegacyPhotoList(data, listingId)
+        && validProviderPhotos(data, listingId, []);
+    }
+
+    function isGroupOwner(groupId) {
+      return signedIn()
+        && groupId is string
+        && groupId.size() > 0
+        && exists(/databases/$(database)/documents/groups/$(groupId))
+        && get(/databases/$(database)/documents/groups/$(groupId)).data.creatorUid == request.auth.uid;
+    }
+
+    function isListingOwnerOrGroupAdmin(listingId) {
+      return signedIn()
+        && !deletionStartedAfter(request.auth.uid)
+        && exists(/databases/$(database)/documents/listings/$(listingId))
+        && (get(/databases/$(database)/documents/listings/$(listingId)).data.sellerUid == request.auth.uid
+          || isGroupOwner(get(/databases/$(database)/documents/listings/$(listingId)).data.get('groupId', '')));
+    }
+
+    function validListingUpdate(newData, oldData, listingId) {
+      let diffKeys = newData.diff(oldData).affectedKeys();
+      return isOwner(oldData)
+        && oldData.status != 'REMOVED'
+        && !deletionStartedAfter(oldData.sellerUid)
+        && newData.sellerUid == oldData.sellerUid
+        && newData.createdAt == oldData.createdAt
+        && newData.updatedAt == request.time
+        && diffKeys.hasOnly([
+          'sellerName', 'title', 'description', 'priceAmount', 'priceText',
+          'location', 'status', 'updatedAt', 'imagePaths', 'photos',
+          'postType', 'subStatus', 'groupId', 'groupName', 'groupApprovalStatus',
+          'commentsLocked', 'moderationStatus', 'moderationReason'
+        ])
+        && (oldData.get('moderationStatus', 'APPROVED') == 'APPROVED'
+          || newData.get('moderationStatus', 'APPROVED') == oldData.get('moderationStatus', 'APPROVED'))
+        && (oldData.get('groupApprovalStatus', 'APPROVED') == 'APPROVED'
+          || newData.get('groupId', '') == ''
+          || isGroupOwner(newData.get('groupId', ''))
+          || newData.get('groupApprovalStatus', 'APPROVED') == oldData.get('groupApprovalStatus', 'APPROVED'))
+        && (diffKeys.hasOnly(['photos', 'imagePaths', 'updatedAt']) || validListingScalars(newData))
+        && (!diffKeys.hasAny(['imagePaths', 'photos']) || validLegacyPhotoList(newData, listingId))
+        && (!diffKeys.hasAll(['photos']) || validProviderPhotos(newData, listingId, oldData.get('photos', [])));
+    }
+
+    function validSocialListingCounterUpdate(newData, oldData, listingId) {
+      let diffKeys = newData.diff(oldData).affectedKeys();
+      let uid = request.auth.uid;
+      let likeBefore = exists(/databases/$(database)/documents/listings/$(listingId)/likes/$(uid));
+      let likeAfter = existsAfter(/databases/$(database)/documents/listings/$(listingId)/likes/$(uid));
+      return signedIn()
+        && !deletionStartedAfter(uid)
+        && oldData.status == 'ACTIVE'
+        && ((diffKeys.hasOnly(['likeCount'])
+            && ((!likeBefore && likeAfter && newData.likeCount == oldData.get('likeCount', 0) + 1)
+              || (likeBefore && !likeAfter
+                && newData.likeCount == oldData.get('likeCount', 0) - 1
+                && newData.likeCount >= 0)))
+          || (diffKeys.hasOnly(['commentCount'])
+            && newData.commentCount is int
+            && newData.commentCount >= 0
+            && (newData.commentCount == oldData.get('commentCount', 0) + 1
+              || newData.commentCount == oldData.get('commentCount', 0) - 1)));
+    }
+
+    function validAdminListingModeration(newData, oldData) {
+      let diffKeys = newData.diff(oldData).affectedKeys();
+      return isAdmin()
+        && diffKeys.hasOnly(['status', 'moderationStatus', 'moderationReason', 'updatedAt'])
+        && diffKeys.hasAll(['updatedAt'])
+        && newData.status in ['ACTIVE', 'REMOVED']
+        && newData.get('moderationStatus', 'APPROVED') in ['APPROVED', 'PENDING_REVIEW']
+        && (newData.get('moderationReason', '') is string && newData.get('moderationReason', '').size() <= 200)
+        && newData.updatedAt == request.time;
+    }
+
+    function validCommunityReportQuarantineUpdate(newData, oldData, listingId) {
+      let uid = request.auth.uid;
+      let reportId = 'LISTING_' + listingId + '_' + uid;
+      let rPath = /databases/$(database)/documents/moderationReports/$(reportId);
+      let diffKeys = newData.diff(oldData).affectedKeys();
+      let nextCount = oldData.get('reportCount', 0) + 1;
+      return signedIn()
+        && !deletionStartedAfter(uid)
+        && oldData.sellerUid != uid
+        && oldData.status == 'ACTIVE'
+        && diffKeys.hasOnly(['reportCount', 'moderationStatus', 'moderationReason', 'updatedAt'])
+        && newData.updatedAt == request.time
+        && newData.reportCount == nextCount
+        && !exists(rPath)
+        && existsAfter(rPath)
+        && (nextCount >= 3
+          ? (newData.get('moderationStatus', 'APPROVED') == 'PENDING_REVIEW'
+            && newData.get('moderationReason', '') is string
+            && newData.get('moderationReason', '').size() > 0
+            && newData.get('moderationReason', '').size() <= 200)
+          : (newData.get('moderationStatus', 'APPROVED') == oldData.get('moderationStatus', 'APPROVED')
+            && newData.get('moderationReason', '') == oldData.get('moderationReason', '')));
+    }
+
+    function validGroupAdminListingModeration(newData, oldData) {
+      return oldData.get('groupId', '') != ''
+        && isGroupOwner(oldData.get('groupId', ''))
+        && oldData.status != 'REMOVED'
+        && newData.diff(oldData).affectedKeys().hasOnly(['groupApprovalStatus', 'updatedAt'])
+        && newData.get('groupApprovalStatus', 'APPROVED') in ['APPROVED', 'REJECTED']
+        && newData.updatedAt == request.time;
+    }
+
+    function validCommentLockUpdate(newData, oldData) {
+      return signedIn()
+        && !deletionStartedAfter(request.auth.uid)
+        && oldData.status != 'REMOVED'
+        && (isOwner(oldData)
+          || (oldData.get('groupId', '') != '' && isGroupOwner(oldData.get('groupId', ''))))
+        && newData.diff(oldData).affectedKeys().hasOnly(['commentsLocked', 'updatedAt'])
+        && newData.commentsLocked is bool
+        && newData.updatedAt == request.time;
+    }
+
+    function ownsProfile(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validProfile(data) {
+      return data.keys().hasAll([
+          'displayName', 'contactEmail', 'phone', 'address', 'city',
+          'revision', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'displayName', 'contactEmail', 'phone', 'address', 'city',
+          'revision', 'createdAt', 'updatedAt'
+        ])
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 80
+        && !data.displayName.matches('\\s*')
+        && data.contactEmail is string
+        && data.contactEmail.size() <= 254
+        && (data.contactEmail == ''
+          || data.contactEmail.matches('[^\\s@]+@[^\\s@]+\\.[^\\s@]+'))
+        && data.phone is string
+        && data.phone.size() <= 32
+        && (data.phone == '' || data.phone.matches('[0-9]{9,11}'))
+        && data.address is string
+        && data.address.size() <= 300
+        && data.city is string
+        && data.city.size() <= 160
+        && data.revision is int
+        && data.revision >= 1
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Contact details are private. Public seller identity stays on listings.
+    match /userProfiles/{uid} {
+      allow get: if ownsProfile(uid);
+      allow list: if false;
+      // Delete does not require a complete/parseable profile model.
+      allow delete: if deletingOwnAccount(uid);
+
+      allow create: if ownsProfile(uid)
+        && !deletionStartedAfter(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.revision == 1
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if ownsProfile(uid)
+        && !deletionStartedAfter(uid)
+        && validProfile(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function validPublicAvatar(url) {
+      return url is string
+        && url.size() <= 96000
+        && (url == ''
+          || url.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')
+          || url.matches('^https://(res\\.cloudinary\\.com|firebasestorage\\.googleapis\\.com)/.*'));
+    }
+
+    function validPublicProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'avatarUrl', 'ratingSum', 'ratingCount', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'avatarUrl', 'ratingSum', 'ratingCount', 'updatedAt'
+        ])
+        && data.uid == uid
+        && data.displayName is string
+        && data.displayName.size() > 0
+        && data.displayName.size() <= 80
+        && !data.displayName.matches('\\s*')
+        && validPublicAvatar(data.avatarUrl)
+        && data.ratingSum is int
+        && data.ratingSum >= 0
+        && data.ratingCount is int
+        && data.ratingCount >= 0
+        && data.updatedAt == request.time;
+    }
+
+    function validPublicProfileRatingWrite(newData, oldData, uid) {
+      let rPath = /databases/$(database)/documents/publicProfiles/$(uid)/ratings/$(request.auth.uid);
+      let hadRating = exists(rPath);
+      return signedIn()
+        && request.auth.uid != uid
+        && !deletionStartedAfter(request.auth.uid)
+        && newData.diff(oldData).affectedKeys().hasOnly(['ratingSum', 'ratingCount', 'updatedAt'])
+        && newData.updatedAt == request.time
+        && existsAfter(rPath)
+        && (hadRating
+          ? (newData.ratingCount == oldData.ratingCount
+            && newData.ratingSum == oldData.ratingSum - get(rPath).data.score + getAfter(rPath).data.score)
+          : (newData.ratingCount == oldData.ratingCount + 1
+            && newData.ratingSum == oldData.ratingSum + getAfter(rPath).data.score));
+    }
+
+    match /publicProfiles/{uid} {
+      allow get, list: if true;
+      allow delete: if deletingOwnAccount(uid) || (signedIn() && request.auth.uid == uid);
+
+      allow create: if signedIn()
+        && !deletionStartedAfter(request.auth.uid)
+        && validPublicProfile(request.resource.data, uid)
+        && ((request.auth.uid == uid
+            && request.resource.data.ratingSum == 0
+            && request.resource.data.ratingCount == 0)
+          || (request.auth.uid != uid
+            && request.resource.data.avatarUrl == ''
+            && existsAfter(/databases/$(database)/documents/publicProfiles/$(uid)/ratings/$(request.auth.uid))
+            && request.resource.data.ratingCount == 1
+            && request.resource.data.ratingSum == getAfter(/databases/$(database)/documents/publicProfiles/$(uid)/ratings/$(request.auth.uid)).data.score));
+
+      allow update: if (signedIn()
+          && request.auth.uid == uid
+          && !deletionStartedAfter(uid)
+          && validPublicProfile(request.resource.data, uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'avatarUrl', 'updatedAt']))
+        || (validPublicProfile(request.resource.data, uid)
+          && validPublicProfileRatingWrite(request.resource.data, resource.data, uid));
+
+      match /ratings/{raterUid} {
+        allow get, list: if true;
+        allow create, update: if signedIn()
+          && request.auth.uid == raterUid
+          && request.auth.uid != uid
+          && !deletionStartedAfter(raterUid)
+          && request.resource.data.keys().hasAll(['raterUid', 'raterName', 'score', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['raterUid', 'raterName', 'score', 'updatedAt'])
+          && request.resource.data.raterUid == raterUid
+          && request.resource.data.raterName is string
+          && request.resource.data.raterName.size() > 0
+          && request.resource.data.raterName.size() <= 80
+          && request.resource.data.score is int
+          && request.resource.data.score >= 1
+          && request.resource.data.score <= 5
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if false;
+      }
+    }
+
+
+    match /photoAssets/{assetKey} {
+      allow get: if signedIn()
+        && ((resource == null
+              && request.auth.uid.matches('[A-Za-z0-9_-]{1,128}')
+              && assetKey.matches(request.auth.uid + '~[A-Za-z0-9_-]{1,128}~[0-9a-f]{64}~[1-9][0-9]{0,15}'))
+          || (resource != null && resource.data.ownerUid == request.auth.uid));
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow delete: if deletingOwnAccount(resource.data.ownerUid)
+        && resource.data.state == 'DELETED' && !assetListingUses(resource.data);
+
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && !deletionStartedAfter(request.auth.uid)
+        && validPhotoAsset(request.resource.data, assetKey)
+        && request.resource.data.state == 'PENDING'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if validPhotoAssetUpdate(resource.data, request.resource.data);
+    }
+
+    match /listings/{listingId} {
+      // A signed-in client may check that a stable ID is unused before creating it.
+      allow get: if (signedIn()
+          && !exists(/databases/$(database)/documents/listings/$(listingId)))
+        || resource.data.status == 'ACTIVE'
+        || isOwner(resource.data)
+        || isAdmin();
+
+      allow list: if resource.data.status == 'ACTIVE' || isOwner(resource.data) || isAdmin();
+
+      allow create: if signedIn()
+        && request.resource.data.sellerUid == request.auth.uid
+        && !deletionStartedAfter(request.auth.uid)
+        && request.resource.data.status == 'ACTIVE'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && validListing(request.resource.data, listingId);
+
+      allow update: if validListingUpdate(request.resource.data, resource.data, listingId)
+        || validAdminListingModeration(request.resource.data, resource.data)
+        || validGroupAdminListingModeration(request.resource.data, resource.data)
+        || validCommentLockUpdate(request.resource.data, resource.data)
+        || validSocialListingCounterUpdate(request.resource.data, resource.data, listingId)
+        || validCommunityReportQuarantineUpdate(request.resource.data, resource.data, listingId);
+
+      // The app retires removed assets atomically, but Rules do not require that
+      // reverse lookup: 5-old/5-new swaps otherwise exceed the 1000-expression
+      // quota. Safety is enforced in both directions at the actual boundary:
+      // attached photos must be ACTIVE; an asset can retire only when unreferenced.
+      // A custom client may leave an ACTIVE orphan, which the Worker never deletes.
+      allow delete: if isOwner(resource.data)
+        && (!deletionStarted(resource.data.sellerUid) || recentAuthentication());
+
+      match /likes/{uid} {
+        allow get, list: if true;
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && !deletionStartedAfter(uid)
+          && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.createdAt == request.time;
+        allow delete: if signedIn() && request.auth.uid == uid;
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow get, list: if true;
+        allow create: if signedIn()
+          && !deletionStartedAfter(request.auth.uid)
+          && (!exists(/databases/$(database)/documents/listings/$(listingId))
+            || get(/databases/$(database)/documents/listings/$(listingId)).data.get('commentsLocked', false) == false)
+          && commentId.matches('[A-Za-z0-9_-]{1,128}')
+          && request.resource.data.keys().hasAll(['authorUid', 'authorName', 'text', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['authorUid', 'authorName', 'text', 'createdAt'])
+          && request.resource.data.authorUid == request.auth.uid
+          && validChatName(request.resource.data.authorName)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && !request.resource.data.text.matches('\\s*')
+          && request.resource.data.createdAt == request.time;
+        allow delete: if signedIn()
+          && (resource.data.authorUid == request.auth.uid
+            || isAdmin()
+            || isListingOwnerOrGroupAdmin(listingId));
+        allow update: if false;
+      }
+    }
+
+    function isChatParticipant(data) {
+      return signedIn() && request.auth.uid in data.participants;
+    }
+
+    function chatAllowsNormalWrites(data) {
+      return !data.get('buyerDeleted', false)
+        && !data.get('sellerDeleted', false)
+        && !deletionStartedAfter(data.buyerUid)
+        && !deletionStartedAfter(data.sellerUid);
+    }
+
+    function validOwnChatScrub(before, after) {
+      let buyer = request.auth.uid == before.buyerUid;
+      return isChatParticipant(before)
+        && deletingOwnAccount(request.auth.uid)
+        && (buyer || request.auth.uid == before.sellerUid)
+        && after.participants == before.participants.removeAll([request.auth.uid])
+        && after.lastMessage == ''
+        && after.lastSenderUid == ''
+        && after.lastMessageId == ''
+        && after.updatedAt == request.time
+        && (buyer
+          ? after.diff(before).affectedKeys().hasOnly([
+              'buyerName', 'buyerDeleted', 'participants',
+              'lastMessage', 'lastSenderUid', 'lastMessageId', 'updatedAt'
+            ])
+            && after.buyerName == 'Tài khoản đã xóa'
+            && after.buyerDeleted == true
+          : after.diff(before).affectedKeys().hasOnly([
+              'sellerName', 'sellerDeleted', 'participants', 'listingTitle',
+              'listingPrice', 'listingPhotoUrl', 'lastMessage',
+              'lastSenderUid', 'lastMessageId', 'updatedAt'
+            ])
+            && after.sellerName == 'Tài khoản đã xóa'
+            && after.sellerDeleted == true
+            && after.listingTitle == 'Tin đăng đã xóa'
+            && after.listingPrice == ''
+            && after.listingPhotoUrl == '');
+    }
+
+    function validChatName(value) {
+      return value is string && value.size() > 0 && value.size() <= 80
+        && !value.matches('\\s*');
+    }
+
+    function validChatText(value) {
+      return value is string && value.size() > 0 && value.size() <= 1000
+        && !value.matches('\\s*');
+    }
+
+    function chatSellerName(listing) {
+      let name = listing.get('sellerName', '');
+      return name is string && name.trim().size() > 0 ? name.trim() : 'Người bán';
+    }
+
+    function validChatPhotoUrl(url, listing) {
+      let photos = listing.get('photos', []);
+      return url == ''
+        || (photos is list && photos.size() > 0
+          && photos[0].provider == 'cloudinary'
+          && photos[0].cloudName == 'py4nfxxx'
+          && photos[0].version is int && photos[0].version > 0
+          && photos[0].publicId is string
+          && url == 'https://res.cloudinary.com/py4nfxxx/image/upload/v'
+            + string(photos[0].version) + '/' + photos[0].publicId + '.jpg');
+    }
+
+    function validChatRoomCreate(data, roomId) {
+      let listing = get(/databases/$(database)/documents/listings/$(data.listingId));
+      return data.keys().hasAll([
+          'buyerUid', 'buyerName', 'sellerUid', 'sellerName', 'participants',
+          'listingId', 'listingTitle', 'listingPrice', 'listingPhotoUrl',
+          'postType', 'lastMessage', 'lastSenderUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'buyerUid', 'buyerName', 'sellerUid', 'sellerName', 'participants',
+          'listingId', 'listingTitle', 'listingPrice', 'listingPhotoUrl',
+          'postType', 'lastMessage', 'lastSenderUid', 'lastMessageId',
+          'createdAt', 'updatedAt', 'buyerDeleted', 'sellerDeleted'
+        ])
+        && chatAllowsNormalWrites(data)
+        && data.buyerUid == request.auth.uid
+        && data.buyerUid is string
+        && data.buyerUid.matches('[A-Za-z0-9_-]{1,128}')
+        && data.sellerUid is string
+        && data.sellerUid.matches('[A-Za-z0-9_-]{1,128}')
+        && data.buyerUid != data.sellerUid
+        && data.participants == [data.buyerUid, data.sellerUid]
+        && validChatName(data.buyerName)
+        && validChatName(data.sellerName)
+        && data.listingId is string
+        && data.listingId.matches('[A-Za-z0-9_-]{1,128}')
+        && roomId == data.listingId + '_' + data.buyerUid
+        && data.listingTitle is string
+        && data.listingTitle.size() > 0
+        && data.listingTitle.size() <= 120
+        && !data.listingTitle.matches('\\s*')
+        && data.listingPrice is string && data.listingPrice.size() <= 64
+        && data.listingPhotoUrl is string && data.listingPhotoUrl.size() <= 2048
+        && data.postType in ['DO_CU', 'TRAO_DOI', 'THAT_LAC', 'NHAT_DUOC', 'NHA_TRO', 'TANG_DO']
+        && listing != null
+        && listing.data.status == 'ACTIVE'
+        && listing.data.sellerUid == data.sellerUid
+        && data.sellerName == chatSellerName(listing.data)
+        && validChatPhotoUrl(data.listingPhotoUrl, listing.data)
+        && listing.data.title == data.listingTitle
+        && listing.data.get('priceText', '') == data.listingPrice
+        && listing.data.get('postType', 'DO_CU') == data.postType
+        && data.lastMessage == ''
+        && data.lastSenderUid == ''
+        && data.get('lastMessageId', '') == ''
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function chatSummaryMatchesMessage(summary, message) {
+      return message != null
+        && message.data.senderUid == request.auth.uid
+        && message.data.text == summary.lastMessage
+        && message.data.sentAt == request.time;
+    }
+
+    function validChatSummaryUpdate(before, after, roomId) {
+      let messageId = after.get('lastMessageId', '');
+      return isChatParticipant(before)
+        && chatAllowsNormalWrites(before)
+        && after.diff(before).affectedKeys().hasOnly([
+          'lastMessage', 'lastSenderUid', 'lastMessageId', 'updatedAt'
+        ])
+        && messageId is string
+        && messageId.matches('[A-Za-z0-9_-]{1,128}')
+        && validChatText(after.lastMessage)
+        && after.lastSenderUid == request.auth.uid
+        && after.updatedAt == request.time
+        // A summary must refer to a newly created message in this same batch.
+        && !exists(/databases/$(database)/documents/chatRooms/$(roomId)/messages/$(messageId))
+        && chatSummaryMatchesMessage(after,
+          getAfter(/databases/$(database)/documents/chatRooms/$(roomId)/messages/$(messageId)));
+    }
+
+    function validChatMessageCreate(data, roomId, messageId) {
+      let room = get(/databases/$(database)/documents/chatRooms/$(roomId));
+      let roomAfter = getAfter(/databases/$(database)/documents/chatRooms/$(roomId));
+      return data.keys().hasAll(['senderUid', 'senderName', 'text', 'sentAt'])
+        && data.keys().hasOnly(['senderUid', 'senderName', 'text', 'sentAt'])
+        && messageId.matches('[A-Za-z0-9_-]{1,128}')
+        && room != null && isChatParticipant(room.data)
+        && chatAllowsNormalWrites(room.data)
+        && data.senderUid == request.auth.uid
+        && validChatName(data.senderName)
+        && data.senderName == (request.auth.uid == room.data.buyerUid
+          ? room.data.buyerName : room.data.sellerName)
+        && validChatText(data.text)
+        && data.sentAt == request.time
+        // Creating the message and advancing its parent summary are inseparable.
+        && roomAfter != null
+        && roomAfter.data.lastMessageId == messageId
+        && roomAfter.data.lastMessage == data.text
+        && roomAfter.data.lastSenderUid == data.senderUid
+        && roomAfter.data.updatedAt == request.time;
+    }
+
+    match /chatRooms/{roomId} {
+      // Only the prospective buyer may probe their own deterministic absent ID.
+      allow get: if (signedIn() && resource == null
+          && request.auth.uid.matches('[A-Za-z0-9_-]{1,128}')
+          && roomId.matches('[A-Za-z0-9_-]{1,128}_' + request.auth.uid))
+        || (resource != null && isChatParticipant(resource.data));
+      allow list: if isChatParticipant(resource.data);
+      allow create: if signedIn() && validChatRoomCreate(request.resource.data, roomId);
+      allow update: if signedIn()
+        && (validChatSummaryUpdate(resource.data, request.resource.data, roomId)
+          || validOwnChatScrub(resource.data, request.resource.data));
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get, list: if signedIn()
+          && isChatParticipant(get(/databases/$(database)/documents/chatRooms/$(roomId)).data);
+        allow create: if signedIn()
+          && validChatMessageCreate(request.resource.data, roomId, messageId);
+        allow update: if false;
+        allow delete: if signedIn()
+          && deletingOwnAccount(request.auth.uid)
+          && resource.data.senderUid == request.auth.uid
+          && isChatParticipant(get(/databases/$(database)/documents/chatRooms/$(roomId)).data);
+      }
+    }
+
+    function validModerationReportCreate(data, reportId) {
+      let listing = get(/databases/$(database)/documents/listings/$(data.listingId));
+      return data.keys().hasAll([
+          'targetType', 'targetId', 'listingId', 'listingTitle',
+          'sellerUid', 'sellerName', 'reporterUid', 'reason',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'targetType', 'targetId', 'listingId', 'listingTitle',
+          'sellerUid', 'sellerName', 'reporterUid', 'reason',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && !deletionStartedAfter(request.auth.uid)
+        && data.reporterUid == request.auth.uid
+        && data.reporterUid.matches('[A-Za-z0-9_-]{1,128}')
+        && data.targetType in ['LISTING', 'CHAT_ROOM']
+        && data.targetId is string
+        && data.targetId.matches('[A-Za-z0-9_-]{1,260}')
+        && reportId == data.targetType + '_' + data.targetId + '_' + request.auth.uid
+        && data.listingId is string
+        && data.listingId.matches('[A-Za-z0-9_-]{1,128}')
+        && listing != null
+        && listing.data.sellerUid == data.sellerUid
+        && data.sellerUid != request.auth.uid
+        && data.listingTitle is string
+        && data.listingTitle.size() > 0
+        && data.listingTitle.size() <= 160
+        && data.sellerName is string
+        && data.sellerName.size() <= 80
+        && data.reason is string
+        && data.reason.size() > 0
+        && data.reason.size() <= 200
+        && data.status == 'OPEN'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function validModerationReportUpdate(before, after) {
+      return isAdmin()
+        && after.diff(before).affectedKeys().hasOnly([
+          'status', 'resolvedBy', 'resolutionAction', 'updatedAt'
+        ])
+        && after.status in ['RESOLVED', 'DISMISSED', 'OPEN']
+        && after.resolvedBy == request.auth.uid
+        && after.resolutionAction in ['REMOVED_LISTING', 'DISMISSED', 'REOPENED']
+        && after.updatedAt == request.time;
+    }
+
+    match /moderationReports/{reportId} {
+      allow get: if isAdmin()
+        || (signedIn()
+          && ((resource == null
+              && request.auth.uid.matches('[A-Za-z0-9_-]{1,128}')
+              && reportId.matches('(LISTING|CHAT_ROOM)_[A-Za-z0-9_-]{1,260}_' + request.auth.uid))
+            || (resource != null && resource.data.reporterUid == request.auth.uid)));
+      allow list: if isAdmin();
+      allow create: if signedIn() && validModerationReportCreate(request.resource.data, reportId);
+      allow update: if validModerationReportUpdate(resource.data, request.resource.data);
+      allow delete: if false;
+    }
+
+    function validGroupScalars(data) {
+      return data.name is string
+        && data.name.size() >= 4
+        && data.name.size() <= 100
+        && !data.name.matches('\\s*')
+        && data.description is string
+        && data.description.size() > 0
+        && data.description.size() <= 600
+        && data.topicTag is string
+        && data.topicTag.size() > 0
+        && data.topicTag.size() <= 60
+        && data.locationScope is string
+        && data.locationScope.size() > 0
+        && data.locationScope.size() <= 80
+        && data.creatorName is string
+        && data.creatorName.size() > 0
+        && data.creatorName.size() <= 80
+        && (data.get('requireMemberApproval', false) is bool)
+        && (data.get('requirePostApproval', false) is bool);
+    }
+
+    function validGroupCreate(data, groupId) {
+      let uid = request.auth.uid;
+      return data.keys().hasAll([
+          'name', 'description', 'topicTag', 'locationScope',
+          'creatorUid', 'creatorName', 'memberCount', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'description', 'topicTag', 'locationScope',
+          'creatorUid', 'creatorName', 'memberCount', 'status',
+          'requireMemberApproval', 'requirePostApproval',
+          'createdAt', 'updatedAt'
+        ])
+        && !deletionStartedAfter(uid)
+        && groupId.matches('[A-Za-z0-9_-]{1,128}')
+        && data.creatorUid == uid
+        && data.memberCount == 1
+        && data.status == 'ACTIVE'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time
+        && validGroupScalars(data)
+        && existsAfter(/databases/$(database)/documents/groups/$(groupId)/members/$(uid));
+    }
+
+    function validGroupMembershipCounterUpdate(newData, oldData, groupId) {
+      let uid = request.auth.uid;
+      let memberBefore = exists(/databases/$(database)/documents/groups/$(groupId)/members/$(uid));
+      let memberAfter = existsAfter(/databases/$(database)/documents/groups/$(groupId)/members/$(uid));
+      return signedIn()
+        && !deletionStartedAfter(uid)
+        && oldData.status == 'ACTIVE'
+        && newData.diff(oldData).affectedKeys().hasOnly(['memberCount', 'updatedAt'])
+        && newData.updatedAt == request.time
+        && ((!memberBefore && memberAfter
+            && getAfter(/databases/$(database)/documents/groups/$(groupId)/members/$(uid)).data.get('status', 'ACTIVE') == 'ACTIVE'
+            && newData.memberCount == oldData.memberCount + 1)
+          || (memberBefore && !memberAfter
+            && get(/databases/$(database)/documents/groups/$(groupId)/members/$(uid)).data.get('status', 'ACTIVE') == 'ACTIVE'
+            && newData.memberCount == oldData.memberCount - 1
+            && newData.memberCount >= 0));
+    }
+
+    function validGroupOwnerOrAdminUpdate(newData, oldData, groupId) {
+      let diffKeys = newData.diff(oldData).affectedKeys();
+      return (signedIn()
+          && oldData.creatorUid == request.auth.uid
+          && oldData.status == 'ACTIVE'
+          && newData.updatedAt == request.time
+          && ((diffKeys.hasOnly([
+              'name', 'description', 'topicTag', 'locationScope',
+              'requireMemberApproval', 'requirePostApproval', 'updatedAt'
+            ]) && validGroupScalars(newData))
+            || (diffKeys.hasOnly(['status', 'updatedAt']) && newData.status == 'REMOVED')
+            || (diffKeys.hasOnly(['memberCount', 'updatedAt'])
+              && newData.memberCount is int
+              && newData.memberCount >= 1
+              && (newData.memberCount == oldData.memberCount + 1
+                || newData.memberCount == oldData.memberCount - 1))
+            || (diffKeys.hasOnly(['creatorUid', 'creatorName', 'updatedAt'])
+              && newData.creatorUid is string
+              && newData.creatorUid != oldData.creatorUid
+              && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(newData.creatorUid))
+              && get(/databases/$(database)/documents/groups/$(groupId)/members/$(newData.creatorUid)).data.get('status', 'ACTIVE') == 'ACTIVE'
+              && newData.creatorName is string
+              && newData.creatorName.size() > 0
+              && newData.creatorName.size() <= 80)))
+        || (isAdmin()
+          && diffKeys.hasOnly(['status', 'updatedAt'])
+          && newData.status in ['ACTIVE', 'REMOVED']
+          && newData.updatedAt == request.time);
+    }
+
+    match /groups/{groupId} {
+      allow get, list: if resource == null || resource.data.status == 'ACTIVE' || isAdmin();
+      allow create: if signedIn() && validGroupCreate(request.resource.data, groupId);
+      allow update: if validGroupMembershipCounterUpdate(request.resource.data, resource.data, groupId)
+        || validGroupOwnerOrAdminUpdate(request.resource.data, resource.data, groupId);
+      allow delete: if false;
+
+      match /members/{uid} {
+        allow get, list: if true;
+        allow create: if signedIn()
+          && request.auth.uid == uid
+          && !deletionStartedAfter(uid)
+          && request.resource.data.keys().hasAll(['uid', 'displayName', 'role', 'joinedAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'displayName', 'role', 'joinedAt', 'status'])
+          && request.resource.data.uid == uid
+          && validChatName(request.resource.data.displayName)
+          && request.resource.data.role in ['OWNER', 'MEMBER']
+          && request.resource.data.get('status', 'ACTIVE') in ['ACTIVE', 'PENDING']
+          && (uid == getAfter(/databases/$(database)/documents/groups/$(groupId)).data.creatorUid
+            ? (request.resource.data.role == 'OWNER'
+              && request.resource.data.get('status', 'ACTIVE') == 'ACTIVE')
+            : (request.resource.data.role == 'MEMBER'
+              && (getAfter(/databases/$(database)/documents/groups/$(groupId)).data.get('requireMemberApproval', false) == true
+                ? request.resource.data.get('status', 'ACTIVE') == 'PENDING'
+                : request.resource.data.get('status', 'ACTIVE') == 'ACTIVE')))
+          && request.resource.data.joinedAt == request.time;
+        allow update: if isGroupOwner(groupId)
+          && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+              && resource.data.get('status', 'ACTIVE') == 'PENDING'
+              && request.resource.data.status == 'ACTIVE')
+            || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+              && request.resource.data.role in ['OWNER', 'MEMBER']));
+        allow delete: if signedIn()
+          && (request.auth.uid == uid || isAdmin() || (isGroupOwner(groupId) && uid != request.auth.uid));
+      }
+    }
+
+    // Unused legacy collections are quarantined, including all descendants.
+    // Data is retained; no mobile client receives legacy access by guessing an owner.
+    match /users/{legacyPath=**} {
+      allow read, write: if false;
+    }
+    match /posts/{legacyPath=**} {
+      allow read, write: if false;
+    }
+    match /conversations/{legacyPath=**} {
+      allow read, write: if false;
+    }
+    match /notifications/{legacyPath=**} {
+      allow read, write: if false;
+    }
+    match /reviews/{legacyPath=**} {
+      allow read, write: if false;
+    }
+  }
+}

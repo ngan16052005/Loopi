@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inbox_guest_notice">Hội thoại mẫu trên thiết bị trong chế độ khách.</string>
+    <color name="loopi_inbox_background">#F8FAFC</color>
+    <color name="loopi_inbox_divider">#E2E8F0</color>
+    <color name="loopi_inbox_avatar_background">#F1D9BD</color>
+    <color name="loopi_inbox_avatar_text">#76593A</color>
+    <color name="loopi_inbox_avatar_green">#DBEAFE</color>
+    <color name="loopi_inbox_avatar_green_text">#1D4ED8</color>
+    <color name="loopi_inbox_safety_background">#EFF6FF</color>
+    <string name="inbox_title">Tin nhắn</string>
+    <string name="inbox_back">Quay lại</string>
+    <string name="inbox_search_hint">Tìm cuộc trò chuyện</string>
+    <string name="inbox_clear_search">Xóa từ khóa tìm kiếm</string>
+    <string name="inbox_all">Tất cả</string>
+    <string name="inbox_unread">Chưa đọc</string>
+    <plurals name="inbox_unread_summary">
+        <item quantity="one">Chưa đọc, %1$d cuộc trò chuyện</item>
+        <item quantity="other">Chưa đọc, %1$d cuộc trò chuyện</item>
+    </plurals>
+    <string name="inbox_filter_button">Lọc</string>
+    <string name="inbox_filter_options">Lọc hội thoại</string>
+    <string name="inbox_filter_active">Lọc hội thoại, %1$s</string>
+    <string name="chat_listing_location">Khu vực: %1$s</string>
+    <string name="inbox_all_types">Tất cả loại tin</string>
+    <string name="inbox_type_secondhand">Đồ cũ</string>
+    <string name="inbox_type_lostfound">Thất lạc</string>
+    <string name="inbox_type_rooms">Phòng trọ</string>
+    <string name="inbox_type_giveaway">Tặng 0đ</string>
+    <string name="inbox_clear_type">Bỏ lọc</string>
+    <plurals name="inbox_results">
+        <item quantity="one">%1$d cuộc trò chuyện</item>
+        <item quantity="other">%1$d cuộc trò chuyện</item>
+    </plurals>
+    <plurals name="inbox_results_unread">
+        <item quantity="one">%1$d cuộc trò chuyện chưa đọc</item>
+        <item quantity="other">%1$d cuộc trò chuyện chưa đọc</item>
+    </plurals>
+    <string name="inbox_filtered_results">%1$s · %2$s</string>
+    <string name="inbox_empty_title">Chưa có cuộc trò chuyện</string>
+    <string name="inbox_empty_body">Chọn Nhắn tin trong bài đăng để hỏi đồ cũ, phòng trọ hoặc báo tin đồ thất lạc.</string>
+    <string name="inbox_no_results_title">Chưa thấy cuộc trò chuyện phù hợp</string>
+    <string name="inbox_no_results_body">Thử từ khóa khác hoặc xem lại tất cả cuộc trò chuyện của bạn.</string>
+    <string name="inbox_no_unread_title">Bạn đã đọc hết tin nhắn</string>
+    <string name="inbox_no_unread_body">Các cuộc trò chuyện của bạn vẫn nằm trong mục Tất cả.</string>
+    <string name="inbox_reset">Xóa bộ lọc</string>
+    <string name="inbox_show_all">Xem tất cả hội thoại</string>
+    <string name="inbox_safety_hint">Giữ trao đổi trên Loopi để xem lại bài đăng &amp; lịch hẹn; không chuyển khoản đặt cọc hoặc tiền chuộc trước khi gặp trực tiếp.</string>
+    <string name="inbox_draft">Nháp: %1$s</string>
+    <string name="inbox_message_sent">Bạn: %1$s</string>
+    <plurals name="inbox_row_unread">
+        <item quantity="one">%1$d tin nhắn chưa đọc.</item>
+        <item quantity="other">%1$d tin nhắn chưa đọc.</item>
+    </plurals>
+    <style name="ShapeAppearanceOverlay.Loopi.InboxThumbnail" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">6dp</item>
+    </style>
+    <style name="Widget.Loopi.InboxFilterOption" parent="TextAppearance.Loopi.Body">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:background">@drawable/bg_inbox_filter_option</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

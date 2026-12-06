@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/fb_circle_btn" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_selected="false">
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/fb_circle_btn" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_pressed="true">
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/loopi_primary_pressed" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/loopi_primary" />
+            </shape>
+        </inset>
+    </item>
+</selector>

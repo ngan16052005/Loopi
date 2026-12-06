@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="csGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="45%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <filter id="csShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0f441d" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="512" height="512" rx="120" fill="url(#csGradient)"/>
+
+  <!-- CampusShare Symbol: C + S + Loop + Leaf -->
+  <g filter="url(#csShadow)">
+    <!-- Intertwined C & Infinity Loop ribbon -->
+    <path d="M 340 185
+             C 320 150 280 135 235 135
+             C 170 135 130 185 130 256
+             C 130 327 170 377 235 377
+             C 290 377 335 345 350 295
+             C 365 245 330 205 285 205
+             C 245 205 215 235 215 270
+             C 215 295 232 312 255 312
+             C 278 312 295 295 295 272"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="46"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Green Sprout Leaf atop the C arc -->
+    <g transform="translate(345, 155) rotate(20)">
+      <path d="M 0 45 C -8 18 10 -12 50 -26 C 50 18 35 45 0 45 Z" fill="#15803D"/>
+      <path d="M 5 38 C 2 18 16 0 44 -16 C 40 6 28 28 5 38 Z" fill="#86EFAC" opacity="0.6"/>
+      <path d="M 0 45 Q 22 20 44 -18" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </g>
+</svg>

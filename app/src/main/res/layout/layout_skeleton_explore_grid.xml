@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_surface_gray"
+    android:orientation="vertical"
+    android:paddingHorizontal="11dp"
+    android:paddingTop="5dp"
+    android:visibility="gone">
+
+    <!-- Row 1 (2 columns matching item_post_card 12dp MaterialCardView) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E4E6EB"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="146dp"
+                    android:background="@color/fb_circle_btn" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/loopi_space_3">
+
+                    <View
+                        android:layout_width="86dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <View
+                        android:layout_width="108dp"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_skeleton_circle" />
+
+                        <View
+                            android:layout_width="86dp"
+                            android:layout_height="10dp"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_skeleton_pill" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="56dp"
+                        android:layout_height="9dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E4E6EB"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="146dp"
+                    android:background="@color/fb_circle_btn" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/loopi_space_3">
+
+                    <View
+                        android:layout_width="96dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <View
+                        android:layout_width="92dp"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_skeleton_circle" />
+
+                        <View
+                            android:layout_width="78dp"
+                            android:layout_height="10dp"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_skeleton_pill" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="50dp"
+                        android:layout_height="9dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- Row 2 (2 columns) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E4E6EB"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="146dp"
+                    android:background="@color/fb_circle_btn" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/loopi_space_3">
+
+                    <View
+                        android:layout_width="80dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <View
+                        android:layout_width="112dp"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_skeleton_circle" />
+
+                        <View
+                            android:layout_width="90dp"
+                            android:layout_height="10dp"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_skeleton_pill" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="60dp"
+                        android:layout_height="9dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E4E6EB"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="146dp"
+                    android:background="@color/fb_circle_btn" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/loopi_space_3">
+
+                    <View
+                        android:layout_width="76dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <View
+                        android:layout_width="98dp"
+                        android:layout_height="11dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_rect" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_skeleton_circle" />
+
+                        <View
+                            android:layout_width="82dp"
+                            android:layout_height="10dp"
+                            android:layout_marginStart="5dp"
+                            android:background="@drawable/bg_skeleton_pill" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="52dp"
+                        android:layout_height="9dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_skeleton_pill" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</LinearLayout>

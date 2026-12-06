@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_fb_sheet_surface"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_fb_sheet_handle"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvPostActionsHeader"
+                style="@style/TextAppearance.Loopi.FormTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Tùy chọn bài viết"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="18sp" />
+
+            <ImageView
+                android:id="@+id/btnClosePostActions"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_margin="5dp"
+                android:background="@drawable/bg_fb_icon_circle"
+                android:clickable="true"
+                android:contentDescription="Đóng tùy chọn bài viết"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="11dp"
+                android:src="@drawable/cs_ic_close"
+                app:tint="@color/fb_text_primary" />
+        </LinearLayout>
+
+        <!-- Primary Actions Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_fb_sheet_card"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/btnPostActionSave"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    android:id="@+id/ivPostActionSaveIcon"
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_bookmark" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        android:id="@+id/tvPostActionSaveTitle"
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Lưu bài viết" />
+
+                    <TextView
+                        android:id="@+id/tvPostActionSaveHint"
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Xem lại sau trong danh sách Tin đã lưu" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionShare"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_share" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Chia sẻ bài viết" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Gửi tin đăng này cho bạn bè" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionProfile"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_user" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        android:id="@+id/tvPostActionProfileTitle"
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Xem trang cá nhân" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Xem bài viết khác và uy tín người đăng" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/dividerPostActionGroup"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionGroup"
+                style="@style/Widget.Loopi.FormActionRow"
+                android:visibility="gone">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_groups" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        android:id="@+id/tvPostActionGroupTitle"
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Vào hội nhóm" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Xem thêm bài đăng trong nhóm này" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionMap"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_location_pin" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Mở vị trí trên bản đồ" />
+
+                    <TextView
+                        android:id="@+id/tvPostActionMapHint"
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Xem khu vực giao dịch" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/dividerPostActionEdit"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionEdit"
+                style="@style/Widget.Loopi.FormActionRow"
+                android:visibility="gone">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_account_edit" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Chỉnh sửa bài viết" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Cập nhật ảnh, giá và mô tả" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/dividerPostModeration"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:background="@android:color/transparent"
+            android:importantForAccessibility="no" />
+
+        <!-- Moderation Card -->
+        <LinearLayout
+            android:id="@+id/cardPostModeration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_fb_sheet_card"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/btnPostActionHide"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_account_moderation" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Ẩn bài viết" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Ẩn tin này khỏi bảng tin &amp; gợi ý của bạn" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/dividerPostActionBlock"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionBlock"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_close" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        android:id="@+id/tvPostActionBlockTitle"
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Chặn người đăng" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Không hiển thị bài đăng và tin nhắn từ tài khoản này" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/dividerPostActionReport"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="66dp"
+                android:layout_marginEnd="14dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:id="@+id/btnPostActionReport"
+                style="@style/Widget.Loopi.FormActionRow">
+
+                <ImageView
+                    style="@style/Widget.Loopi.FormActionIcon"
+                    android:background="@drawable/bg_fb_icon_circle_danger"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_inbox_shield"
+                    app:tint="@color/loopi_form_error" />
+
+                <LinearLayout style="@style/Widget.Loopi.FormActionCopy">
+
+                    <TextView
+                        android:id="@+id/tvPostActionReportTitle"
+                        style="@style/TextAppearance.Loopi.FormActionTitle"
+                        android:text="Báo cáo bài đăng"
+                        android:textColor="@color/loopi_form_error" />
+
+                    <TextView
+                        android:id="@+id/tvPostActionReportHint"
+                        style="@style/TextAppearance.Loopi.FormActionHint"
+                        android:text="Báo tin giả mạo, lừa đảo, cọc ảo hoặc sai nội dung" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

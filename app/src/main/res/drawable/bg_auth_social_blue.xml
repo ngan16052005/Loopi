@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="800dp"
+    android:viewportWidth="360"
+    android:viewportHeight="800">
+
+    <!-- Clean airy surface base -->
+    <path
+        android:fillColor="#F7FAFF"
+        android:pathData="M0,0h360v800h-360z" />
+
+    <!-- Top Social Blue Ambient Wash -->
+    <path android:pathData="M0,0h360v235c-58,28 -118,34 -184,18c-68,-16 -124,-6 -176,18z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="320"
+                android:startY="0"
+                android:endX="60"
+                android:endY="230"
+                android:startColor="#D8EAFF"
+                android:centerColor="#EAF3FF"
+                android:endColor="#F7FAFF"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Flowing Translucent Glass Ribbon 1 (Top-Right Sweep) -->
+    <path
+        android:fillAlpha="0.48"
+        android:pathData="M140,0h220v188c-46,24 -98,22 -148,-4c-48,-25 -82,-88 -72,-184z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="350"
+                android:startY="10"
+                android:endX="170"
+                android:endY="185"
+                android:startColor="#60A5FA"
+                android:endColor="#DBEAFE"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Flowing Cyan-Cobalt Accent Ribbon Curve -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="22"
+        android:strokeAlpha="0.18"
+        android:strokeColor="#1877F2"
+        android:strokeLineCap="round"
+        android:pathData="M-24,188 C68,142 152,196 246,142 C298,112 336,62 378,34" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="2.5"
+        android:strokeAlpha="0.55"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:pathData="M-20,178 C72,134 154,186 248,134 C300,104 338,54 378,28" />
+
+    <!-- Subtle Spark Accents in Top-Right Header -->
+    <path
+        android:fillAlpha="0.65"
+        android:fillColor="#38BDF8"
+        android:pathData="M312,48 Q313,55 320,56 Q313,57 312,64 Q311,57 304,56 Q311,55 312,48 Z" />
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="#60A5FA"
+        android:pathData="M278,86 Q278.6,90.4 283,91 Q278.6,91.6 278,96 Q277.4,91.6 273,91 Q277.4,90.4 278,86 Z" />
+
+    <!-- Gentle Bottom Wave -->
+    <path
+        android:fillColor="#ECF4FF"
+        android:pathData="M0,712c56,-22 96,-34 156,-24c64,10 102,28 154,14c22,-6 38,-14 50,-22v120h-360z" />
+</vector>

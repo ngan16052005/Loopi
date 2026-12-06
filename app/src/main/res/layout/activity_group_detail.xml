@@ -1,0 +1,957 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_surface_gray"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Top Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/loopi_surface"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:id="@+id/btnBackGroupDetail"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Quay lại"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/cs_ic_back"
+            app:tint="@color/fb_text_primary" />
+
+        <TextView
+            android:id="@+id/tvGroupToolbarTitle"
+            style="@style/TextAppearance.Loopi.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/groups_title"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fb_circle_btn"
+        android:importantForAccessibility="no" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarGroupDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/fb_surface_gray"
+            android:elevation="0dp"
+            app:elevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll">
+
+                <!-- Facebook Group Cover Photo + Full-Width Info Slab -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/loopi_surface"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/layoutGroupCover"
+                        android:layout_width="match_parent"
+                        android:layout_height="148dp"
+                        android:background="@drawable/bg_fb_group_cover_gradient">
+
+                        <ImageView
+                            android:id="@+id/ivGroupCoverPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="72dp"
+                            android:layout_gravity="bottom"
+                            android:background="@drawable/bg_fb_story_scrim"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/tvGroupCoverTopic"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|start"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginBottom="12dp"
+                            android:background="@drawable/bg_fb_group_cover_chip"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="5dp"
+                            android:text="Cộng đồng"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvGroupDetailName"
+                                style="@style/TextAppearance.Loopi.Heading"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="@color/fb_text_primary"
+                                android:textSize="22sp" />
+
+                            <TextView
+                                android:id="@+id/tvGroupAdminBadge"
+                                style="@style/TextAppearance.Loopi.Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_fb_social_badge_blue"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:text="Quản trị viên"
+                                android:textColor="@color/loopi_action_text"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <!-- Facebook Group Privacy + Member Count Line (Tappable to view members) -->
+                        <LinearLayout
+                            android:id="@+id/pillGroupMembers"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:minHeight="32dp"
+                            android:orientation="horizontal"
+                            android:paddingVertical="4dp"
+                            android:paddingEnd="8dp">
+
+                            <ImageView
+                                android:id="@+id/ivGroupDetailPrivacyIcon"
+                                android:layout_width="14.5dp"
+                                android:layout_height="14.5dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/cs_ic_fb_globe_filled"
+                                app:tint="@color/fb_text_secondary" />
+
+                            <TextView
+                                android:id="@+id/tvGroupDetailMeta"
+                                style="@style/TextAppearance.Loopi.Caption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:ellipsize="end"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="Nhóm Công khai · 1 thành viên"
+                                android:textColor="@color/fb_text_secondary"
+                                android:textSize="13.5sp" />
+                        </LinearLayout>
+
+                        <!-- Clean 2-button Facebook Action Row: Join/Leave + Invite/Share -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:id="@+id/btnGroupJoinToggle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1.1"
+                                android:background="@drawable/bg_fb_group_join_primary"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?attr/selectableItemBackground"
+                                android:gravity="center"
+                                android:minHeight="48dp"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="12dp">
+
+                                <ImageView
+                                    android:id="@+id/ivGroupJoinLeadIcon"
+                                    android:layout_width="17dp"
+                                    android:layout_height="17dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/cs_ic_groups"
+                                    app:tint="@color/white" />
+
+                                <TextView
+                                    android:id="@+id/tvGroupJoinLabel"
+                                    style="@style/TextAppearance.Loopi.Button"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:ellipsize="end"
+                                    android:includeFontPadding="false"
+                                    android:maxLines="1"
+                                    android:text="Tham gia"
+                                    android:textColor="@color/white"
+                                    android:textSize="13.5sp" />
+
+                                <ImageView
+                                    android:id="@+id/ivGroupJoinTrailChevron"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:layout_marginStart="4dp"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_chevron_down"
+                                    android:visibility="gone"
+                                    app:tint="@color/fb_text_primary" />
+                            </LinearLayout>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnShareGroup"
+                                style="@style/Widget.Loopi.SecondaryButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:insetTop="4dp"
+                                android:insetBottom="4dp"
+                                android:maxLines="1"
+                                android:minHeight="48dp"
+                                android:paddingHorizontal="10dp"
+                                android:text="Mời / Chia sẻ"
+                                android:textColor="@color/fb_text_primary"
+                                android:textSize="13.5sp"
+                                app:backgroundTint="@color/fb_circle_btn"
+                                app:cornerRadius="10dp"
+                                app:icon="@drawable/cs_ic_share"
+                                app:iconGravity="textStart"
+                                app:iconPadding="6dp"
+                                app:iconSize="16dp"
+                                app:iconTint="@color/fb_text_primary"
+                                app:strokeWidth="0dp" />
+                        </LinearLayout>
+
+                        <!-- Per-Group Admin Quick Control Bar (Visible only to Group Admin) -->
+                        <LinearLayout
+                            android:id="@+id/layoutGroupAdminBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:id="@+id/btnGroupAdminMembers"
+                                style="@style/TextAppearance.Loopi.Label"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_fb_social_secondary_btn_10"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?attr/selectableItemBackground"
+                                android:gravity="center"
+                                android:maxLines="2"
+                                android:minHeight="48dp"
+                                android:paddingHorizontal="6dp"
+                                android:text="Thành viên"
+                                android:textColor="@color/fb_text_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnGroupAdminPosts"
+                                style="@style/TextAppearance.Loopi.Label"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_fb_social_secondary_btn_10"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?attr/selectableItemBackground"
+                                android:gravity="center"
+                                android:maxLines="2"
+                                android:minHeight="48dp"
+                                android:paddingHorizontal="6dp"
+                                android:text="Duyệt bài"
+                                android:textColor="@color/fb_text_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btnGroupAdminSettings"
+                                style="@style/TextAppearance.Loopi.Label"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="0.85"
+                                android:background="@drawable/bg_fb_social_secondary_btn_10"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:foreground="?attr/selectableItemBackground"
+                                android:gravity="center"
+                                android:maxLines="2"
+                                android:minHeight="48dp"
+                                android:paddingHorizontal="6dp"
+                                android:text="Cài đặt"
+                                android:textColor="@color/fb_text_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- Clean Admin Pending-Approval Banner (shown when admin has pending posts) -->
+                        <LinearLayout
+                            android:id="@+id/layoutGroupPendingBanner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_fb_group_pending_banner"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center_vertical"
+                            android:minHeight="56dp"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="10dp"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_form_check"
+                                app:tint="#B45309" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvGroupPendingBannerTitle"
+                                    style="@style/TextAppearance.Loopi.Label"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Có bài viết đang chờ duyệt"
+                                    android:textColor="#92400E"
+                                    android:textSize="13.5sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvGroupPendingBannerSubtitle"
+                                    style="@style/TextAppearance.Loopi.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Chạm để xem và phê duyệt bài hiển thị lên nhóm"
+                                    android:textColor="#B45309"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Duyệt ›"
+                                android:textColor="#B45309"
+                                android:textSize="12.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Facebook Group Navigation Tabs: Giới thiệu | Thảo luận | Xem thêm ▾ -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/fb_circle_btn"
+                        android:importantForAccessibility="no" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/loopi_surface"
+                        android:clipToPadding="false"
+                        android:paddingHorizontal="6dp"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <!-- Tab 1: Giới thiệu -->
+                            <LinearLayout
+                                android:id="@+id/tabGroupAbout"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvTabGroupAbout"
+                                    style="@style/TextAppearance.Loopi.Label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:paddingHorizontal="14dp"
+                                    android:text="Giới thiệu"
+                                    android:textColor="@color/fb_text_secondary"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <View
+                                    android:id="@+id/indicatorTabGroupAbout"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="3dp"
+                                    android:layout_marginHorizontal="6dp"
+                                    android:background="@drawable/bg_fb_nav_indicator"
+                                    android:visibility="invisible" />
+                            </LinearLayout>
+
+                            <!-- Tab 2: Thảo luận (Default Selected) -->
+                            <LinearLayout
+                                android:id="@+id/tabGroupDiscussion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvTabGroupDiscussion"
+                                    style="@style/TextAppearance.Loopi.Label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:paddingHorizontal="14dp"
+                                    android:text="Thảo luận"
+                                    android:textColor="@color/loopi_primary"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <View
+                                    android:id="@+id/indicatorTabGroupDiscussion"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="3dp"
+                                    android:layout_marginHorizontal="6dp"
+                                    android:background="@drawable/bg_fb_nav_indicator" />
+                            </LinearLayout>
+
+                            <!-- Tab 3: Xem thêm ▾ -->
+                            <LinearLayout
+                                android:id="@+id/tabGroupMore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:background="?attr/selectableItemBackground"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="14dp">
+
+                                    <TextView
+                                        android:id="@+id/tvTabGroupMore"
+                                        style="@style/TextAppearance.Loopi.Label"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Xem thêm"
+                                        android:textColor="@color/fb_text_secondary"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold" />
+
+                                    <ImageView
+                                        android:id="@+id/ivTabGroupMoreCaret"
+                                        android:layout_width="11dp"
+                                        android:layout_height="11dp"
+                                        android:layout_marginStart="5dp"
+                                        android:importantForAccessibility="no"
+                                        android:src="@drawable/cs_ic_caret_down_filled"
+                                        app:tint="@color/fb_text_secondary" />
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="3dp"
+                                    android:importantForAccessibility="no"
+                                    android:visibility="invisible" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/fb_circle_btn"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+
+                <!-- Discussion Composer & Feed Heading Block (Visible when Thảo luận tab is selected) -->
+                <LinearLayout
+                    android:id="@+id/layoutDiscussionHeaderBlock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 8dp Facebook Section Separator -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:background="@color/fb_surface_gray"
+                        android:importantForAccessibility="no" />
+
+                    <!-- Authentic Facebook Group Composer Card -->
+                    <FrameLayout
+                        android:id="@+id/cardGroupInlineCompose"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/loopi_surface"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="12dp">
+
+                            <FrameLayout
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_fb_icon_circle_blue"
+                                android:importantForAccessibility="no">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:importantForAccessibility="no"
+                                    android:src="@drawable/ic_account_edit"
+                                    app:tint="@color/loopi_primary" />
+                            </FrameLayout>
+
+                            <TextView
+                                style="@style/TextAppearance.Loopi.Body"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_group_compose_banner"
+                                android:ellipsize="end"
+                                android:gravity="center_vertical"
+                                android:maxLines="1"
+                                android:minHeight="42dp"
+                                android:paddingHorizontal="16dp"
+                                android:text="Viết bài chia sẻ vào nhóm..."
+                                android:textColor="@color/fb_text_secondary"
+                                android:textSize="14sp" />
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/cs_ic_image_gallery" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- 8dp Facebook Section Separator -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:background="@color/fb_surface_gray"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/loopi_surface"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:id="@+id/tvGroupFeedHeading"
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Bài viết đáng chú ý"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/fb_circle_btn"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshGroupDetail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/fb_surface_gray">
+
+                <!-- Giới thiệu về nhóm này (Visible when Giới thiệu tab is selected) -->
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/scrollGroupAbout"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_fb_card_12"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Giới thiệu về nhóm này"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/tvAboutGroupDescription"
+                            style="@style/TextAppearance.Loopi.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:lineSpacingExtra="3dp"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="14sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="14dp"
+                            android:background="@color/fb_circle_btn"
+                            android:importantForAccessibility="no" />
+
+                        <!-- Privacy Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/ivAboutPrivacyIcon"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="2dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/cs_ic_fb_globe_filled"
+                                app:tint="@color/fb_text_primary" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvAboutPrivacyTitle"
+                                    style="@style/TextAppearance.Loopi.Title"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Công khai"
+                                    android:textColor="@color/fb_text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:id="@+id/tvAboutPrivacyDesc"
+                                    style="@style/TextAppearance.Loopi.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:lineSpacingExtra="2dp"
+                                    android:text="Bất kỳ ai cũng có thể nhìn thấy mọi người trong nhóm và những gì họ đăng."
+                                    android:textColor="@color/fb_text_secondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Visibility Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="2dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/cs_ic_eye"
+                                app:tint="@color/fb_text_primary" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TextAppearance.Loopi.Title"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Hiển thị"
+                                    android:textColor="@color/fb_text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    style="@style/TextAppearance.Loopi.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:lineSpacingExtra="2dp"
+                                    android:text="Ai cũng có thể tìm thấy nhóm này trong mục Hội nhóm."
+                                    android:textColor="@color/fb_text_secondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Area & Topic Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="2dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_location_pin"
+                                app:tint="@color/fb_text_primary" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvAboutLocationTitle"
+                                    style="@style/TextAppearance.Loopi.Title"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Toàn quốc"
+                                    android:textColor="@color/fb_text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    style="@style/TextAppearance.Loopi.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Phạm vi khu vực và chủ đề giao lưu"
+                                    android:textColor="@color/fb_text_secondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Members & Admin Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginTop="2dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/cs_ic_groups"
+                                app:tint="@color/fb_text_primary" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TextAppearance.Loopi.Title"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Thành viên nhóm"
+                                    android:textColor="@color/fb_text_primary"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:id="@+id/tvAboutMembersSummary"
+                                    style="@style/TextAppearance.Loopi.Caption"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="1 thành viên"
+                                    android:textColor="@color/fb_text_secondary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btnAboutSeeAllMembers"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_fb_group_join_joined"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:minHeight="46dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="Xem tất cả thành viên"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvGroupFeed"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingBottom="20dp" />
+
+                <include
+                    android:id="@+id/skeletonGroupFeed"
+                    layout="@layout/layout_skeleton_social_feed" />
+
+                <LinearLayout
+                    android:id="@+id/layoutGroupFeedEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_fb_card_12"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="28dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/bg_fb_icon_circle_blue"
+                        android:importantForAccessibility="no"
+                        android:padding="16dp"
+                        android:src="@drawable/cs_ic_chat"
+                        app:tint="@color/loopi_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Chưa có bài viết trong nhóm"
+                        android:textColor="@color/fb_text_primary" />
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Hãy là thành viên đầu tiên chia sẻ món đồ cũ hoặc bài giao lưu trong nhóm!"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="13.5sp" />
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/footerLoadMore"
+                    layout="@layout/layout_load_more_footer" />
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

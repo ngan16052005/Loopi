@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <!-- Soft Social Blue Ambient Halo -->
+    <path
+        android:fillColor="#EBF4FF"
+        android:pathData="M128,128 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <!-- Magnifying Glass Handle -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M154,162 L170,146 L214,190 C220,196 220,206 214,212 C208,218 198,218 192,212 Z" />
+
+    <!-- Outer Magnifying Glass Rim -->
+    <path
+        android:fillColor="#1877F2"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="9"
+        android:pathData="M112,120 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0" />
+
+    <!-- Inner Glass Lens -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="7.5"
+        android:pathData="M112,120 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0" />
+
+    <!-- Mini Tag / Lost Item Card inside Lens -->
+    <path
+        android:fillColor="#BFDBFE"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="6.5"
+        android:strokeLineJoin="round"
+        android:pathData="M90,104 H134 C137,104 140,107 140,110 V132 C140,135 137,138 134,138 H90 C87,138 84,135 84,132 V110 C84,107 87,104 90,104 Z" />
+    <path
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M96,116 H112 M96,127 H126" />
+</vector>

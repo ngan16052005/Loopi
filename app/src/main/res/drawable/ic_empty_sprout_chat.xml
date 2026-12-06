@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <path
+        android:fillColor="#EBF4FF"
+        android:pathData="M128,134 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M134,102 H184 C196,102 206,112 206,124 V152 C206,162 200,170 191,173 L196,189 C197,193 193,195 190,193 L166,174 H134 C122,174 112,164 112,152 V124 C112,112 122,102 134,102 Z" />
+
+    <!-- Spark Star accent -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M168,42 Q170.5,58 186,60.5 Q170.5,63 168,79 Q165.5,63 150,60.5 Q165.5,58 168,42 Z" />
+
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M76,80 H152 C165,80 176,91 176,104 V136 C176,149 165,160 152,160 H94 L68,180 C65,182 61,180 62,176 L67,158 C58,154 52,146 52,136 V104 C52,91 63,80 76,80 Z" />
+
+    <path
+        android:fillColor="#BFDBFE"
+        android:pathData="M62,142 Q114,150 166,142 C166,150 159,155 150,155 H78 C69,155 62,150 62,142 Z" />
+
+    <path
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M76,80 H152 C165,80 176,91 176,104 V136 C176,149 165,160 152,160 H94 L68,180 C65,182 61,180 62,176 L67,158 C58,154 52,146 52,136 V104 C52,91 63,80 76,80 Z" />
+
+    <path
+        android:fillColor="#0F3A7D"
+        android:pathData="M88,118 m-7.5,0 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0" />
+    <path
+        android:fillColor="#1877F2"
+        android:pathData="M114,118 m-7.5,0 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0" />
+    <path
+        android:fillColor="#0F3A7D"
+        android:pathData="M140,118 m-7.5,0 a7.5,7.5 0 1,0 15,0 a7.5,7.5 0 1,0 -15,0" />
+</vector>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Soft Studio Backdrop -->
+    <path
+        android:fillColor="#EEF4FC"
+        android:pathData="M0,0h200v200h-200z" />
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M100,22a78,78 0 1,0 0.1,0z" />
+
+    <!-- 30W Fast Charger Brick & Cable on Right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="1.5"
+        android:pathData="M132,108 h34 a6,6 0 0,1 6,6 v34 a6,6 0 0,1 -6,6 h-34 a6,6 0 0,1 -6,-6 v-34 a6,6 0 0,1 6,-6 z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M141,96 h4 v12 h-4 z M153,96 h4 v12 h-4 z" />
+    <path
+        android:fillColor="#1877F2"
+        android:pathData="M144,124 h10 l-3,8 h5 l-8,12 l2,-9 h-6 z" />
+
+    <!-- Sleek Smartphone Body -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M54,28 h66 a12,12 0 0,1 12,12 v120 a12,12 0 0,1 -12,12 h-66 a12,12 0 0,1 -12,-12 v-120 a12,12 0 0,1 12,-12 z" />
+
+    <!-- 90Hz Gradient Teal-Emerald Display -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M54,34 h66 a7,7 0 0,1 7,7 v116 a7,7 0 0,1 -7,7 h-66 a7,7 0 0,1 -7,-7 v-116 a7,7 0 0,1 7,-7 z" />
+    <path
+        android:fillColor="#2DD4BF"
+        android:fillAlpha="0.35"
+        android:pathData="M47,42 C72,54 96,46 127,76 L127,157 C127,161 124,164 120,164 H54 C50,164 47,161 47,157 Z" />
+
+    <!-- Punch-Hole Front Camera -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M58,41 a3,3 0 1,0 0,6 a3,3 0 1,0 0,-6 z" />
+
+    <!-- Crisp Clock & Widget on Screen -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,62 h38 v5 h-38 z M74,72 h26 v3 h-26 z" />
+    <path
+        android:fillColor="#55FFFFFF"
+        android:pathData="M58,138 h12 v12 h-12 z M76,138 h12 v12 h-12 z M94,138 h12 v12 h-12 z" />
+</vector>

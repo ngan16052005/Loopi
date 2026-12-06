@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Warm Cozy Wall Background -->
+    <path
+        android:fillColor="#F8F9FA"
+        android:pathData="M0,0h200v200h-200z" />
+
+    <!-- Floor Wood Texture -->
+    <path
+        android:fillColor="#EAD7C5"
+        android:pathData="M0,150h200v50h-200z" />
+    <path
+        android:strokeColor="#DEC2AB"
+        android:strokeWidth="1.5"
+        android:pathData="M0,165h200 M0,182h200" />
+
+    <!-- Large Window with Soft Blue Sky & Light -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M30,30 h55 v70 h-55 z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M30,30 h55 v70 h-55 z M57,30 v70 M30,65 h55" />
+    <!-- Yellow Sunlight Beam -->
+    <path
+        android:fillColor="#15FFE082"
+        android:pathData="M30,65 l70,85 h-60 l-10,-85 z" />
+
+    <!-- Air Conditioner on Wall -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#CFD8DC"
+        android:strokeWidth="1"
+        android:pathData="M110,25 h65 a4,4 0 0,1 4,4 v18 a4,4 0 0,1 -4,4 h-65 a4,4 0 0,1 -4,-4 v-18 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#31B769"
+        android:pathData="M166,42 a1.5,1.5 0 1,0 0,3 a1.5,1.5 0 1,0 0,-3 z" />
+
+    <!-- Loft Stairs / Bookshelf (Gác lửng) -->
+    <path
+        android:fillColor="#BCAAA4"
+        android:pathData="M125,75 h65 v8 h-65 z M135,95 h55 v8 h-55 z M145,115 h45 v8 h-45 z M155,135 h35 v8 h-35 z" />
+
+    <!-- Modern Bed with Pillows -->
+    <path
+        android:fillColor="#455A64"
+        android:pathData="M25,120 h85 a6,6 0 0,1 6,6 v26 h-97 v-26 a6,6 0 0,1 6,-6 z" />
+    <!-- Mattress / Duvet (Teal blue) -->
+    <path
+        android:fillColor="#4392F9"
+        android:pathData="M20,132 h95 a5,5 0 0,1 5,5 v17 h-105 v-17 a5,5 0 0,1 5,-5 z" />
+    <!-- White Fluffy Pillows -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,124 h24 a3,3 0 0,1 3,3 v7 a3,3 0 0,1 -3,3 h-24 a3,3 0 0,1 -3,-3 v-7 a3,3 0 0,1 3,-3 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,124 h24 a3,3 0 0,1 3,3 v7 a3,3 0 0,1 -3,3 h-24 a3,3 0 0,1 -3,-3 v-7 a3,3 0 0,1 3,-3 z" />
+    <!-- Bed Legs -->
+    <path
+        android:fillColor="#37474F"
+        android:pathData="M16,154 h6 v10 h-6 z M114,154 h6 v10 h-6 z" />
+
+    <!-- Indoor Green Houseplant Pot -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M142,160 h16 l-3,18 h-10 z" />
+    <!-- Green Leaves -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M150,160 C140,145 135,135 145,130 C155,135 152,148 150,160 Z" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M150,160 C160,148 168,138 160,132 C152,136 151,148 150,160 Z" />
+</vector>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Background Card -->
+    <path
+        android:fillColor="#F0F4F8"
+        android:pathData="M0,0h200v200h-200z" />
+
+    <!-- Soft Decorative Circle -->
+    <path
+        android:fillColor="#E1E8F0"
+        android:pathData="M100,20a80,80 0 1,0 0.1,0z" />
+
+    <!-- Leather Wallet Body -->
+    <path
+        android:fillColor="#2D3142"
+        android:pathData="M35,65 h130 a12,12 0 0,1 12,12 v68 a12,12 0 0,1 -12,12 h-130 a12,12 0 0,1 -12,-12 v-68 a12,12 0 0,1 12,-12 z" />
+
+    <!-- Leather Wallet Flap -->
+    <path
+        android:fillColor="#1F222E"
+        android:pathData="M35,65 h130 a12,12 0 0,1 12,12 v24 h-154 v-24 a12,12 0 0,1 12,-12 z" />
+
+    <!-- Wallet Stitching Line (Dotted style representation) -->
+    <path
+        android:strokeColor="#4F5D75"
+        android:strokeWidth="1.5"
+        android:pathData="M30,73 h140 v74 h-140 z" />
+
+    <!-- Metallic Wallet Snap / Clasp -->
+    <path
+        android:fillColor="#D8A47F"
+        android:pathData="M140,94 h26 a6,6 0 0,1 6,6 v12 a6,6 0 0,1 -6,6 h-26 z" />
+    <path
+        android:fillColor="#EFD09E"
+        android:pathData="M158,103 a3,3 0 1,0 0,6 a3,3 0 1,0 0,-6 z" />
+
+    <!-- Vietnam CCCD / ID Card Peeking Out -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,42 h96 a6,6 0 0,1 6,6 v56 h-108 v-56 a6,6 0 0,1 6,-6 z" />
+    <!-- ID Card Header (Red strip) -->
+    <path
+        android:fillColor="#D90429"
+        android:pathData="M52,42 h96 a6,6 0 0,1 6,6 v10 h-108 v-10 a6,6 0 0,1 6,-6 z" />
+    <!-- ID Gold Emblem / Star -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M64,47 a2.5,2.5 0 1,0 0,5 a2.5,2.5 0 1,0 0,-5 z" />
+    <!-- ID Photo Placeholder -->
+    <path
+        android:fillColor="#8D99AE"
+        android:pathData="M58,62 h20 v24 h-20 z" />
+    <!-- Chip Card Golden Sim Chip -->
+    <path
+        android:fillColor="#F4A261"
+        android:pathData="M84,65 h12 v10 h-12 z" />
+    <!-- Text Lines on ID -->
+    <path
+        android:fillColor="#2B2D42"
+        android:pathData="M100,66 h42 v2.5 h-42 z M100,72 h34 v2 h-34 z M84,81 h58 v2 h-58 z M84,86 h48 v2 h-48 z" />
+</vector>

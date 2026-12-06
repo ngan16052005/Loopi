@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_admin_heading">Quản trị hệ thống</string>
+    <string name="account_admin_title">Kiểm duyệt &amp; Quản trị nội dung</string>
+    <string name="account_admin_summary">Duyệt phiếu báo cáo vi phạm &amp; quản lý tin Cloud</string>
+    <string name="account_admin_clear_summary">Không có báo cáo tồn đọng · %1$s</string>
+    <plurals name="account_admin_pending_summary">
+        <item quantity="one">Có %1$d báo cáo vi phạm chờ duyệt · %2$s</item>
+        <item quantity="other">Có %1$d báo cáo vi phạm chờ duyệt · %2$s</item>
+    </plurals>
+    <plurals name="account_admin_active_listing_count">
+        <item quantity="one">%1$d tin đang hiển thị</item>
+        <item quantity="other">%1$d tin đang hiển thị</item>
+    </plurals>
+    <color name="account_background">#F8FAFC</color>
+    <color name="account_outline">#DCE6F5</color>
+    <color name="account_divider">#E6ECF5</color>
+    <color name="account_icon">#5B6B82</color>
+    <color name="account_shortcut_icon">#1877F2</color>
+    <color name="account_avatar_text">#1D4ED8</color>
+    <string name="account_title">Tài khoản</string>
+    <string name="account_notifications">Thông báo</string>
+    <string name="account_edit_profile">Chỉnh sửa hồ sơ</string>
+    <string name="account_change_avatar">Đổi ảnh đại diện</string>
+    <string name="account_local_profile">Hồ sơ trên thiết bị</string>
+    <string name="account_my_posts">Tin của tôi</string>
+    <string name="account_saved_posts">Đã lưu</string>
+    <string name="account_public_profile">Hồ sơ công khai</string>
+    <string name="account_preferences_heading">Tùy chọn tài khoản</string>
+    <string name="account_personal_info">Thông tin cá nhân</string>
+    <string name="account_security">Đăng nhập &amp; bảo mật</string>
+    <string name="account_security_summary">Quản lý tài khoản Loopi</string>
+    <string name="account_notification_settings">Cài đặt thông báo</string>
+    <string name="account_my_location">Khu vực của tôi</string>
+    <string name="account_support_heading">Trợ giúp và thông tin</string>
+    <string name="account_help_center">Trung tâm trợ giúp</string>
+    <string name="account_safe_trading">Hướng dẫn giao dịch an toàn</string>
+    <string name="account_blocked_moderation">Tài khoản &amp; tin đã ẩn</string>
+    <string name="account_legal_privacy">Điều khoản &amp; Chính sách quyền riêng tư</string>
+    <string name="account_about">Về Loopi</string>
+    <string name="account_version">Phiên bản %1$s</string>
+    <string name="account_exit_preview">Đăng nhập tài khoản</string>
+    <string name="account_posts_hint">Chạm vào tin để chỉnh sửa và quản lý.</string>
+    <string name="account_create_post">Đăng tin mới</string>
+    <string name="account_close_posts">Đóng danh sách tin của tôi</string>
+    <string name="account_filter_all">Tất cả</string>
+    <string name="account_filter_active">Đang hiển thị</string>
+    <string name="account_filter_featured">Tin nổi bật</string>
+    <string name="account_filter_completed">Đã đóng</string>
+    <string name="account_posts_empty">Chưa có bài đăng trong mục này.</string>
+    <string name="account_posts_loading">Đang tải tin của bạn…</string>
+    <string name="account_retry">Thử lại</string>
+
+    <style name="Widget.Loopi.AccountRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Widget.Loopi.AccountIcon" parent="">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:tint">@color/account_icon</item>
+    </style>
+    <style name="Widget.Loopi.AccountChevron" parent="">
+        <item name="android:layout_width">16dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="android:tint">@color/account_icon</item>
+    </style>
+    <style name="Widget.Loopi.AccountDivider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">48dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:background">@color/loopi_divider</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="TextAppearance.Loopi.AccountRow" parent="TextAppearance.Loopi.Body">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.Loopi.AccountSection" parent="TextAppearance.Loopi.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Loopi.AccountShortcut" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">84dp</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Widget.Loopi.AccountPostChip" parent="TextAppearance.Loopi.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_chip_unselected_pill</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="ShapeAppearanceOverlay.Loopi.AccountAvatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

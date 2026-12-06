@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <path
+        android:fillColor="#EBF4FF"
+        android:pathData="M128,134 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <!-- Spark Star accent -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M168,38 Q170.5,54 186,56.5 Q170.5,59 168,75 Q165.5,59 150,56.5 Q165.5,54 168,38 Z" />
+
+    <path
+        android:fillColor="#1877F2"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M154,162 L170,146 L212,188 C218,194 218,204 212,210 C206,216 196,216 190,210 Z" />
+
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M112,120 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0" />
+
+    <path
+        android:fillColor="#E0F2FE"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M112,120 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0" />
+
+    <path
+        android:strokeColor="#1877F2"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M98,108 C98,98 104,93 113,93 C122,93 128,99 128,107 C128,114 122,118 116,121 C113,123 112,126 112,130" />
+    <path
+        android:fillColor="#1877F2"
+        android:pathData="M112,145 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+</vector>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_fb_sheet_white"
+    android:orientation="vertical"
+    android:paddingTop="10dp"
+    android:paddingBottom="20dp">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_fb_sheet_handle"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            style="@style/TextAppearance.Loopi.Heading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/inbox_filter_options"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="18sp" />
+
+        <FrameLayout
+            android:id="@+id/btnCloseInboxFilters"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Đóng"
+            android:focusable="true">
+
+            <View
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_fb_icon_circle"
+                android:importantForAccessibility="no" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_close"
+                app:tint="@color/fb_text_primary" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fb_circle_btn"
+        android:importantForAccessibility="no" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="8dp">
+
+            <CheckedTextView
+                android:id="@+id/chipFilterAllTypes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/bg_fb_choice_row"
+                android:checkMark="@drawable/ic_fb_radio_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:text="@string/inbox_all_types"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="15sp" />
+
+            <CheckedTextView
+                android:id="@+id/chipFilterDoCu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/bg_fb_choice_row"
+                android:checkMark="@drawable/ic_fb_radio_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:text="@string/inbox_type_secondhand"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="15sp" />
+
+            <CheckedTextView
+                android:id="@+id/chipFilterThatLac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/bg_fb_choice_row"
+                android:checkMark="@drawable/ic_fb_radio_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:text="@string/inbox_type_lostfound"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="15sp" />
+
+            <CheckedTextView
+                android:id="@+id/chipFilterNhaTro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/bg_fb_choice_row"
+                android:checkMark="@drawable/ic_fb_radio_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:text="@string/inbox_type_rooms"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="15sp" />
+
+            <CheckedTextView
+                android:id="@+id/chipFilterTangDo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="2dp"
+                android:background="@drawable/bg_fb_choice_row"
+                android:checkMark="@drawable/ic_fb_radio_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:text="@string/inbox_type_giveaway"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

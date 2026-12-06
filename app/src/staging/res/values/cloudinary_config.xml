@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Authenticated staging Worker; production uses a separate endpoint. -->
+    <string name="cloudinary_firebase_project_id" translatable="false">loopi-staging</string>
+    <string name="cloudinary_gateway_url" translatable="false">https://loopi-photos-staging.loopi-firestore-tests.workers.dev</string>
+</resources>

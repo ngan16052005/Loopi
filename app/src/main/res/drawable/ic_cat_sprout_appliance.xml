@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <!-- Soft Social Blue Ambient Halo -->
+    <path
+        android:fillColor="#EBF4FF"
+        android:pathData="M128,128 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <group android:translateY="-18">
+        <!-- Warm Lamp Glow Arc underneath shade -->
+        <path
+            android:fillColor="#DBEAFE"
+            android:pathData="M86,148 L170,148 L184,186 L72,186 Z" />
+
+        <!-- Lamp Stem -->
+        <path
+            android:fillColor="#1D4ED8"
+            android:strokeColor="#0F3A7D"
+            android:strokeWidth="8.5"
+            android:strokeLineJoin="round"
+            android:pathData="M118,144 H138 V204 H118 Z" />
+
+        <!-- Pull Chain Switch -->
+        <path
+            android:strokeColor="#0F3A7D"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:pathData="M154,146 V172" />
+        <path
+            android:fillColor="#60A5FA"
+            android:strokeColor="#0F3A7D"
+            android:strokeWidth="6"
+            android:pathData="M154,178 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+
+        <!-- Trapezoid Lamp Shade -->
+        <path
+            android:fillColor="#1877F2"
+            android:strokeColor="#0F3A7D"
+            android:strokeWidth="9"
+            android:strokeLineJoin="round"
+            android:pathData="M88,76 H168 C174,76 178,80 180,86 L194,136 C196,142 191,148 184,148 H72 C65,148 60,142 62,136 L76,86 C78,80 82,76 88,76 Z" />
+
+        <!-- Inner Highlight Band on Lamp Shade -->
+        <path
+            android:fillColor="#93C5FD"
+            android:pathData="M88,84 H166 L176,122 H78 Z" />
+        <path
+            android:strokeColor="#0F3A7D"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:pathData="M72,132 H184" />
+
+        <!-- Lamp Base -->
+        <path
+            android:fillColor="#3B82F6"
+            android:strokeColor="#0F3A7D"
+            android:strokeWidth="9"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M88,202 H168 C176,202 182,208 182,216 C182,220 178,224 174,224 H82 C78,224 74,220 74,216 C74,208 80,202 88,202 Z" />
+    </group>
+</vector>

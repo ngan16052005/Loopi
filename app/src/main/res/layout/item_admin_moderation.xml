@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_fb_card_12"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <!-- Severity / Status & Report-Count Badges + Timestamp -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvAdminPrimaryBadge"
+            style="@style/TextAppearance.Loopi.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_fb_admin_badge_pill"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="4dp"
+            android:textSize="@dimen/loopi_text_caption_min"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAdminSecondaryBadge"
+            style="@style/TextAppearance.Loopi.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_fb_admin_badge_pill"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="4dp"
+            android:textSize="@dimen/loopi_text_caption_min"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAdminTime"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:gravity="end"
+            android:maxLines="1"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <!-- Target Content Row -->
+    <LinearLayout
+        android:id="@+id/layoutAdminContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="2dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivAdminItemThumb"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Loopi.InboxThumbnail" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvAdminItemTitle"
+                style="@style/TextAppearance.Loopi.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:maxLines="2"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAdminItemSubtitle"
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:maxLines="2"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Reason / Auto-Moderation Callout -->
+    <TextView
+        android:id="@+id/tvAdminReasonBox"
+        style="@style/TextAppearance.Loopi.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_fb_admin_reason_box"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:lineSpacingExtra="2dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="9dp"
+        android:textSize="12.5sp"
+        android:visibility="gone" />
+
+    <!-- Direct Inspect Link -->
+    <TextView
+        android:id="@+id/btnAdminViewListing"
+        style="@style/TextAppearance.Loopi.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:gravity="center_vertical"
+        android:minWidth="48dp"
+        android:minHeight="44dp"
+        android:paddingHorizontal="4dp"
+        android:text="Xem chi tiết tin ›"
+        android:textColor="@color/loopi_primary"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <View
+        android:id="@+id/dividerAdminActions"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="4dp"
+        android:background="@color/fb_circle_btn"
+        android:importantForAccessibility="no" />
+
+    <!-- Crisp 2-Button Approve / Remove Action Bar -->
+    <LinearLayout
+        android:id="@+id/layoutAdminActionBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnAdminSecondaryAction"
+            style="@style/TextAppearance.Loopi.Button"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_secondary_btn"
+            android:clickable="true"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="12dp"
+            android:text="Bỏ qua"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnAdminPrimaryAction"
+            style="@style/TextAppearance.Loopi.Button"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_admin_action_primary"
+            android:clickable="true"
+            android:ellipsize="end"
+            android:focusable="true"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="12dp"
+            android:text="Gỡ bài"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

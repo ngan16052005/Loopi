@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Squircle background with modern eco-green gradient -->
+    <path
+        android:pathData="M16,4 h32 a14,14 0 0 1 14,14 v32 a14,14 0 0 1 -14,14 h-32 a14,14 0 0 1 -14,-14 v-32 a14,14 0 0 1 14,-14 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="315"
+                android:startColor="#8CD838"
+                android:centerColor="#5BBD36"
+                android:endColor="#0E782B"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- White Loopi continuous ribbon loop: l sweeps into o -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M21,18 C21,18 21.5,37 21.5,41 C21.5,46 25,50 30.5,50 C35,50 39,47 41.5,42 C43.8,37.5 46.5,32 50.5,35 C53.5,37 53.8,42 51.5,45.5 C49,49.5 44,50.8 39.5,49.8 C36,49 34,46 34,43" />
+
+    <!-- Green Leaf Sprout atop loop -->
+    <path
+        android:fillColor="#56BA36"
+        android:pathData="M48.5,23 C47,19 50,15 56,13 C56,19 54,23 48.5,23 Z" />
+
+    <!-- White leaf center vein -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:pathData="M48.5,23 Q52,19 55.5,14.5" />
+</vector>

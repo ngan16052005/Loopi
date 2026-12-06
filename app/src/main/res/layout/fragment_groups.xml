@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/loopi_surface"
+    android:orientation="vertical">
+
+    <!-- Facebook Android Groups Top Header: ☰ Nhóm      [+]  🔍  (⋯) -->
+    <LinearLayout
+        android:id="@+id/groupsToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/loopi_surface"
+        android:gravity="center_vertical"
+        android:minHeight="52dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="6dp">
+
+        <ImageView
+            android:id="@+id/btnBackGroups"
+            android:layout_width="46dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Quay lại"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/cs_ic_back"
+            android:visibility="gone"
+            app:tint="@color/fb_text_primary" />
+
+        <ImageView
+            android:id="@+id/btnMenuGroups"
+            android:layout_width="46dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Menu hội nhóm"
+            android:focusable="true"
+            android:padding="11dp"
+            android:src="@drawable/cs_ic_menu_bars"
+            app:tint="@color/fb_text_primary" />
+
+        <TextView
+            style="@style/TextAppearance.Loopi.Heading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_weight="1"
+            android:text="Nhóm"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="24sp" />
+
+        <!-- [+] Create Group -->
+        <ImageView
+            android:id="@+id/btnCreateGroup"
+            android:layout_width="44dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Tạo nhóm mới"
+            android:focusable="true"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="12dp"
+            android:src="@drawable/cs_ic_plus_box"
+            app:tint="@color/fb_text_primary" />
+
+        <!-- 🔍 Search Groups -->
+        <ImageView
+            android:id="@+id/btnToggleGroupSearch"
+            android:layout_width="44dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Tìm hội nhóm"
+            android:focusable="true"
+            android:paddingHorizontal="11dp"
+            android:paddingVertical="13dp"
+            android:src="@drawable/cs_ic_search"
+            app:tint="@color/fb_text_primary" />
+
+        <!-- (⋯) Group Options -->
+        <ImageView
+            android:id="@+id/btnGroupsMoreOptions"
+            android:layout_width="44dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Tùy chọn hội nhóm"
+            android:focusable="true"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="12dp"
+            android:src="@drawable/cs_ic_circle_dots"
+            app:tint="@color/fb_text_primary" />
+    </LinearLayout>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/fb_surface_gray">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarGroups"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/fb_surface_gray"
+            android:elevation="0dp"
+            app:elevation="0dp">
+
+            <!-- Sticky/Snap White Sub-Nav + Collapsible Search -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/loopi_surface"
+                android:orientation="vertical"
+                app:layout_scrollFlags="scroll|enterAlways|snap">
+
+                <!-- Collapsible Search Bar (revealed when tapping 🔍) -->
+                <LinearLayout
+                    android:id="@+id/layoutGroupSearchBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_fb_search_pill"
+                        android:gravity="center_vertical"
+                        android:minHeight="44dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="2dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/cs_ic_search"
+                            app:tint="@color/fb_text_secondary" />
+
+                        <EditText
+                            android:id="@+id/etSearchGroups"
+                            style="@style/TextAppearance.Loopi.Body"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="@string/groups_search_hint"
+                            android:imeOptions="actionSearch"
+                            android:importantForAutofill="no"
+                            android:inputType="text"
+                            android:minHeight="48dp"
+                            android:singleLine="true"
+                            android:textColor="@color/fb_text_primary"
+                            android:textColorHint="@color/fb_text_secondary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/btnClearGroupSearch"
+                            style="@style/TextAppearance.Loopi.Body"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:contentDescription="Xóa tìm kiếm"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:text="×"
+                            android:textColor="@color/fb_text_secondary"
+                            android:textSize="22sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/btnCloseGroupSearch"
+                        style="@style/TextAppearance.Loopi.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minWidth="48dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Đóng"
+                        android:textColor="@color/loopi_primary"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Facebook Groups Sub-Navigation Strip: Dành cho bạn | Nhóm của bạn | Hoạt động của bạn | Khám phá -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="8dp"
+                    android:paddingBottom="4dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/chipGroupsForYou"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_fb_groups_subtab_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center"
+                            android:minHeight="46dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="Dành cho bạn"
+                            android:textColor="@color/loopi_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipGroupsJoined"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:background="@drawable/bg_fb_groups_subtab_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center"
+                            android:minHeight="46dp"
+                            android:paddingHorizontal="11dp"
+                            android:text="Nhóm của bạn"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipGroupsActivity"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:background="@drawable/bg_fb_groups_subtab_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center"
+                            android:minHeight="46dp"
+                            android:paddingHorizontal="11dp"
+                            android:text="Hoạt động của bạn"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/chipGroupsDiscover"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:background="@drawable/bg_fb_groups_subtab_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center"
+                            android:minHeight="46dp"
+                            android:paddingHorizontal="12dp"
+                            android:text="Khám phá"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/fb_circle_btn"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <!-- Optional Section Header (Shown on Nhóm của bạn / Hoạt động / Khám phá / Search) -->
+            <LinearLayout
+                android:id="@+id/layoutGroupsSectionHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/loopi_surface"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone"
+                app:layout_scrollFlags="scroll">
+
+                <TextView
+                    android:id="@+id/tvGroupsSectionTitle"
+                    style="@style/TextAppearance.Loopi.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Nhóm của bạn"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="16.5sp" />
+
+                <TextView
+                    android:id="@+id/tvGroupsCount"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:ellipsize="end"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:text="Đang tải…"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshGroups"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/fb_surface_gray">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvGroupsList"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:paddingBottom="24dp" />
+
+                <include
+                    android:id="@+id/skeletonGroupsList"
+                    layout="@layout/layout_skeleton_groups" />
+
+                <LinearLayout
+                    android:id="@+id/layoutGroupsEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/fb_surface_gray"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="88dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_fb_card_12"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="24dp"
+                        android:paddingVertical="32dp">
+
+                        <ImageView
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:background="@drawable/bg_fb_icon_circle_blue"
+                            android:importantForAccessibility="no"
+                            android:padding="16dp"
+                            android:src="@drawable/cs_ic_groups"
+                            app:tint="@color/loopi_primary" />
+
+                        <TextView
+                            android:id="@+id/tvGroupsEmptyTitle"
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center"
+                            android:text="Chưa có hội nhóm phù hợp"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/tvGroupsEmptyDesc"
+                            style="@style/TextAppearance.Loopi.Body"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Hãy tham gia các hội nhóm hoặc tự tạo nhóm mới cho cộng đồng của bạn."
+                            android:textColor="@color/fb_text_secondary"
+                            android:textSize="13.5sp" />
+
+                        <TextView
+                            android:id="@+id/btnGroupsEmptyAction"
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/bg_fb_social_tint_pill_48"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:minWidth="148dp"
+                            android:minHeight="48dp"
+                            android:paddingHorizontal="20dp"
+                            android:text="+ Tạo nhóm mới"
+                            android:textColor="@color/loopi_primary"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <include
+                    android:id="@+id/footerLoadMore"
+                    layout="@layout/layout_load_more_footer" />
+            </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

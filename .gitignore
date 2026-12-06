@@ -1,0 +1,43 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+build/
+app/build/
+/captures
+.codex/
+.idea/
+.externalNativeBuild
+.cxx
+local.properties
+
+# Firebase project configuration is supplied locally or by the release pipeline.
+**/google-services.json
+# Server credentials and signing material must never be included in this app.
+**/*service-account*.json
+**/*adminsdk*.json
+*.jks
+*.keystore
+keystore.properties
+
+# Local Firebase test tooling and emulator output.
+node_modules/
+*-debug.log
+.firebase/
+.freebuff/
+
+# Local backend secrets and deployment state.
+**/.dev.vars
+**/.dev.vars.*
+!**/.dev.vars.example
+**/.env
+**/.env.*
+!**/.env.example
+**/.wrangler/

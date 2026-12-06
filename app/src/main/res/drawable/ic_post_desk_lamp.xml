@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Warm Neutral Room Wall & Floor -->
+    <path
+        android:fillColor="#FBF9F5"
+        android:pathData="M0,0h200v154h-200z" />
+    <path
+        android:fillColor="#EFE8DD"
+        android:pathData="M0,154h200v46h-200z" />
+
+    <!-- Study Lamp on Left of Desk -->
+    <path
+        android:strokeColor="#37474F"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,104 L42,74 L62,54" />
+    <path
+        android:fillColor="#1877F2"
+        android:pathData="M56,48 L78,56 L70,70 L50,62 Z" />
+    <path
+        android:fillColor="#28FFE082"
+        android:pathData="M56,66 L74,70 L94,104 L38,104 Z" />
+    <path
+        android:fillColor="#455A64"
+        android:pathData="M42,101 h24 v5 h-24 z" />
+
+    <!-- Stacked Notebooks & Coffee Mug on Desk -->
+    <path
+        android:fillColor="#4392F9"
+        android:pathData="M96,98 h36 v4 h-36 z" />
+    <path
+        android:fillColor="#F4A261"
+        android:pathData="M98,94 h32 v4 h-32 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="1.5"
+        android:pathData="M144,90 h14 v14 h-14 z" />
+
+    <!-- Oak Wood Tabletop (1m2) -->
+    <path
+        android:fillColor="#C69C6D"
+        android:pathData="M24,106 h152 a4,4 0 0,1 4,4 v8 h-160 v-8 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#A67C52"
+        android:pathData="M28,118 h144 v8 h-144 z" />
+
+    <!-- Matte Black Steel Frame Legs -->
+    <path
+        android:fillColor="#263238"
+        android:pathData="M32,118 h7 v58 h-7 z M161,118 h7 v58 h-7 z M39,158 h122 v4 h-122 z" />
+</vector>

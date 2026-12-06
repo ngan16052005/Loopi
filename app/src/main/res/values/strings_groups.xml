@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="groups_title">Hội nhóm</string>
+    <string name="groups_create">Tạo nhóm</string>
+    <string name="groups_search_hint">Tìm hội nhóm</string>
+    <string name="group_post_action">Đăng bài</string>
+</resources>

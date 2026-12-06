@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="loopi_space_1">4dp</dimen>
+    <dimen name="loopi_space_2">8dp</dimen>
+    <dimen name="loopi_space_3">12dp</dimen>
+    <dimen name="loopi_space_4">16dp</dimen>
+    <dimen name="loopi_space_5">20dp</dimen>
+    <dimen name="loopi_space_6">24dp</dimen>
+    <dimen name="loopi_space_8">32dp</dimen>
+    <dimen name="loopi_radius_small">12dp</dimen>
+    <dimen name="loopi_radius_medium">18dp</dimen>
+    <dimen name="loopi_radius_large">24dp</dimen>
+    <dimen name="loopi_radius_pill">999dp</dimen>
+    <dimen name="loopi_touch_target">48dp</dimen>
+    <dimen name="loopi_button_height">52dp</dimen>
+    <dimen name="loopi_search_height">52dp</dimen>
+    <dimen name="loopi_card_elevation">2dp</dimen>
+    <dimen name="loopi_text_caption_min">11sp</dimen>
+</resources>

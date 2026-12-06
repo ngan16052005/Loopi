@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="public_profile_self">Hồ sơ của bạn</string>
+    <string name="public_profile_call">Gọi điện</string>
+    <string name="public_profile_message">Nhắn tin</string>
+    <string name="public_profile_rate">Đánh giá</string>
+    <string name="public_profile_phone">Liên hệ: %1$s</string>
+    <string name="public_profile_no_phone">Chưa có số liên hệ</string>
+    <string name="public_profile_rating">★ %1$.1f / 5 (%2$d đánh giá)</string>
+    <string name="public_profile_your_rating">Đánh giá của bạn: %1$.1f / 5</string>
+    <string name="public_profile_no_rating">Chưa có đánh giá</string>
+    <string name="public_profile_posts">Bài viết</string>
+    <string name="public_profile_listings">Tin đăng</string>
+    <string name="public_profile_posts_loading">Đang tải bài viết…</string>
+    <string name="public_profile_posts_empty">Chưa có bài viết</string>
+</resources>

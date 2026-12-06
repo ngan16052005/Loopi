@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Soft Cream Studio Wall -->
+    <path
+        android:fillColor="#FAF8F5"
+        android:pathData="M0,0h200v152h-200z" />
+
+    <!-- Herringbone Oak Floor -->
+    <path
+        android:fillColor="#E9D8C7"
+        android:pathData="M0,152h200v48h-200z" />
+
+    <!-- Ceiling Pendant Lamp -->
+    <path
+        android:strokeColor="#546E7A"
+        android:strokeWidth="2"
+        android:pathData="M62,0 v28" />
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M46,28 h32 l6,12 h-44 z" />
+    <path
+        android:fillColor="#22FFE082"
+        android:pathData="M40,40 h44 l22,112 h-88 z" />
+
+    <!-- Balcony Sliding Glass Door -->
+    <path
+        android:fillColor="#E1F5FE"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M22,48 h58 v104 h-58 z M51,48 v104" />
+
+    <!-- Separated Mini Kitchenette Counter (Tách bếp) -->
+    <path
+        android:fillColor="#CFD8DC"
+        android:pathData="M112,42 h66 v24 h-66 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#B0BEC5"
+        android:strokeWidth="1.5"
+        android:pathData="M108,104 h74 v48 h-74 z" />
+    <path
+        android:strokeColor="#B0BEC5"
+        android:strokeWidth="1.5"
+        android:pathData="M145,104 v48 M108,120 h74" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M106,100 h78 v6 h-78 z" />
+
+    <!-- Cozy Work Desk & Chair -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M34,126 h56 v6 h-56 z M38,132 h5 v28 h-5 z M81,132 h5 v28 h-5 z" />
+    <path
+        android:fillColor="#37474F"
+        android:pathData="M52,112 h22 v14 h-22 z" />
+
+    <!-- Potted Monstera Plant -->
+    <path
+        android:fillColor="#D8A47F"
+        android:pathData="M158,154 h18 l-3,20 h-12 z" />
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M167,154 C156,140 152,128 162,124 C170,128 169,142 167,154 Z" />
+    <path
+        android:fillColor="#66BB6A"
+        android:pathData="M167,154 C178,142 184,132 176,126 C168,130 168,142 167,154 Z" />
+</vector>

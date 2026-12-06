@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_email_hint">Địa chỉ email</string>
+    <string name="login_password_hint">Mật khẩu</string>
+    <string name="login_show_password">Hiện mật khẩu</string>
+    <string name="login_forgot_password">Quên mật khẩu?</string>
+    <string name="login_in_progress">Đang đăng nhập</string>
+    <string name="login_browse_as_guest">Xem tin với tư cách khách</string>
+    <string name="login_create_account">Tạo tài khoản</string>
+    <string name="auth_back_content_desc">Quay lại</string>
+    <string name="auth_close_content_desc">Đóng</string>
+    <string name="auth_forgot_toolbar_title">Khôi phục tài khoản</string>
+    <string name="auth_account_center_title">Trung tâm tài khoản</string>
+    <string name="auth_confirm_password_hint">Nhập lại mật khẩu</string>
+</resources>

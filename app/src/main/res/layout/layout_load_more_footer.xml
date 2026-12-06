@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom|center_horizontal"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_fb_feed_load_more_pill"
+    android:elevation="4dp"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="9dp"
+    android:visibility="gone">
+
+    <ProgressBar
+        android:id="@+id/progressLoadMore"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:indeterminateTint="@color/loopi_primary"
+        android:indeterminateTintMode="src_in" />
+
+    <TextView
+        android:id="@+id/tvLoadMoreLabel"
+        style="@style/TextAppearance.Loopi.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:includeFontPadding="true"
+        android:text="Đang tải thêm…"
+        android:textColor="@color/fb_text_primary"
+        android:textSize="12.5sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvEndOfFeedLabel"
+        style="@style/TextAppearance.Loopi.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:includeFontPadding="true"
+        android:text="Đã xem hết bài viết"
+        android:textColor="@color/fb_text_secondary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <defs>
+    <linearGradient id="csGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="45%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <filter id="csShadow2" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f441d" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Left Icon (Scale: 280x280 inside 1200x360) -->
+  <g transform="translate(40, 40)">
+    <rect width="280" height="280" rx="66" fill="url(#csGrad)"/>
+    <g transform="scale(0.546875)" filter="url(#csShadow2)">
+      <path d="M 340 185
+               C 320 150 280 135 235 135
+               C 170 135 130 185 130 256
+               C 130 327 170 377 235 377
+               C 290 377 335 345 350 295
+               C 365 245 330 205 285 205
+               C 245 205 215 235 215 270
+               C 215 295 232 312 255 312
+               C 278 312 295 295 295 272"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="46"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+      <g transform="translate(345, 155) rotate(20)">
+        <path d="M 0 45 C -8 18 10 -12 50 -26 C 50 18 35 45 0 45 Z" fill="#15803D"/>
+        <path d="M 5 38 C 2 18 16 0 44 -16 C 40 6 28 28 5 38 Z" fill="#86EFAC" opacity="0.6"/>
+        <path d="M 0 45 Q 22 20 44 -18" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Typography: "CampusShare" -->
+  <g transform="translate(360, 70)">
+    <text x="10" y="125"
+          font-family="system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif"
+          font-size="108"
+          font-weight="800"
+          fill="#14532D"
+          letter-spacing="-1">Campus<tspan fill="#16A34A">Share</tspan></text>
+
+    <!-- Sprout leaf over the 'S' of Share -->
+    <g transform="translate(460, 40) rotate(25)">
+      <path d="M 0 35 C -6 14 8 -8 38 -20 C 38 14 26 35 0 35 Z" fill="#22C55E"/>
+      <path d="M 4 28 C 1 12 12 0 32 -12 C 30 4 20 20 4 28 Z" fill="#86EFAC" opacity="0.5"/>
+    </g>
+
+    <!-- Tagline -->
+    <text x="15" y="210"
+          font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+          font-size="36"
+          font-weight="600"
+          fill="#374151"
+          letter-spacing="1">Đồ cũ trao tay • Lan tỏa giá trị mới</text>
+  </g>
+</svg>

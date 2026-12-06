@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Bright Living Room Wall -->
+    <path
+        android:fillColor="#F4F8F4"
+        android:pathData="M0,0h200v152h-200z" />
+
+    <!-- Warm Tile Floor -->
+    <path
+        android:fillColor="#E6EFE6"
+        android:pathData="M0,152h200v48h-200z" />
+    <path
+        android:strokeColor="#D3E2D4"
+        android:strokeWidth="1.5"
+        android:pathData="M0,152h200 M0,174h200" />
+
+    <!-- Two Bedroom Doors in Background (2PN Shared Apartment) -->
+    <path
+        android:fillColor="#DCE8DC"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M24,38 h38 v114 h-38 z" />
+    <path
+        android:fillColor="#78909C"
+        android:pathData="M55,94 a2.2,2.2 0 1,0 0,4.4 a2.2,2.2 0 1,0 0,-4.4 z" />
+
+    <path
+        android:fillColor="#DCE8DC"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M72,38 h38 v114 h-38 z" />
+    <path
+        android:fillColor="#78909C"
+        android:pathData="M103,94 a2.2,2.2 0 1,0 0,4.4 a2.2,2.2 0 1,0 0,-4.4 z" />
+
+    <!-- Tall Silver Refrigerator (Đủ nội thất) -->
+    <path
+        android:fillColor="#ECEFF1"
+        android:strokeColor="#B0BEC5"
+        android:strokeWidth="1.5"
+        android:pathData="M138,42 h40 a5,5 0 0,1 5,5 v105 h-50 v-105 a5,5 0 0,1 5,-5 z" />
+    <path
+        android:strokeColor="#B0BEC5"
+        android:strokeWidth="1.5"
+        android:pathData="M133,84 h50" />
+    <path
+        android:strokeColor="#78909C"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M140,62 v14 M140,94 v22" />
+
+    <!-- Cozy Social-Blue Shared Sofa -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M24,116 h88 a8,8 0 0,1 8,8 v28 h-104 v-28 a8,8 0 0,1 8,-8 z" />
+    <path
+        android:fillColor="#1877F2"
+        android:pathData="M16,128 h14 a5,5 0 0,1 5,5 v23 h-19 z M106,128 h18 v28 h-18 z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M32,134 h34 v16 h-34 z M68,134 h36 v16 h-36 z" />
+
+    <!-- Warm Throw Pillows -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M36,120 h16 a4,4 0 0,1 4,4 v10 h-20 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,120 h16 a4,4 0 0,1 4,4 v10 h-20 z" />
+
+    <!-- Wooden Coffee Table in Front -->
+    <path
+        android:fillColor="#A1887F"
+        android:pathData="M44,164 h66 a4,4 0 0,1 4,4 v6 h-74 v-6 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M50,174 h5 v12 h-5 z M99,174 h5 v12 h-5 z" />
+</vector>

@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <!-- Facebook Post Header: Dual Group Avatar (or Personal Avatar) + Title/Meta + ••• + ✕ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="8dp">
+
+        <!-- Variant A: Dual Avatar Stack for Group Posts (Square Group Cover + Ringed Author Avatar) -->
+        <FrameLayout
+            android:id="@+id/frameGroupAvatarStack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="top|start"
+                app:cardBackgroundColor="@color/loopi_mist"
+                app:cardCornerRadius="9dp"
+                app:cardElevation="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_groups"
+                        app:tint="@color/loopi_primary" />
+
+                    <ImageView
+                        android:id="@+id/ivGroupSquareCover"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+            <FrameLayout
+                android:id="@+id/btnSubAuthorAvatar"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_fb_avatar_ring_white">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/ivSubAuthorAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_margin="1dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Loopi.AccountAvatar" />
+
+                <TextView
+                    android:id="@+id/tvSubAuthorInitials"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/loopi_primary"
+                    android:textSize="@dimen/loopi_text_caption_min"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- Variant B: Single Circular Avatar for Personal Wall Posts -->
+        <FrameLayout
+            android:id="@+id/btnFeedAuthorAvatar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_fb_feed_avatar"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivFeedAuthorAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Loopi.AccountAvatar" />
+
+            <TextView
+                android:id="@+id/tvFeedAuthorInitials"
+                style="@style/TextAppearance.Loopi.Title"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:textColor="@color/account_avatar_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- Title & Sub-meta Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Line 1: Bold Group Name (when in group) OR Bold Author Name + optional Admin badge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFeedPrimaryHeader"
+                    style="@style/TextAppearance.Loopi.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:includeFontPadding="true"
+                    android:maxLines="1"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvFeedAdminBadge"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_chip_soft_blue_pill"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="2dp"
+                    android:text="Quản trị viên"
+                    android:textColor="@color/loopi_primary"
+                    android:textSize="@dimen/loopi_text_caption_min"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Line 2: Author Name (when in group) · Time · Location · 🌐 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFeedAuthorName"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:includeFontPadding="true"
+                    android:maxLines="1"
+                    android:maxWidth="120dp"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvFeedMetaSub"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="true"
+                    android:maxLines="1"
+                    android:maxWidth="220dp"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12sp" />
+
+                <ImageView
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_marginStart="4dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_fb_globe_filled"
+                    app:tint="@color/fb_text_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvFeedGroupBadge"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- ••• More Options -->
+        <ImageView
+            android:id="@+id/btnFeedMore"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_fb_feed_photo_btn"
+            android:clickable="true"
+            android:contentDescription="Tùy chọn bài viết"
+            android:focusable="true"
+            android:padding="11dp"
+            android:src="@drawable/cs_ic_dots_horizontal"
+            app:tint="@color/fb_text_secondary" />
+
+        <!-- ✕ Hide Post -->
+        <ImageView
+            android:id="@+id/btnFeedHide"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_fb_feed_photo_btn"
+            android:clickable="true"
+            android:contentDescription="Ẩn bài viết khỏi bảng tin"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/cs_ic_close"
+            app:tint="@color/fb_text_secondary" />
+    </LinearLayout>
+
+    <!-- Post Text Body (Caption + Price/Swap Pill + "... xem thêm") -->
+    <LinearLayout
+        android:id="@+id/layoutFeedTextBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/tvFeedTitle"
+            style="@style/TextAppearance.Loopi.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:includeFontPadding="true"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="3"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="15.5sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvFeedPrice"
+                style="@style/TextAppearance.Loopi.Price"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/loopi_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFeedStatusTag"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_fb_grid_status_pill"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvFeedDescription"
+            style="@style/TextAppearance.Loopi.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="3dp"
+            android:maxLines="3"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvFeedSeeMore"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:paddingVertical="2dp"
+            android:text="Xem thêm"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 100% Full-Bleed Edge-to-Edge Photo (0dp side margins) -->
+    <FrameLayout
+        android:id="@+id/frameFeedPhoto"
+        android:layout_width="match_parent"
+        android:layout_height="288dp"
+        android:background="@color/fb_surface_gray"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/ivFeedPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_gravity="top"
+            android:background="#14000000"
+            android:importantForAccessibility="no" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_gravity="bottom"
+            android:background="#14000000"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/tvFeedPhotoCount"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_fb_feed_photo_count_pill"
+            android:elevation="2dp"
+            android:includeFontPadding="false"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Reaction Count Badge (Left) & Comment Count (Right) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <FrameLayout
+            android:id="@+id/frameReactionBadge"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/bg_fb_feed_reaction_dot">
+
+            <ImageView
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_thumb_up_filled"
+                app:tint="@color/white" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvFeedLikesSummary"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/tvFeedCommentsSummary"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="40dp"
+            android:paddingHorizontal="6dp"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="12dp"
+        android:background="@color/fb_circle_btn" />
+
+    <!-- 3 Equal-Width Facebook Action Buttons: Thích | Bình luận | Chia sẻ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp">
+
+        <LinearLayout
+            android:id="@+id/btnFeedLike"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_feed_action_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivFeedLikeIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_thumb_up" />
+
+            <TextView
+                android:id="@+id/tvFeedLikeLabel"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Thích"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnFeedComment"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_feed_action_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_comment"
+                app:tint="@color/fb_text_secondary" />
+
+            <TextView
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Bình luận"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnFeedShare"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_feed_action_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivFeedThirdIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_share"
+                app:tint="@color/fb_text_secondary" />
+
+            <TextView
+                android:id="@+id/tvFeedThirdLabel"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Chia sẻ"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

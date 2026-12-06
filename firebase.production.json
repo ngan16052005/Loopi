@@ -1,0 +1,16 @@
+{
+  "firestore": {
+    "rules": "firestore.production.rules",
+    "indexes": "firestore.production.indexes.json"
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}

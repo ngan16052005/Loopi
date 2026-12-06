@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Preserve the existing authentication inputs independently of the shared form styling. -->
+    <style name="ThemeOverlay.Loopi.Auth" parent="">
+        <item name="textInputStyle">?attr/textInputOutlinedStyle</item>
+        <item name="colorError">@color/loopi_form_error</item>
+    </style>
+    <style name="Base.Theme.CampusShare" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorPrimary">@color/loopi_forest</item>
+        <item name="colorPrimaryVariant">@color/loopi_forest</item>
+        <item name="colorPrimaryInverse">@color/loopi_leaf</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:navigationBarColor">@color/text_primary</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSecondary">@color/loopi_leaf</item>
+        <item name="android:statusBarColor">@color/loopi_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/loopi_surface</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="fontFamily">@font/be_vietnam_pro</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Loopi.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Loopi.BottomSheet</item>
+        <item name="textInputStyle">@style/Widget.Loopi.TextField</item>
+        <item name="colorError">@color/loopi_form_error</item>
+    </style>
+    <style name="Theme.CampusShare" parent="Base.Theme.CampusShare" />
+    <style name="Theme.CampusShare.Launch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/loopi_surface</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.CampusShare</item>
+    </style>
+</resources>

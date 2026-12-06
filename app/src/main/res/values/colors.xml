@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Loopi Social Blue identity: modern social tech blue (#1877F2) with sky-cyan & warm accents. -->
+    <color name="loopi_forest">#1877F2</color>
+    <color name="loopi_leaf">#93C5FD</color>
+    <color name="loopi_mist">#E7F3FF</color>
+    <color name="loopi_accent">#FFA726</color>
+    <color name="loopi_primary">#1877F2</color>
+    <color name="loopi_secondary">#93C5FD</color>
+    <color name="loopi_background">#E7F3FF</color>
+    <color name="loopi_surface">#FFFFFF</color>
+    <color name="loopi_canvas">#F6F7F9</color>
+    <color name="loopi_divider">#E5E8ED</color>
+    <color name="loopi_action_text">#1857B7</color>
+    <color name="notification_unread_surface">#F4F8FF</color>
+    <color name="loopi_text">#1C1E21</color>
+    <color name="loopi_outline">#D8E4F8</color>
+    <color name="loopi_primary_pressed">#1464CC</color>
+    <color name="loopi_primary_disabled">#DCE7F7</color>
+    <color name="loopi_text_disabled">#5B6B82</color>
+    <color name="loopi_scrim">#0F294D</color>
+
+    <!-- Legacy names are retained so existing screens keep their bindings. -->
+    <color name="stylish_pink">#1877F2</color>
+    <color name="stylish_pink_light">#60A5FA</color>
+    <color name="stylish_pink_banner">#1D4ED8</color>
+    <color name="stylish_pink_soft">#E7F3FF</color>
+    <color name="stylish_social_bg">#F0F6FF</color>
+    <color name="stylish_blue">#1877F2</color>
+    <color name="stylish_blue_dark">#0F3A7D</color>
+    <color name="stylish_green">#1877F2</color>
+    <color name="stylish_green_light">#E7F3FF</color>
+    <color name="stylish_navy">#0F294D</color>
+    <color name="stylish_orange">#E58A25</color>
+    <color name="stylish_star_gold">#E6A629</color>
+
+    <color name="bg_page">@color/loopi_background</color>
+    <color name="bg_light">@color/loopi_background</color>
+    <color name="bg_input">#F0F4FA</color>
+    <color name="bg_payment_card">#F4F7FC</color>
+    <color name="bg_circle_btn">#EEF3FA</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#1C1E21</color>
+
+    <color name="border_input">#8A99AD</color>
+    <color name="border_field">#DCE5F2</color>
+    <color name="text_primary">@color/loopi_text</color>
+    <color name="text_secondary">#5B6573</color>
+    <color name="text_muted">#65676B</color>
+    <color name="text_hint">#65676B</color>
+    <color name="text_gray_light">#65676B</color>
+    <color name="text_prev">#B8C2D1</color>
+    <color name="text_strike">#7E8794</color>
+
+    <!-- Facebook-style Social Feed Tokens (Light Mode + Loopi Social Blue Brand) -->
+    <color name="fb_feed_canvas">#C9CCD1</color>
+    <color name="fb_surface_gray">#F0F2F5</color>
+    <color name="fb_circle_btn">#E4E6EB</color>
+    <color name="fb_hairline">#CED0D4</color>
+    <color name="fb_text_primary">#1C1E21</color>
+    <color name="fb_text_secondary">#65676B</color>
+</resources>

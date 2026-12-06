@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Loopi</string>
+    <string name="brand_tagline">Kết nối · Trao đổi · Sẻ chia</string>
+    <string name="welcome_marketplace_title">Kết nối &amp; Sẻ chia\ncùng Loopi.</string>
+    <string name="welcome_marketplace_description">Bảng tin cộng đồng cho đồ cũ, phòng trọ, đồ thất lạc và những món quà 0đ.</string>
+    <string name="welcome_action">Khám phá ngay</string>
+    <string name="onboarding_skip">Bỏ qua</string>
+    <string name="onboarding_prev">Trước</string>
+    <string name="onboarding_next">Tiếp tục</string>
+    <string name="onboarding_start">Bắt đầu ngay</string>
+    <string name="onboarding_page1_title">Cộng đồng sẻ chia quanh bạn</string>
+    <string name="onboarding_page1_desc">Mua bán đồ cũ, tìm đồ thất lạc, phòng trọ và tặng 0đ trên một bảng tin.</string>
+    <string name="onboarding_page2_title">Hội nhóm &amp; Lọc khu vực</string>
+    <string name="onboarding_page2_desc">Tham gia hội nhóm đúng nhu cầu và tìm tin nhanh quanh khu vực của bạn.</string>
+    <string name="onboarding_page3_title">Nhắn tin &amp; Đăng tin siêu gọn</string>
+    <string name="onboarding_page3_desc">Trao đổi trực tiếp, hẹn gặp dễ dàng và đăng bài chỉ với vài chạm.</string>
+    <string name="home_promo_title">Kết nối cùng Loopi</string>
+    <string name="home_promo_description">Trao món đồ bạn có, thêm một kết nối.</string>
+    <string name="home_search_hint">Tìm đồ cũ, phòng trọ, đồ thất lạc…</string>
+    <string name="home_hero_title">Đồ cũ.\nNiềm vui mới.</string>
+    <string name="home_hero_description">Trao món đồ còn tốt, đón thêm một niềm vui.</string>
+    <string name="home_hero_action">Đăng tin miễn phí</string>
+    <string name="home_categories">Danh mục</string>
+    <string name="home_view_all">Xem tất cả ›</string>
+    <string name="home_recommendations_title">Gợi ý cho bạn</string>
+    <string name="home_recommendations_description">Món đồ tốt đang chờ chủ mới</string>
+    <string name="home_recent_title">Vừa xem gần đây</string>
+    <string name="home_clear_recent">Xóa lịch sử</string>
+    <string name="save_post">Lưu tin</string>
+    <string name="auth_or">Hoặc</string>
+    <string name="auth_continue_google">Tiếp tục với Google</string>
+    <string name="auth_google_short">Google</string>
+    <string name="auth_guest_short">Khách</string>
+    <string name="auth_connecting_google">Đang kết nối Google…</string>
+    <!-- Optional manual override if google-services.json has not yet generated default_web_client_id -->
+    <string name="google_web_client_id" translatable="false"></string>
+    <string name="sign_up_underlined">Đăng ký</string>
+    <string name="login_underlined">Đăng nhập</string>
+    <string name="checkout_add_contact">Thêm thông tin giao dịch</string>
+    <string name="checkout_proceed_with_quantity">Thanh toán (%1$d)</string>
+    <string name="checkout_order_quantity">Số lượng: %1$d</string>
+    <string name="checkout_order_quantity_and_size">Số lượng: %1$d · Kích cỡ: %2$s</string>
+    <string name="checkout_delivery_details">%1$s · %2$s\n%3$s, %4$s</string>
+    <string name="explore_loading_listings">Đang tải tin đăng…</string>
+    <string name="feed_refresh_new_listings">Đã tải thêm %1$d tin mới</string>
+    <string name="feed_refresh_up_to_date">Bảng tin đã mới nhất</string>
+    <string name="saved_posts_title">Tin đã lưu</string>
+    <string name="saved_posts_search_hint">Tìm tin đã lưu</string>
+    <string name="saved_posts_listing_meta">%1$s · %2$s</string>
+    <plurals name="saved_posts_filtered_count">
+        <item quantity="one">%1$d kết quả trong %2$s</item>
+        <item quantity="other">%1$d kết quả trong %2$s</item>
+    </plurals>
+    <plurals name="explore_matching_listings">
+        <item quantity="one">%1$d tin phù hợp</item>
+        <item quantity="other">%1$d tin phù hợp</item>
+    </plurals>
+    <plurals name="saved_posts_count">
+        <item quantity="one">%1$d tin đã lưu</item>
+        <item quantity="other">%1$d tin đã lưu</item>
+    </plurals>
+    <plurals name="groups_result_count">
+        <item quantity="one">%1$d nhóm</item>
+        <item quantity="other">%1$d nhóm</item>
+    </plurals>
+    <string name="post_type_label">Loại tin *</string>
+    <string name="post_type_picker_title">Danh mục bài đăng</string>
+    <string name="post_preview_action">Xem trước</string>
+    <string name="post_publish_action">Đăng tin</string>
+    <string name="post_submit_for_approval">Gửi chờ duyệt</string>
+    <string name="post_save_changes">Lưu thay đổi</string>
+    <string name="home_quick_compose">Bạn muốn đăng gì?</string>
+</resources>

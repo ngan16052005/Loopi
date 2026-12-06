@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sectionAdminPanel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <TextView android:id="@+id/tvAccountAdminHeading"
+        style="@style/TextAppearance.Loopi.AccountSection"
+        android:text="@string/account_admin_heading" />
+    <LinearLayout android:id="@+id/layoutAdminActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:orientation="vertical"
+        android:background="@color/loopi_surface">
+        <LinearLayout android:id="@+id/menuAdminModeration" style="@style/Widget.Loopi.AccountRow">
+            <ImageView style="@style/Widget.Loopi.AccountIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_inbox_shield"
+                app:tint="@color/loopi_action_text" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+                <TextView style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/loopi_action_text"
+                    android:text="@string/account_admin_title" />
+                <TextView android:id="@+id/tvAdminModerationSummary"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:textSize="12sp"
+                    android:text="@string/account_admin_summary" />
+            </LinearLayout>
+            <ImageView style="@style/Widget.Loopi.AccountChevron"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_surface_gray"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:id="@+id/btnBackSavedPosts"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="-10dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_fb_saved_circle_touch"
+                android:clickable="true"
+                android:contentDescription="@string/inbox_back"
+                android:focusable="true"
+                android:padding="12dp"
+                android:src="@drawable/cs_ic_back"
+                app:tint="@color/fb_text_primary" />
+
+            <TextView
+                android:id="@+id/tvSavedPostsTitle"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="@string/saved_posts_title"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/tvSavedHeaderCountBadge"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_fb_saved_count_badge"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="11dp"
+                android:textColor="@color/loopi_action_text"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/savedSearchContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_saved_search"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="2dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_search"
+                app:tint="@color/fb_text_secondary" />
+
+            <EditText
+                android:id="@+id/etSearchSaved"
+                style="@style/TextAppearance.Loopi.Body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:hint="@string/saved_posts_search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:textColor="@color/fb_text_primary"
+                android:textColorHint="@color/fb_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/btnClearSavedSearch"
+                style="@style/TextAppearance.Loopi.Body"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_fb_saved_circle_touch"
+                android:clickable="true"
+                android:contentDescription="Xóa từ khóa tìm kiếm"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="×"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="22sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/scrollSavedPillarChips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:fadingEdgeLength="16dp"
+            android:paddingBottom="6dp"
+            android:requiresFadingEdge="horizontal"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    android:id="@+id/chipSavedAll"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_fb_saved_filter_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:minWidth="64dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Tất cả"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/chipSavedSecondHand"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_fb_saved_filter_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:minWidth="64dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Đồ cũ"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/chipSavedRoom"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_fb_saved_filter_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:minWidth="64dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Phòng trọ"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/chipSavedLostFound"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_fb_saved_filter_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:minWidth="64dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Thất lạc"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/chipSavedGiveaway"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_fb_saved_filter_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:minWidth="64dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Tặng 0đ"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/fb_circle_btn"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutSavedSummaryBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvSavedResultCount"
+            style="@style/TextAppearance.Loopi.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:paddingVertical="4dp"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnResetSavedFilter"
+            style="@style/TextAppearance.Loopi.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_fb_saved_reset_pill"
+            android:clickable="true"
+            android:contentDescription="Đặt lại bộ lọc tin đã lưu"
+            android:focusable="true"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingHorizontal="14dp"
+            android:text="Đặt lại"
+            android:textColor="@color/loopi_action_text"
+            android:textSize="12.5sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshSaved"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/fb_surface_gray">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSavedList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="11dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="24dp" />
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/layoutEmptySaved"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_fb_saved_empty_card"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="24dp"
+                        android:paddingVertical="32dp">
+
+                        <ImageView
+                            android:id="@+id/ivSavedEmptyIcon"
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_fb_saved_icon_ring"
+                            android:importantForAccessibility="no"
+                            android:padding="18dp"
+                            android:src="@drawable/cs_ic_heart"
+                            app:tint="@color/loopi_primary" />
+
+                        <TextView
+                            android:id="@+id/tvSavedEmptyTitle"
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/tvEmptySavedList"
+                            style="@style/TextAppearance.Loopi.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center"
+                            android:lineSpacingExtra="4dp"
+                            android:textColor="@color/fb_text_secondary"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSavedEmptyAction"
+                            style="@style/Widget.Loopi.PrimaryButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:minWidth="180dp"
+                            android:minHeight="48dp"
+                            android:paddingHorizontal="24dp"
+                            android:text="Khám phá ngay"
+                            android:textColor="@color/white"
+                            android:textSize="14.5sp"
+                            app:backgroundTint="@color/loopi_primary"
+                            app:cornerRadius="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

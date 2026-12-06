@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/demoNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/loopi_background"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:minHeight="48dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:text="Tài khoản Loopi ›"
+        android:textColor="@color/loopi_primary"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <!-- Facebook Android 2-Row Top App Shell -->
+    <LinearLayout
+        android:id="@+id/topShellContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <!-- Layer 1: ☰ loopi   [+]  🔍  💬 -->
+        <LinearLayout
+            android:id="@+id/topBrandRow"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="8dp">
+
+            <ImageView
+                android:id="@+id/btnTopMenu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Menu &amp; khu vực"
+                android:focusable="true"
+                android:padding="10dp"
+                android:src="@drawable/cs_ic_menu_bars"
+                app:tint="@color/fb_text_primary" />
+
+            <ImageView
+                android:id="@+id/ivBrandMark"
+                android:layout_width="88dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/app_name"
+                android:focusable="true"
+                android:scaleType="fitStart"
+                android:src="@drawable/ic_loopi_header_lockup" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvBrandWordmark"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:text="Loopi"
+                android:visibility="gone" />
+
+            <!-- [+] Create Post -->
+            <FrameLayout
+                android:id="@+id/tabPostContainer"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="Đăng tin mới"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <FrameLayout
+                    android:id="@+id/tabCartFloating"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fb_circle_btn">
+
+                    <ImageView
+                        android:id="@+id/ivTabCart"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_plus_box"
+                        app:tint="@color/fb_text_primary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvTabCart"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Đăng tin"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 🔍 Search -->
+            <FrameLayout
+                android:id="@+id/btnTopSearch"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="2dp"
+                android:clickable="true"
+                android:contentDescription="Tìm kiếm"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fb_circle_btn">
+
+                    <ImageView
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_search"
+                        app:tint="@color/fb_text_primary" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <!-- 💬 Messenger / Direct Chat -->
+            <FrameLayout
+                android:id="@+id/tabSearch"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="2dp"
+                android:clickable="true"
+                android:contentDescription="Tin nhắn"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fb_circle_btn">
+
+                    <ImageView
+                        android:id="@+id/ivTabSearch"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_messenger"
+                        app:tint="@color/fb_text_primary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/viewChatBadgeNav"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="@drawable/bg_badge_nav_orange"
+                    android:elevation="2dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="18dp"
+                    android:minHeight="18dp"
+                    android:paddingHorizontal="4dp"
+                    android:text="1"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/loopi_text_caption_min"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvTabSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Tin nhắn"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Layer 2: 5-Icon Facebook Top Navigation Strip (🏠 🏪 👥 🔔 👤) -->
+        <LinearLayout android:baselineAligned="false"
+            android:id="@+id/topIconTabRow"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:weightSum="5">
+
+            <!-- 1. Home Feed -->
+            <FrameLayout
+                android:id="@+id/tabHome"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="Trang chủ"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/ivTabHome"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_home"
+                    app:tint="@color/loopi_primary" />
+
+                <View
+                    android:id="@+id/indicatorTabHome"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@drawable/bg_fb_nav_indicator" />
+
+                <TextView
+                    android:id="@+id/tvTabHome"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Trang chủ"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 2. Marketplace Explore -->
+            <FrameLayout
+                android:id="@+id/tabWishlist"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="Khám phá chợ đồ cũ"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/ivTabWishlist"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_storefront"
+                    app:tint="@color/fb_text_secondary" />
+
+                <View
+                    android:id="@+id/indicatorTabWishlist"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@drawable/bg_fb_nav_indicator"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvTabWishlist"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Khám phá"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 3. Community Groups (👥) -->
+            <FrameLayout
+                android:id="@+id/tabGroupsTop"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="Hội nhóm cộng đồng"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/ivTabGroupsTop"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_groups"
+                    app:tint="@color/fb_text_secondary" />
+
+                <View
+                    android:id="@+id/indicatorTabGroups"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@drawable/bg_fb_nav_indicator"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 5. Notifications (🔔) -->
+            <FrameLayout
+                android:id="@+id/tabNotificationsTop"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="Thông báo"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <FrameLayout
+                    android:id="@+id/btnMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:contentDescription="Thông báo"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <ImageView
+                        android:id="@+id/ivTabNotificationsTop"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_bell"
+                        app:tint="@color/fb_text_secondary" />
+
+                    <TextView
+                        android:id="@+id/viewTopBellBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="9dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_badge_nav_orange"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:minWidth="18dp"
+                        android:minHeight="18dp"
+                        android:paddingHorizontal="4.5dp"
+                        android:singleLine="true"
+                        android:text="1"
+                        android:textColor="@color/white"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+
+                <View
+                    android:id="@+id/indicatorTabNotifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@drawable/bg_fb_nav_indicator"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 6. Profile / Account (👤 circular avatar) -->
+            <FrameLayout
+                android:id="@+id/tabSetting"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="Cá nhân"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/ivTabSetting"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_user_circle"
+                    app:tint="@color/fb_text_secondary" />
+
+                <View
+                    android:id="@+id/indicatorTabSetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:layout_gravity="bottom"
+                    android:layout_marginHorizontal="8dp"
+                    android:background="@drawable/bg_fb_nav_indicator"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvTabSetting"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Cá nhân"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/loopi_divider" />
+    </LinearLayout>
+
+    <!-- Main Fragment Viewport (Full-bleed to bottom gesture bar) -->
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Legacy Bottom Bar Stub (Hidden under Facebook Top-Nav layout) -->
+    <FrameLayout
+        android:id="@+id/bottomBarContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+</LinearLayout>

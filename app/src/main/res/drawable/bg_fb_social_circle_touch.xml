@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <inset android:inset="5dp">
+            <shape android:shape="oval">
+                <solid android:color="#D8DADF" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:inset="5dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/fb_circle_btn" />
+            </shape>
+        </inset>
+    </item>
+</selector>

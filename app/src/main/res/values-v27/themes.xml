@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CampusShare" parent="Base.Theme.CampusShare">
+        <item name="android:navigationBarColor">@color/loopi_surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="ThemeOverlay.Loopi.BottomSheet" parent="Base.ThemeOverlay.Loopi.BottomSheet">
+        <item name="android:navigationBarColor">@color/loopi_form_background</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

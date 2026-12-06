@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/loopi_surface"
+    android:orientation="vertical">
+
+    <!-- Facebook Android Notifications Top Header: ☰ Thông báo      🔍 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/loopi_surface"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="52dp"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="6dp">
+
+            <ImageView
+                android:id="@+id/btnBackNotifications"
+                android:layout_width="46dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Quay lại"
+                android:focusable="true"
+                android:padding="12dp"
+                android:src="@drawable/cs_ic_back"
+                android:visibility="gone"
+                app:tint="@color/fb_text_primary" />
+
+            <ImageView
+                android:id="@+id/btnMenuNotifications"
+                android:layout_width="46dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Menu tùy chọn thông báo"
+                android:focusable="true"
+                android:padding="11dp"
+                android:src="@drawable/cs_ic_menu_bars"
+                app:tint="@color/fb_text_primary" />
+
+            <TextView
+                android:id="@+id/tvNotificationsTitle"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="Thông báo"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="24sp" />
+
+            <ImageView
+                android:id="@+id/btnToggleNotificationSearch"
+                android:layout_width="44dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Tìm kiếm thông báo"
+                android:focusable="true"
+                android:paddingHorizontal="11dp"
+                android:paddingVertical="13dp"
+                android:src="@drawable/cs_ic_search"
+                app:tint="@color/fb_text_primary" />
+        </LinearLayout>
+
+        <!-- Collapsible Search Bar (revealed when tapping 🔍) -->
+        <LinearLayout
+            android:id="@+id/layoutNotificationSearchBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_fb_search_pill"
+                android:gravity="center_vertical"
+                android:minHeight="44dp"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="2dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cs_ic_search"
+                    app:tint="@color/fb_text_secondary" />
+
+                <EditText
+                    android:id="@+id/etSearchNotifications"
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Tìm trong thông báo..."
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:minHeight="48dp"
+                    android:singleLine="true"
+                    android:textColor="@color/fb_text_primary"
+                    android:textColorHint="@color/fb_text_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/btnClearNotificationSearch"
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Xóa tìm kiếm"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="×"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="22sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnCloseNotificationSearch"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="10dp"
+                android:text="Đóng"
+                android:textColor="@color/loopi_primary"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Clean Facebook Sub-Filter Strip: Tất cả | Chưa đọc ... Đọc hết / Xóa đã đọc -->
+        <LinearLayout
+            android:id="@+id/layoutNotificationFilterRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/chipAllNotifications"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_fb_groups_subtab_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:minWidth="64dp"
+                android:minHeight="44dp"
+                android:paddingHorizontal="14dp"
+                android:text="Tất cả"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/chipUnreadNotifications"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/bg_fb_groups_subtab_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:minWidth="68dp"
+                android:minHeight="44dp"
+                android:paddingHorizontal="14dp"
+                android:text="Chưa đọc"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="13.5sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:id="@+id/btnClearReadNotifications"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Xóa các thông báo đã đọc"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="44dp"
+                android:paddingHorizontal="10dp"
+                android:text="Xóa đã đọc"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btnMarkAllRead"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="Đánh dấu tất cả thông báo là đã đọc"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:minHeight="44dp"
+                android:paddingHorizontal="10dp"
+                android:text="Đọc hết"
+                android:textColor="@color/loopi_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/dividerNotificationHeader"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/fb_circle_btn"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <!-- Notification List / Skeleton / Empty State -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshNotifications"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/loopi_surface">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvNotifications"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="20dp" />
+
+            <include
+                android:id="@+id/skeletonNotifications"
+                layout="@layout/layout_skeleton_notifications" />
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/layoutNotificationsEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/fb_surface_gray"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_fb_notif_empty_card"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="24dp"
+                        android:paddingVertical="32dp">
+
+                        <ImageView
+                            android:id="@+id/ivEmptyNotificationsIcon"
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:background="@drawable/bg_fb_notif_icon_ring"
+                            android:importantForAccessibility="no"
+                            android:padding="18dp"
+                            android:src="@drawable/cs_ic_bell"
+                            app:tint="@color/loopi_primary" />
+
+                        <TextView
+                            android:id="@+id/tvNotificationEmptyTitle"
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center"
+                            android:text="Chưa có thông báo"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/tvNotificationEmptyBody"
+                            style="@style/TextAppearance.Loopi.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:gravity="center"
+                            android:lineSpacingExtra="4dp"
+                            android:text="Tin nhắn mới, bình luận, lượt thích và duyệt bài nhóm sẽ tự động cập nhật tại đây."
+                            android:textColor="@color/fb_text_secondary"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnShowAllNotifications"
+                            style="@style/Widget.Loopi.SecondaryButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:minWidth="180dp"
+                            android:minHeight="48dp"
+                            android:paddingHorizontal="22dp"
+                            android:text="Xem tất cả thông báo"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="14sp"
+                            android:visibility="gone"
+                            app:backgroundTint="@color/fb_circle_btn"
+                            app:cornerRadius="10dp"
+                            app:strokeWidth="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnExploreFromNotifications"
+                            style="@style/Widget.Loopi.PrimaryButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:fontFamily="@font/be_vietnam_pro"
+                            android:minWidth="180dp"
+                            android:minHeight="48dp"
+                            android:paddingHorizontal="24dp"
+                            android:text="Khám phá bảng tin"
+                            android:textColor="@color/white"
+                            android:textSize="14.5sp"
+                            android:visibility="gone"
+                            app:backgroundTint="@color/loopi_primary"
+                            app:cornerRadius="10dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

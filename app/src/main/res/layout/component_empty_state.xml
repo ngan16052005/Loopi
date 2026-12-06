@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_fb_card_12"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="28dp">
+
+        <FrameLayout
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:background="@drawable/bg_fb_icon_circle_blue">
+
+            <ImageView
+                android:id="@+id/ivEmptyIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_empty_sprout_box" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/emptyTitle"
+            style="@style/TextAppearance.Loopi.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:includeFontPadding="true"
+            android:lineSpacingExtra="2dp"
+            android:text="Chưa có món đồ nào"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/emptyMessage"
+            style="@style/TextAppearance.Loopi.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:includeFontPadding="true"
+            android:lineSpacingExtra="3dp"
+            android:text="Hãy quay lại sau để khám phá những món đồ mới nhé."
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="13.5sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/emptyAction"
+            style="@style/Widget.Loopi.PrimaryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="24dp"
+            android:text="Khám phá ngay"
+            android:textColor="@color/white"
+            android:visibility="gone"
+            app:backgroundTint="@color/loopi_primary"
+            app:cornerRadius="10dp" />
+    </LinearLayout>
+</LinearLayout>

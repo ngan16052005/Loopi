@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="post_description_label">Mô tả *</string>
+    <string name="post_photo_format_limit">JPG, PNG · Tối đa 5 ảnh</string>
+    <string name="post_photo_found_tip">Tối đa 5 ảnh. Che thông tin trên giấy tờ.</string>
+    <string name="post_photos_add">Thêm ảnh · tối đa 5 ảnh</string>
+    <string name="post_photos_manage">Đã đủ 5 ảnh · chạm ảnh để chỉnh</string>
+    <string name="post_photos_limit">Tối đa 5 ảnh. Chạm ảnh thu nhỏ để xóa hoặc sắp xếp trước khi thêm ảnh mới.</string>
+    <string name="post_photos_hint">Ảnh đầu tiên là ảnh bìa. Chạm từng ảnh để đổi thứ tự hoặc xóa.</string>
+    <string name="post_photos_count">%1$d/5 ảnh · ảnh bìa</string>
+    <string name="post_photo_sample_count">Ảnh minh họa mẫu (%1$d/%2$d)</string>
+    <string name="post_photo_cover">Ảnh bìa</string>
+    <string name="post_photo_number">Ảnh %1$d</string>
+    <string name="post_photo_cover_description">Ảnh %1$d, ảnh bìa. Chạm để sắp xếp hoặc xóa.</string>
+    <string name="post_photo_description">Ảnh %1$d. Chạm để đặt làm ảnh bìa, sắp xếp hoặc xóa.</string>
+    <string name="post_photo_make_cover">Đặt làm ảnh bìa</string>
+    <string name="post_photo_move_left">Chuyển sang trái</string>
+    <string name="post_photo_move_right">Chuyển sang phải</string>
+    <string name="post_photo_remove">Xóa ảnh khỏi tin</string>
+    <string name="post_photo_actions_close">Đóng</string>
+    <string name="post_photos_importing">Đang chuẩn bị ảnh từ thư viện…</string>
+    <string name="post_photos_import_failed">Chưa thể đọc ảnh. Hãy chọn ảnh khác, tối đa 20 MB mỗi ảnh.</string>
+    <string name="post_photos_upload_start">Đang chuẩn bị và tải ảnh…</string>
+    <string name="post_photos_upload_progress">Đang tải ảnh %1$d/%2$d · %3$d%%</string>
+    <string name="post_listing_saving">Ảnh đã sẵn sàng. Đang lưu tin trên Loopi…</string>
+    <string name="post_publish_failed">%1$s Bản nháp được giữ lại; bạn có thể thử đăng lại.</string>
+    <string name="post_cloud_preview_photos">Ảnh đính kèm, tên hiển thị và nội dung tin sẽ được công khai. Số điện thoại trong hồ sơ vẫn được giữ riêng.</string>
+    <string name="post_cloud_preview_no_photos">Tin sẽ hiển thị ảnh minh họa mặc định. Thêm ảnh thật để mọi người dễ theo dõi thông tin. Số điện thoại vẫn được giữ riêng.</string>
+</resources>

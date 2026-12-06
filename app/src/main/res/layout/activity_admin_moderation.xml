@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_surface_gray"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Pure White Facebook Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/white"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:id="@+id/btnBackAdmin"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Quay lại"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/cs_ic_back"
+            app:tint="@color/fb_text_primary" />
+
+        <TextView
+            style="@style/TextAppearance.Loopi.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:text="Quản trị &amp; Kiểm duyệt"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/btnRefreshAdmin"
+            style="@style/TextAppearance.Loopi.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_fb_admin_tab_active"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:paddingHorizontal="14dp"
+            android:text="Làm mới"
+            android:textColor="@color/loopi_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fb_circle_btn"
+        android:importantForAccessibility="no" />
+
+    <!-- 3 Facebook KPI Summary Cards -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_card_12"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:id="@+id/tvStatOpenReports"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="0"
+                android:textColor="#B42318"
+                android:textSize="21sp" />
+
+            <TextView
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="Chờ duyệt"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_card_12"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:id="@+id/tvStatActiveListings"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="0"
+                android:textColor="@color/loopi_primary"
+                android:textSize="21sp" />
+
+            <TextView
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="Đang hiển thị"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fb_card_12"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="12dp">
+
+            <TextView
+                android:id="@+id/tvStatRemovedListings"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="0"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="21sp" />
+
+            <TextView
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:text="Tin đã gỡ"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Facebook Rounded Search Pill -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_fb_admin_search_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="2dp">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/cs_ic_search"
+            app:tint="@color/fb_text_secondary" />
+
+        <EditText
+            android:id="@+id/etSearchAdmin"
+            style="@style/TextAppearance.Loopi.Body"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="@font/be_vietnam_pro"
+            android:hint="Tìm tiêu đề tin, người đăng, lý do…"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="@color/fb_text_primary"
+            android:textColorHint="@color/fb_text_secondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/btnClearAdminSearch"
+            style="@style/TextAppearance.Loopi.Body"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Xóa tìm kiếm"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="×"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="22sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Facebook Filter Pill Tabs -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fadingEdgeLength="20dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <TextView
+                android:id="@+id/chipAdminPendingReports"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_fb_admin_tab_active"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="Chờ xử lý"
+                android:textColor="@color/loopi_primary"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/chipAdminProcessedReports"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_fb_admin_tab_inactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="Đã xử lý"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/chipAdminAllListings"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_fb_admin_tab_inactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="Tin Cloud"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/chipAdminRemovedListings"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_fb_admin_tab_inactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="Tin đã gỡ"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/chipAdminGroups"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_fb_admin_tab_inactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingHorizontal="14dp"
+                android:text="Hội nhóm"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/tvAdminResultCount"
+        style="@style/TextAppearance.Loopi.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="6dp"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:text="Đang tải dữ liệu kiểm duyệt…"
+        android:textColor="@color/fb_text_secondary"
+        android:textSize="12.5sp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAdminItems"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="24dp" />
+
+        <!-- Clean Facebook Empty-Queue Card State -->
+        <LinearLayout
+            android:id="@+id/layoutAdminEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_fb_card_12"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="28dp">
+
+                <FrameLayout
+                    android:layout_width="68dp"
+                    android:layout_height="68dp"
+                    android:background="@drawable/bg_fb_icon_circle_blue">
+
+                    <ImageView
+                        android:id="@+id/ivAdminEmptyIcon"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_empty_sprout_box" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvAdminEmptyTitle"
+                    style="@style/TextAppearance.Loopi.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:text="Không có báo cáo chờ xử lý"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvAdminEmptyDesc"
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Cộng đồng hiện chưa có báo cáo vi phạm mới cần xử lý."
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/btnAdminEmptyAction"
+                    style="@style/TextAppearance.Loopi.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_fb_primary_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:minWidth="132dp"
+                    android:paddingHorizontal="22dp"
+                    android:text="Làm mới"
+                    android:textColor="@color/white"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

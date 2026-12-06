@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.14"
+        android:scaleY="0.14"
+        android:translateX="18.16"
+        android:translateY="18.16">
+        <!-- White Loopi Ribbon Path -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M 160,142 C 160,142 165,300 165,328 C 165,372 195,400 240,400 C 278,400 310,375 330,338 C 348,300 370,255 402,278 C 425,295 428,335 410,365 C 390,398 350,406 315,398 C 285,390 268,368 268,345"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="50" />
+        <!-- Leaf Sprout -->
+        <group
+            android:pivotX="390"
+            android:pivotY="180"
+            android:rotation="32"
+            android:translateX="390"
+            android:translateY="180">
+            <path
+                android:fillColor="#56BA36"
+                android:pathData="M 0,52 C -10,22 15,-14 62,-32 C 62,20 42,52 0,52 Z" />
+            <path
+                android:fillColor="#00000000"
+                android:pathData="M 0,52 Q 26,22 56,-24"
+                android:strokeColor="#FFFFFF"
+                android:strokeLineCap="round"
+                android:strokeWidth="3.5" />
+        </group>
+    </group>
+</vector>

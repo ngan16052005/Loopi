@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_circle_btn">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarHome"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/fb_circle_btn"
+        android:elevation="0dp"
+        app:elevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_scrollFlags="scroll|enterAlways|snap">
+
+            <!-- Layer 3: 1-Line Facebook Composer ("Bạn muốn đăng gì?" + Photo icon) -->
+            <LinearLayout
+                android:id="@+id/cardQuickCompose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:gravity="center_vertical"
+                android:minHeight="62dp"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="6dp">
+
+                <FrameLayout
+                    android:id="@+id/btnComposeAvatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_fb_feed_avatar"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivComposeAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Loopi.AccountAvatar" />
+
+                    <TextView
+                        android:id="@+id/tvComposeInitials"
+                        style="@style/TextAppearance.Loopi.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:text="L"
+                        android:textColor="@color/account_avatar_text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/btnQuickComposeInput"
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_fb_feed_compose_pill"
+                    android:clickable="true"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/home_quick_compose"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    android:id="@+id/btnQuickPhoto"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_fb_feed_photo_btn"
+                    android:clickable="true"
+                    android:contentDescription="Đăng bài kèm ảnh"
+                    android:focusable="true"
+                    android:padding="12dp"
+                    android:src="@drawable/cs_ic_image_gallery"
+                    app:tint="@color/loopi_primary" />
+            </LinearLayout>
+
+            <!-- 6dp Facebook Feed Separator -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:background="@color/fb_circle_btn"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshHome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Layer 4: Full-Bleed Edge-to-Edge Social Feed (True Recycling RecyclerView) -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSocialFeed"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="16dp" />
+
+            <include
+                android:id="@+id/skeletonHomeFeed"
+                layout="@layout/layout_skeleton_social_feed" />
+
+            <!-- Empty State Card -->
+            <LinearLayout
+                android:id="@+id/layoutFeedEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_fb_feed_empty_card"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_empty_sprout_box" />
+
+                <TextView
+                    android:id="@+id/tvFeedEmptyTitle"
+                    style="@style/TextAppearance.Loopi.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="Đang tải bảng tin cộng đồng…" />
+
+                <TextView
+                    android:id="@+id/tvFeedEmptyDesc"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="Các bài viết mới từ hội nhóm và thành viên sẽ hiển thị tại đây." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFeedEmptyCreate"
+                    style="@style/Widget.Loopi.PrimaryButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Đăng bài đầu tiên" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/footerLoadMore"
+                layout="@layout/layout_load_more_footer" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

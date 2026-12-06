@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_login_email">Email đăng nhập: %1$s</string>
+    <string name="profile_loading">Đang tải hồ sơ đã lưu. Email đăng nhập của bạn đã được hiển thị ở trên.</string>
+    <string name="profile_missing">Bạn chưa tạo hồ sơ cá nhân. Thêm tên hiển thị rồi chọn Tạo hồ sơ. Số điện thoại và địa chỉ có thể bổ sung sau.</string>
+    <string name="profile_load_failed">Chưa tải được thông tin hồ sơ. %1$s Chọn Thử tải lại để tiếp tục.</string>
+    <string name="profile_conflict">Hồ sơ đã thay đổi trên thiết bị khác. Nội dung bạn đang sửa vẫn được giữ; tải hồ sơ mới trước khi lưu.</string>
+    <string name="profile_private">Thông tin bên dưới được lưu riêng trong tài khoản của bạn. Email liên hệ có thể khác email đăng nhập.</string>
+    <string name="account_profile_heading">Hồ sơ cá nhân</string>
+    <string name="account_profile_missing">Thêm tên hiển thị để hoàn thiện tài khoản. Số điện thoại và khu vực có thể bổ sung sau.</string>
+    <string name="account_profile_saved">%1$s\nHồ sơ đã lưu trong tài khoản của bạn.</string>
+    <string name="account_profile_loading">%1$sĐang cập nhật thông tin hồ sơ…</string>
+    <string name="account_profile_load_failed">%1$sChưa cập nhật được hồ sơ. Bạn có thể thử tải lại hoặc tiếp tục khám phá Loopi.</string>
+    <string name="account_profile_loading_button">Đang tải hồ sơ…</string>
+    <string name="account_profile_complete">Hoàn thiện hồ sơ</string>
+    <string name="account_profile_edit">Chỉnh sửa hồ sơ</string>
+    <string name="account_profile_retry">Thử tải hồ sơ</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Soft Neutral Background -->
+    <path
+        android:fillColor="#F4F5F7"
+        android:pathData="M0,0h200v200h-200z" />
+
+    <path
+        android:fillColor="#E5E9F0"
+        android:pathData="M100,20a80,80 0 1,0 0.1,0z" />
+
+    <!-- Metal Keyring Loop -->
+    <path
+        android:strokeColor="#A0AAB5"
+        android:strokeWidth="6"
+        android:pathData="M100,26 a22,22 0 1,0 0,44 a22,22 0 1,0 0,-44 z" />
+    <path
+        android:strokeColor="#CAD3DC"
+        android:strokeWidth="4"
+        android:pathData="M100,26 a22,22 0 1,0 0,44 a22,22 0 1,0 0,-44 z" />
+
+    <!-- Keychain Connector Link -->
+    <path
+        android:fillColor="#718096"
+        android:pathData="M94,58 h12 v16 h-12 z" />
+
+    <!-- Smartkey Body (Sleek Modern Fob) -->
+    <path
+        android:fillColor="#1A202C"
+        android:pathData="M70,72 h60 a18,18 0 0,1 18,18 v72 a24,24 0 0,1 -24,24 h-48 a24,24 0 0,1 -24,-24 v-72 a18,18 0 0,1 18,-18 z" />
+
+    <!-- Subtle Bevel Gradient Outer -->
+    <path
+        android:fillColor="#2D3748"
+        android:pathData="M74,78 h52 a14,14 0 0,1 14,14 v66 a18,18 0 0,1 -18,18 h-44 a18,18 0 0,1 -18,-18 v-66 a14,14 0 0,1 14,-14 z" />
+
+    <!-- LED Status Light at Top of Fob -->
+    <path
+        android:fillColor="#E53E3E"
+        android:pathData="M100,86 a2.5,2.5 0 1,0 0,5 a2.5,2.5 0 1,0 0,-5 z" />
+
+    <!-- Button 1: Lock / Locate (Silver metallic) -->
+    <path
+        android:fillColor="#4A5568"
+        android:pathData="M84,98 h32 a6,6 0 0,1 6,6 v12 a6,6 0 0,1 -6,6 h-32 a6,6 0 0,1 -6,-6 v-12 a6,6 0 0,1 6,-6 z" />
+    <path
+        android:fillColor="#CBD5E0"
+        android:pathData="M100,105 a3,3 0 1,0 0,6 a3,3 0 1,0 0,-6 z" />
+
+    <!-- Button 2: Alarm / Horn -->
+    <path
+        android:fillColor="#4A5568"
+        android:pathData="M84,130 h32 a6,6 0 0,1 6,6 v12 a6,6 0 0,1 -6,6 h-32 a6,6 0 0,1 -6,-6 v-12 a6,6 0 0,1 6,-6 z" />
+    <!-- Speaker Wave / Honda Icon on Button 2 -->
+    <path
+        android:strokeColor="#CBD5E0"
+        android:strokeWidth="2"
+        android:pathData="M97,138 l6,0 l3,-3 v10 l-3,-3 l-6,0 z" />
+
+    <!-- Honda Silver Wing Emblem / Brand Mark -->
+    <path
+        android:fillColor="#A0AEC0"
+        android:pathData="M92,162 h16 v2 h-16 z" />
+</vector>

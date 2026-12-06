@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Public identifiers only. Override the gateway per build environment after deployment. -->
+    <string name="cloudinary_cloud_name" translatable="false">py4nfxxx</string>
+    <string name="cloudinary_firebase_project_id" translatable="false">campusshare-bfa0b</string>
+    <!-- Production gateway verified against the production Firebase project. -->
+    <string name="cloudinary_gateway_url" translatable="false">https://loopi-photos.loopi-firestore-tests.workers.dev</string>
+</resources>

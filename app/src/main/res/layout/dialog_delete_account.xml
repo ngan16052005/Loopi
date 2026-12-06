@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_loopi_form_dialog"
+    android:fillViewport="false">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="22dp"
+            android:paddingVertical="22dp">
+
+            <!-- Header Danger Badge, Title & Account Pill -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_fb_icon_circle_danger">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_form_delete"
+                        app:tint="@color/loopi_form_error" />
+                </FrameLayout>
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.FormTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:text="Xóa tài khoản vĩnh viễn"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="19sp" />
+
+                <TextView
+                    android:id="@+id/tvDeleteAccountEmail"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_fb_onboard_error_banner"
+                    android:ellipsize="middle"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/loopi_form_error"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <!-- Destructive Impact Warning Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_fb_onboard_error_banner"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:lineSpacingExtra="3dp"
+                    android:text="• Tài khoản, hồ sơ, tin đăng, ảnh và nội dung trò chuyện do bạn gửi sẽ được xóa vĩnh viễn. Tin nhắn của người còn lại có thể được giữ với hồ sơ của bạn đã ẩn danh.\n• Quá trình không thể hoàn tác và có thể đã xóa một phần dữ liệu nếu mất mạng. Hãy mở lại phần Xóa tài khoản, nhập mật khẩu để tiếp tục; đừng sử dụng tài khoản trong lúc xóa.\n• Ảnh đại diện, bản nháp và trạng thái trò chuyện riêng của tài khoản trên thiết bị này được dọn sau khi xóa tài khoản đăng nhập thành công."
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <!-- Re-auth Password Field -->
+            <LinearLayout
+                android:id="@+id/layoutDeletePasswordGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.Loopi.FormLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="0dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:labelFor="@id/etDeleteAccountPassword"
+                    android:text="Mật khẩu hiện tại để xác nhận *"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:addStatesFromChildren="true"
+                    android:background="@drawable/bg_loopi_form_field"
+                    android:gravity="center_vertical"
+                    android:minHeight="52dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="2dp">
+
+                    <EditText
+                        android:id="@+id/etDeleteAccountPassword"
+                        style="@style/Widget.Loopi.FormInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints="password"
+                        android:background="@null"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:hint="Nhập mật khẩu hiện tại"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:minHeight="52dp"
+                        android:paddingHorizontal="0dp"
+                        android:paddingVertical="12dp"
+                        android:saveEnabled="false"
+                        android:singleLine="true"
+                        android:textColor="@color/fb_text_primary"
+                        android:textColorHint="@color/fb_text_secondary"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:id="@+id/btnToggleDeletePassword"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="Hiện mật khẩu"
+                        android:focusable="true"
+                        android:padding="12dp"
+                        android:src="@drawable/cs_ic_eye"
+                        app:tint="@color/text_muted" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Google Re-auth Hint -->
+            <TextView
+                android:id="@+id/tvDeleteGoogleReauthHint"
+                style="@style/TextAppearance.Loopi.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_fb_auth_legal_body"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:lineSpacingExtra="3dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="10dp"
+                android:text="Tài khoản này đăng nhập bằng Google. Bấm &quot;Xác thực Google &amp; xóa&quot; để xác nhận lại danh tính trước khi xóa vĩnh viễn."
+                android:textColor="@color/fb_text_primary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Progress Banner -->
+            <TextView
+                android:id="@+id/tvDeleteAccountProgress"
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_fb_auth_feedback_banner"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="9dp"
+                android:textColor="@color/loopi_action_text"
+                android:textSize="12.5sp"
+                android:visibility="gone" />
+
+            <!-- Inline Error Banner -->
+            <TextView
+                android:id="@+id/tvDeleteAccountError"
+                style="@style/TextAppearance.Loopi.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/bg_fb_onboard_error_banner"
+                android:fontFamily="@font/be_vietnam_pro"
+                android:lineSpacingExtra="2dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="9dp"
+                android:textColor="@color/loopi_form_error"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/btnCancelDeleteAccount"
+                    style="@style/TextAppearance.Loopi.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_fb_secondary_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="12dp"
+                    android:text="Giữ tài khoản"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/btnConfirmDeleteAccount"
+                    style="@style/TextAppearance.Loopi.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_fb_onboard_danger_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="12dp"
+                    android:text="Xóa vĩnh viễn"
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</ScrollView>

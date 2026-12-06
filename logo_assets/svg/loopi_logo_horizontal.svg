@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340">
+  <defs>
+    <linearGradient id="hIconGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#8CD838"/>
+      <stop offset="40%" stop-color="#5BBD36"/>
+      <stop offset="100%" stop-color="#0E782B"/>
+    </linearGradient>
+    <filter id="hShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0a461b" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Left Icon (Scale: 260x260) -->
+  <g transform="translate(40, 40)">
+    <rect width="260" height="260" rx="64" fill="url(#hIconGrad)" filter="url(#hShadow)"/>
+    <g transform="scale(0.5078) translate(0, 0)">
+      <!-- White Ribbon -->
+      <path d="M 160 142
+               C 160 142 165 300 165 328
+               C 165 372 195 400 240 400
+               C 278 400 310 375 330 338
+               C 348 300 370 255 402 278
+               C 425 295 428 335 410 365
+               C 390 398 350 406 315 398
+               C 285 390 268 368 268 345"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="50"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+      <!-- Leaf -->
+      <g transform="translate(390, 180) rotate(32)">
+        <path d="M 0 52 C -10 22 15 -14 62 -32 C 62 20 42 52 0 52 Z" fill="#56BA36"/>
+        <path d="M 6 44 C 2 22 20 0 54 -20 C 50 6 34 32 6 44 Z" fill="#8CD838" opacity="0.45"/>
+        <path d="M 0 52 Q 26 22 56 -24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Typography: "Loopi" + Tagline -->
+  <g transform="translate(350, 60)">
+    <!-- Main wordmark Loopi in deep dark forest green -->
+    <text x="0" y="130"
+          font-family="system-ui, -apple-system, 'SF Pro Rounded', 'Nunito', 'Comfortaa', sans-serif"
+          font-size="142"
+          font-weight="900"
+          fill="#0B3014"
+          letter-spacing="-1">Loop<tspan dx="-6">i</tspan></text>
+
+    <!-- Green Leaf on letter 'i' -->
+    <g transform="translate(382, 36) rotate(30)">
+      <path d="M 0 34
+               C -6 14 10 -8 40 -20
+               C 40 14 26 34 0 34 Z"
+            fill="#56BA36"/>
+      <path d="M 4 28
+               C 2 14 14 0 34 -12
+               C 30 4 20 22 4 28 Z"
+            fill="#8CD838" opacity="0.5"/>
+    </g>
+
+    <!-- Tagline: "Đồ cũ, giá trị mới." -->
+    <text x="5" y="215"
+          font-family="system-ui, -apple-system, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif"
+          font-size="46"
+          font-weight="700"
+          font-style="italic"
+          fill="#1C4B29"
+          letter-spacing="0.5">Đồ cũ, giá trị mới.</text>
+
+    <!-- Green Smile Swoosh Underline under "mới." -->
+    <path d="M 330 240
+             Q 390 252 445 238
+             Q 455 236 460 238
+             Q 400 258 330 240 Z"
+          fill="#82D135"/>
+  </g>
+</svg>

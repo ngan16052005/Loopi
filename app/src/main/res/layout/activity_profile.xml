@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/fb_surface_gray"
+    android:orientation="vertical">
+
+    <!-- Top App Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:paddingHorizontal="8dp"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/btnBackProfile"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
+            android:src="@drawable/cs_ic_back"
+            app:tint="@color/fb_text_primary"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Quay lại"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            style="@style/TextAppearance.Loopi.FormTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Chỉnh sửa hồ sơ"
+            android:textColor="@color/fb_text_primary"
+            android:layout_weight="1"
+            android:textSize="17sp"
+            android:paddingStart="0dp"
+            android:paddingEnd="48dp"
+            android:paddingVertical="12dp"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fb_hairline" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profileFormScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="24dp"
+            android:focusableInTouchMode="true">
+
+            <!-- Card 1: Avatar + Auth Summary -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_fb_form_section_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:baselineAligned="false"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <FrameLayout
+                        android:id="@+id/btnPickAvatarActivity"
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="Đổi ảnh đại diện"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivProfileAvatar"
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:layout_gravity="center"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_user_vector"
+                            android:padding="4dp"
+                            android:background="@drawable/bg_fb_form_avatar_ring"
+                            android:importantForAccessibility="no"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+                        <FrameLayout
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="bottom|end"
+                            android:background="@drawable/bg_loopi_profile_edit_badge">
+
+                            <ImageView
+                                android:layout_width="13dp"
+                                android:layout_height="13dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_account_edit"
+                                app:tint="@color/white"
+                                android:importantForAccessibility="no" />
+                        </FrameLayout>
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.Loopi.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Ảnh đại diện &amp; hồ sơ"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="15.5sp" />
+
+                        <TextView
+                            style="@style/TextAppearance.Loopi.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Chạm vào ảnh để đổi ảnh đại diện hiển thị với mọi người."
+                            android:textColor="@color/fb_text_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvProfileAuthEmail"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="@color/loopi_primary"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvProfileStatus"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="3dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Card 2: Contact Details -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_fb_form_section_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Thông tin liên hệ"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="15.5sp" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="Cập nhật tên và liên hệ để mọi người dễ trao đổi."
+                    android:textColor="@color/fb_text_secondary" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputProfileName"
+                    style="@style/Widget.Loopi.TextField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:hint="Tên hiển thị"
+                    app:boxStrokeErrorColor="#D93025"
+                    app:errorTextColor="#D93025">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etAccountHolder"
+                        style="@style/TextAppearance.Loopi.FormBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:paddingVertical="14dp"
+                        android:singleLine="true"
+                        android:inputType="textPersonName|textCapWords"
+                        android:imeOptions="actionNext"
+                        android:autofillHints="name"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputProfilePhone"
+                    style="@style/Widget.Loopi.TextField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Số điện thoại / Zalo"
+                    app:boxStrokeErrorColor="#D93025"
+                    app:errorTextColor="#D93025">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPincode"
+                        style="@style/TextAppearance.Loopi.FormBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:paddingVertical="14dp"
+                        android:singleLine="true"
+                        android:inputType="phone"
+                        android:imeOptions="actionNext"
+                        android:autofillHints="phone"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputProfileEmail"
+                    style="@style/Widget.Loopi.TextField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Email"
+                    app:boxStrokeErrorColor="#D93025"
+                    app:errorTextColor="#D93025">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etProfileEmail"
+                        style="@style/TextAppearance.Loopi.FormBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:paddingVertical="14dp"
+                        android:singleLine="true"
+                        android:inputType="textEmailAddress"
+                        android:imeOptions="actionNext"
+                        android:autofillHints="emailAddress"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- Card 3: Location & Security -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_fb_form_section_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Khu vực giao dịch &amp; Bảo mật"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputProfileAddress"
+                    style="@style/Widget.Loopi.TextField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Địa chỉ"
+                    app:boxStrokeErrorColor="#D93025"
+                    app:errorTextColor="#D93025">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etAddress"
+                        style="@style/TextAppearance.Loopi.FormBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:paddingVertical="14dp"
+                        android:maxLines="3"
+                        android:inputType="textPostalAddress|textCapSentences"
+                        android:imeOptions="actionNext"
+                        android:autofillHints="postalAddress"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputProfileCity"
+                    style="@style/Widget.Loopi.TextField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Tỉnh / Thành phố"
+                    app:boxStrokeErrorColor="#D93025"
+                    app:endIconContentDescription="Chọn nhanh tỉnh / thành phố"
+                    app:endIconDrawable="@drawable/ic_location_pin"
+                    app:endIconMode="custom"
+                    app:endIconTint="@color/loopi_primary"
+                    app:errorTextColor="#D93025">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etCity"
+                        style="@style/TextAppearance.Loopi.FormBody"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:paddingVertical="14dp"
+                        android:singleLine="true"
+                        android:inputType="textCapWords"
+                        android:imeOptions="actionDone"
+                        android:autofillHints="addressLocality"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/tvChangePassword"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:minHeight="48dp"
+                    android:text="Đổi mật khẩu"
+                    android:textAllCaps="false"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/fb_circle_btn"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/fb_hairline" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp"
+        android:orientation="vertical"
+        android:background="@color/white">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveProfile"
+            style="@style/Widget.Loopi.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cornerRadius="10dp"
+            android:text="Lưu thay đổi" />
+    </LinearLayout>
+</LinearLayout>

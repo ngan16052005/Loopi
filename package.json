@@ -1,0 +1,26 @@
+{
+  "name": "loopi-firestore-tests",
+  "private": true,
+  "description": "Local Firestore Security Rules tests for the Loopi Android app",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "audit:high": "npm audit --audit-level=high",
+    "test:cloudinary-gateway": "node --test --test-concurrency=1 backend/cloudinary/test/*.test.mjs",
+    "test:android:marketplace": "firebase emulators:exec --only auth,firestore,storage --project demo-loopi-rules --config firebase.android-tests.json \"node tests/android/run-marketplace-emulator.mjs\"",
+    "test:android:ui": "firebase emulators:exec --only auth,firestore,storage --project demo-loopi-rules --config firebase.android-tests.json \"node tests/android/run-marketplace-emulator.mjs --ui\"",
+    "test:storage": "firebase emulators:exec --only storage --project demo-loopi-rules --config firebase.json \"node --test --test-concurrency=1 tests/storage/*.test.mjs\"",
+    "test:firestore": "firebase emulators:exec --only firestore --project demo-loopi-rules --config firebase.json \"node --test --test-concurrency=1 tests/firestore/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.3.0",
+    "firebase-tools": "15.36.0"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.14.7"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:gravity="center_horizontal"
+    android:minHeight="@dimen/loopi_touch_target"
+    android:orientation="vertical"
+    android:paddingVertical="@dimen/loopi_space_1">
+
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_category_tile">
+
+        <ImageView android:importantForAccessibility="no"
+            android:id="@+id/ivCategory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_cat_secondhand" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvCategoryName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/loopi_space_2"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:gravity="center"
+        android:maxLines="2"
+        android:minLines="1"
+        android:text="Đồ cũ"
+        android:textColor="@color/text_primary"
+        android:textSize="11sp" />
+</LinearLayout>

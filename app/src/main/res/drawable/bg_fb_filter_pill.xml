@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <inset android:insetTop="6dp" android:insetBottom="6dp">
+            <shape>
+                <solid android:color="@color/loopi_mist" />
+                <corners android:radius="18dp" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetTop="6dp" android:insetBottom="6dp">
+            <shape>
+                <solid android:color="@color/fb_circle_btn" />
+                <corners android:radius="18dp" />
+            </shape>
+        </inset>
+    </item>
+</selector>

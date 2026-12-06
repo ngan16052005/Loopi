@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/loopi_debug_network_security_config">
+        <activity
+            android:name=".ui.post.CreatePostEmulatorFixtureActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.auth.AccountStatusEmulatorFixtureActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.ProfileEmulatorFixtureActivity"
+            android:exported="false" />
+    </application>
+</manifest>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/loopi_surface"
+    android:orientation="vertical">
+
+    <!-- Section Header: Hôm nay / Trước đó -->
+    <TextView
+        android:id="@+id/tvNotificationGroup"
+        style="@style/TextAppearance.Loopi.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/loopi_surface"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
+        android:text="Hôm nay"
+        android:textColor="@color/fb_text_primary"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <!-- Seamless Facebook Notification Row -->
+    <FrameLayout
+        android:id="@+id/cardNotification"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/loopi_surface"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="80dp"
+            android:orientation="horizontal"
+            android:paddingVertical="10dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="4dp">
+
+            <!-- Dual-Badge Avatar Stack (56dp Circular Avatar + 26dp Overlapping Type Badge) -->
+            <FrameLayout
+                android:layout_width="60dp"
+                android:layout_height="60dp">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardNotificationAvatar"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="top|start"
+                    app:cardBackgroundColor="#DFE3E8"
+                    app:cardCornerRadius="28dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:id="@+id/ivNotificationAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/cs_ic_fb_avatar_silhouette" />
+
+                    <TextView
+                        android:id="@+id/tvNotificationAvatarInitials"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </androidx.cardview.widget.CardView>
+
+                <FrameLayout
+                    android:id="@+id/flNotificationIconBg"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_fb_notif_subbadge_blue">
+
+                    <ImageView
+                        android:id="@+id/ivNotificationIcon"
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cs_ic_bell_filled"
+                        app:tint="@color/white" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <!-- Rich Copy Column -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvNotificationTitle"
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:lineSpacingExtra="1.5dp"
+                    android:maxLines="2"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvNotificationBody"
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1.5dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:lineSpacingExtra="2dp"
+                    android:maxLines="3"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvNotificationTime"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/viewUnreadDot"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/btnNotificationMore"
+                android:layout_width="44dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_fb_notif_circle_touch"
+                android:clickable="true"
+                android:contentDescription="Tùy chọn thông báo"
+                android:focusable="true"
+                android:padding="13dp"
+                android:src="@drawable/cs_ic_dots_horizontal"
+                app:tint="@color/fb_text_primary" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <View
+        android:id="@+id/viewNotificationDivider"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <!-- Facebook Footer Button: "Xem thông báo trước đó" -->
+    <TextView
+        android:id="@+id/btnSeeEarlierNotifications"
+        style="@style/TextAppearance.Loopi.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_fb_notif_see_earlier_btn"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/be_vietnam_pro"
+        android:gravity="center"
+        android:minHeight="42dp"
+        android:paddingHorizontal="16dp"
+        android:text="Xem thông báo trước đó"
+        android:textColor="@color/fb_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</LinearLayout>

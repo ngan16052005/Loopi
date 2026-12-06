@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Product photos are intentionally public. Private account media has no match here.
+    match /listing-images/{uid}/{listingId}/{filename} {
+      function validName() {
+        return uid.matches('[A-Za-z0-9_-]{1,128}')
+          && listingId.matches('[A-Za-z0-9_-]{1,128}')
+          && filename.matches('[a-f0-9]{64}\\.jpg');
+      }
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow get: if validName();
+      allow list: if false;
+      allow create: if validName() && owner()
+        && resource == null
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      // A published image's content cannot change underneath an existing listing.
+      allow update: if false;
+      allow delete: if validName() && owner();
+    }
+  }
+}

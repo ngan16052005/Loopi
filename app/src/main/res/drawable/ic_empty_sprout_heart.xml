@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <path
+        android:fillColor="#EBF4FF"
+        android:pathData="M128,134 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <!-- Spark Star above Heart -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M128,36 Q131,58 152,61 Q131,64 128,86 Q125,64 104,61 Q125,58 128,36 Z" />
+
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M128,102 C140,80 172,76 190,94 C208,112 204,146 176,170 C155,188 138,198 128,204 C118,198 101,188 80,170 C52,146 48,112 66,94 C84,76 116,80 128,102 Z" />
+
+    <path
+        android:strokeColor="#DBEAFE"
+        android:strokeWidth="11.5"
+        android:strokeLineCap="round"
+        android:pathData="M104,100 C88,100 76,112 76,128 C76,134 77,139 79,144" />
+</vector>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Smooth gradient from fresh lime green to rich emerald green -->
+    <linearGradient id="loopiGradient" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#8CD838"/>
+      <stop offset="40%" stop-color="#5BBD36"/>
+      <stop offset="100%" stop-color="#0E782B"/>
+    </linearGradient>
+    <filter id="iconShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0a461b" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Green Squircle Background with Shadow -->
+  <rect width="460" height="460" x="26" y="26" rx="110" fill="url(#loopiGradient)" filter="url(#iconShadow)"/>
+
+  <!-- Subtle Top Highlight -->
+  <rect width="450" height="220" x="31" y="31" rx="105" fill="white" opacity="0.07"/>
+
+  <!-- Logo Ribbon and Leaf Symbol Group -->
+  <g>
+    <!-- White Loopi Monoline Ribbon Loop -->
+    <!-- Stylized 'l' continuous ribbon that sweeps into a rounded loop 'o' -->
+    <path d="M 160 142
+             C 160 142 165 300 165 328
+             C 165 372 195 400 240 400
+             C 278 400 310 375 330 338
+             C 348 300 370 255 402 278
+             C 425 295 428 335 410 365
+             C 390 398 350 406 315 398
+             C 285 390 268 368 268 345"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="50"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Green Leaf Sprouting atop loop -->
+    <g transform="translate(390, 180) rotate(32)">
+      <!-- Leaf Silhouette -->
+      <path d="M 0 52
+               C -10 22 15 -14 62 -32
+               C 62 20 42 52 0 52 Z"
+            fill="#56BA36"/>
+      <!-- Inner Glow -->
+      <path d="M 6 44
+               C 2 22 20 0 54 -20
+               C 50 6 34 32 6 44 Z"
+            fill="#8CD838" opacity="0.45"/>
+      <!-- White Leaf Center Vein -->
+      <path d="M 0 52 Q 26 22 56 -24"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            opacity="0.8"/>
+    </g>
+  </g>
+</svg>

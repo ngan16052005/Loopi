@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Warm Pastel Background -->
+    <path
+        android:fillColor="#FFF8F0"
+        android:pathData="M0,0h200v200h-200z" />
+
+    <path
+        android:fillColor="#FFE8D6"
+        android:pathData="M100,20a80,80 0 1,0 0.1,0z" />
+
+    <!-- Table Surface -->
+    <path
+        android:fillColor="#DDBEA9"
+        android:pathData="M10,165 h180 a6,6 0 0,1 6,6 v12 h-192 v-12 a6,6 0 0,1 6,-6 z" />
+
+    <!-- Book 1 (Bottom, Red / Coral) -->
+    <path
+        android:fillColor="#E76F51"
+        android:pathData="M35,140 h130 a4,4 0 0,1 4,4 v18 a4,4 0 0,1 -4,4 h-130 a4,4 0 0,1 -4,-4 v-18 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#F4A261"
+        android:pathData="M35,140 h15 v26 h-15 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M150,144 h14 v18 h-14 z" />
+
+    <!-- Book 2 (Middle, Emerald Green) -->
+    <path
+        android:fillColor="#2A9D8F"
+        android:pathData="M45,112 h110 a4,4 0 0,1 4,4 v18 a4,4 0 0,1 -4,4 h-110 a4,4 0 0,1 -4,-4 v-18 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#264653"
+        android:pathData="M45,112 h14 v26 h-14 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M140,116 h14 v18 h-14 z" />
+
+    <!-- Book 3 (Top, Blue / Indigo) -->
+    <path
+        android:fillColor="#4392F9"
+        android:pathData="M52,84 h95 a4,4 0 0,1 4,4 v18 a4,4 0 0,1 -4,4 h-95 a4,4 0 0,1 -4,-4 v-18 a4,4 0 0,1 4,-4 z" />
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M52,84 h12 v26 h-12 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M132,88 h14 v18 h-14 z" />
+
+    <!-- Open Book on Top (Yellow / Cream pages) -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M65,70 C75,60 88,60 98,66 C108,60 121,60 131,70 L134,74 C123,65 110,65 100,72 C90,65 77,65 65,74 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M66,68 C76,58 88,58 98,64 L98,61 C88,55 76,55 66,65 Z M100,64 C110,58 122,58 132,68 L132,65 C122,55 110,55 100,61 Z" />
+
+    <!-- Free / 0đ Floating Heart Ribbon Tag -->
+    <path
+        android:fillColor="@color/stylish_pink"
+        android:pathData="M148,45 a10,10 0 0,1 16,0 l2,2 l2,-2 a10,10 0 0,1 16,14 l-18,18 l-18,-18 a10,10 0 0,1 0,-14 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M162,50 h8 v3 h-8 z M166,46 v11 h-2 v-11 z" />
+</vector>

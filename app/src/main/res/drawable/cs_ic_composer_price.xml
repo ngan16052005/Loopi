@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/fb_text_primary"
+        android:fillType="evenOdd"
+        android:pathData="M4.0,5.8C4.0,4.81 4.81,4.0 5.8,4.0H11.4C11.93,4.0 12.44,4.21 12.81,4.59L20.11,11.89C20.89,12.67 20.89,13.94 20.11,14.72L14.72,20.11C13.94,20.89 12.67,20.89 11.89,20.11L4.59,12.81C4.21,12.44 4.0,11.93 4.0,11.4V5.8ZM8.2,6.6A1.6,1.6 0 1,0 8.2,9.8A1.6,1.6 0 1,0 8.2,6.6Z" />
+</vector>

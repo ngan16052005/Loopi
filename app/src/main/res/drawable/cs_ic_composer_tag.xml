@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/fb_text_primary"
+        android:pathData="M9.5,4.2A3.3,3.3 0 1,1 9.5,10.8A3.3,3.3 0 1,1 9.5,4.2Z" />
+    <path
+        android:fillColor="@color/fb_text_primary"
+        android:pathData="M3.0,18.0C3.0,14.8 5.9,12.5 9.5,12.5C10.5,12.5 11.35,12.7 12.1,13.02V15.5L15.5,18.9C15.68,19.08 15.55,19.2 15.2,19.2H4.2C3.54,19.2 3.0,18.66 3.0,18.0Z" />
+    <path
+        android:fillColor="@color/fb_text_primary"
+        android:fillType="evenOdd"
+        android:pathData="M13.8,12.8C13.8,12.36 14.16,12.0 14.6,12.0H17.1C17.37,12.0 17.62,12.11 17.81,12.29L20.9,15.38C21.37,15.85 21.37,16.61 20.9,17.08L18.28,19.7C17.81,20.17 17.05,20.17 16.58,19.7L14.09,17.21C13.9,17.02 13.8,16.77 13.8,16.5V12.8ZM15.5,12.95A0.85,0.85 0 1,0 15.5,14.65A0.85,0.85 0 1,0 15.5,12.95Z" />
+</vector>

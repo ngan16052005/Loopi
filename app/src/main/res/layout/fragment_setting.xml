@@ -1,0 +1,810 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/accountScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_surface_gray"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
+
+        <!-- Authentic Facebook Menu Top Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/loopi_surface"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="10dp">
+
+            <TextView
+                android:id="@+id/tvAccountTitle"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account_title"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="24sp" />
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp">
+
+                <View
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no" />
+
+                <ImageView
+                    android:id="@+id/btnAccountNotifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/account_notifications"
+                    android:focusable="true"
+                    android:padding="13dp"
+                    android:src="@drawable/cs_ic_bell"
+                    app:tint="@color/fb_text_primary" />
+
+                <TextView
+                    android:id="@+id/badgeAccountNotifications"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_badge_nav_orange"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:includeFontPadding="false"
+                    android:minWidth="17dp"
+                    android:minHeight="17dp"
+                    android:paddingHorizontal="4dp"
+                    android:singleLine="true"
+                    android:text="1"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/fb_circle_btn"
+            android:importantForAccessibility="no" />
+
+        <!-- Profile Identity Card (Facebook Menu 12dp White Card) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_fb_card_12"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="12dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="8dp">
+
+            <FrameLayout
+                android:id="@+id/btnPickAvatarSetting"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:clickable="true"
+                android:contentDescription="@string/account_change_avatar"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                <FrameLayout
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fb_icon_circle_blue">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivSettingAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.Loopi.AccountAvatar" />
+
+                    <TextView
+                        android:id="@+id/tvAccountInitials"
+                        style="@style/TextAppearance.Loopi.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/account_avatar_text"
+                        android:textSize="19sp" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/badgeAvatarEdit"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_loopi_profile_edit_badge"
+                    android:importantForAccessibility="no">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_account_edit"
+                        app:tint="@color/white" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvHeaderUserName"
+                    style="@style/TextAppearance.Loopi.Heading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvHeaderUserLocation"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="12.5sp" />
+
+                <FrameLayout
+                    android:id="@+id/btnAccountIdentityState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:minWidth="48dp"
+                    android:minHeight="48dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="2dp">
+
+                    <TextView
+                        android:id="@+id/tvAccountIdentityState"
+                        style="@style/TextAppearance.Loopi.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical|start"
+                        android:background="@drawable/bg_fb_social_badge_blue"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:text="@string/account_local_profile"
+                        android:textColor="@color/loopi_action_text"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btnEditProfileHeader"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/bg_fb_social_circle_touch"
+                android:clickable="true"
+                android:contentDescription="@string/account_edit_profile"
+                android:focusable="true"
+                android:padding="14dp"
+                android:src="@drawable/ic_account_edit"
+                app:tint="@color/fb_text_primary" />
+        </LinearLayout>
+
+        <!-- Facebook Menu 3-Card Shortcut Grid -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/shortcutMyPosts"
+                style="@style/Widget.Loopi.AccountShortcut"
+                android:background="@drawable/bg_fb_card_12"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_account_box"
+                    app:tint="@color/loopi_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/account_my_posts"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAccountPostCount"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/loopi_primary"
+                    android:textSize="@dimen/loopi_text_caption_min"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/statBoxSaved"
+                style="@style/Widget.Loopi.AccountShortcut"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_fb_card_12"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/cs_ic_heart"
+                    app:tint="@color/loopi_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/account_saved_posts"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSavedCountBadgeMenu"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/loopi_primary"
+                    android:textSize="@dimen/loopi_text_caption_min"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/menuPublicProfile"
+                style="@style/Widget.Loopi.AccountShortcut"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_fb_card_12"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:src="@drawable/cs_ic_user"
+                    app:tint="@color/loopi_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/account_public_profile"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPublicProfileSub"
+                    style="@style/TextAppearance.Loopi.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Xem uy tín"
+                    android:textColor="@color/fb_text_secondary"
+                    android:textSize="@dimen/loopi_text_caption_min" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ViewStub
+            android:id="@+id/accountAdminPanelStub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout="@layout/account_admin_panel" />
+
+        <!-- Section 1: Preferences Grouped Card -->
+        <TextView
+            android:id="@+id/tvAccountPreferencesHeading"
+            style="@style/TextAppearance.Loopi.AccountSection"
+            android:text="@string/account_preferences_heading"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/layoutAccountPreferences"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_fb_card_12"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/menuMyOrders"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle_blue"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_account_box"
+                    app:tint="@color/loopi_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Đơn mua &amp; đơn bán"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="14.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvMyOrdersSummary"
+                        style="@style/TextAppearance.Loopi.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Theo dõi đơn đặt mua &amp; chốt đơn"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuEditContactInfo"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/cs_ic_user"
+                    app:tint="@color/fb_text_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.AccountRow"
+                    android:text="@string/account_personal_info"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/tvChangePassword"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_loopi_lock"
+                    app:tint="@color/fb_text_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/account_security"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="14.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvAccountSecuritySummary"
+                        style="@style/TextAppearance.Loopi.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/account_security_summary"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuNotificationSettings"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/cs_ic_bell"
+                    app:tint="@color/fb_text_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/account_notification_settings"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="14.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvAccountNotificationSummary"
+                        style="@style/TextAppearance.Loopi.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Nhận thông báo &amp; cảnh báo tìm kiếm"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuAccountLocation"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_account_location"
+                    app:tint="@color/fb_text_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/account_my_location"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="14.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvAccountLocation"
+                        style="@style/TextAppearance.Loopi.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section 2: Support & Info Grouped Card -->
+        <TextView
+            android:id="@+id/tvAccountSupportHeading"
+            style="@style/TextAppearance.Loopi.AccountSection"
+            android:text="@string/account_support_heading"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/layoutAccountSupport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_fb_card_12"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/menuHelpCenter"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_account_help"
+                    app:tint="@color/fb_text_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.AccountRow"
+                    android:text="@string/account_help_center"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuSafetyGuide"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_inbox_shield"
+                    app:tint="@color/fb_text_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.AccountRow"
+                    android:text="@string/account_safe_trading"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuBlockedUsers"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_account_moderation"
+                    app:tint="@color/fb_text_primary" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/account_blocked_moderation"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="14.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvBlockedModerationSummary"
+                        style="@style/TextAppearance.Loopi.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Chưa chặn tài khoản hay ẩn bài nào"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuLegalPrivacy"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_account_policy"
+                    app:tint="@color/fb_text_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.AccountRow"
+                    android:text="@string/account_legal_privacy"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                style="@style/Widget.Loopi.AccountDivider"
+                android:layout_marginStart="64dp"
+                android:background="@color/fb_circle_btn" />
+
+            <LinearLayout
+                android:id="@+id/menuAboutLoopi"
+                style="@style/Widget.Loopi.AccountRow">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_fb_icon_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_account_leaf"
+                    app:tint="@color/fb_text_primary" />
+
+                <TextView
+                    style="@style/TextAppearance.Loopi.AccountRow"
+                    android:text="@string/account_about"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    style="@style/Widget.Loopi.AccountChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Facebook Menu Full-Width Secondary Action Pill -->
+        <TextView
+            android:id="@+id/btnLogoutAccount"
+            style="@style/TextAppearance.Loopi.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_fb_secondary_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp"
+            android:text="@string/account_exit_preview"
+            android:textColor="@color/fb_text_primary"
+            android:textSize="14.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvAccountVersion"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textColor="@color/fb_text_secondary"
+            android:textSize="@dimen/loopi_text_caption_min" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

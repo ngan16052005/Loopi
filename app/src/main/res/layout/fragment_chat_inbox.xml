@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fb_surface_gray"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <!-- Pure White Header Block with Hairline Divider -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="4dp">
+
+            <ImageView
+                android:id="@+id/btnBackInbox"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="-10dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/inbox_back"
+                android:focusable="true"
+                android:padding="12dp"
+                android:src="@drawable/cs_ic_back"
+                android:visibility="gone"
+                app:tint="@color/fb_text_primary" />
+
+            <TextView
+                android:id="@+id/tvInboxTitle"
+                style="@style/TextAppearance.Loopi.Heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/inbox_title"
+                android:textColor="@color/fb_text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/btnInboxOptions"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_inbox_filter_button"
+                    android:clickable="true"
+                    android:contentDescription="@string/inbox_filter_options"
+                    android:drawablePadding="6dp"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:minWidth="76dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="@string/inbox_filter_button"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp"
+                    app:drawableStartCompat="@drawable/cs_ic_filter"
+                    app:drawableTint="@color/fb_text_primary" />
+
+                <View
+                    android:id="@+id/inboxFilterDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="@drawable/bg_dot_active_pink"
+                    android:importantForAccessibility="no"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvGuestInboxNotice"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_fb_chat_safety_banner"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/inbox_guest_notice"
+            android:textColor="@color/fb_text_secondary"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_fb_search_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="2dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cs_ic_search"
+                app:tint="@color/fb_text_secondary" />
+
+            <EditText
+                android:id="@+id/etSearchInbox"
+                style="@style/TextAppearance.Loopi.Body"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/inbox_search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/fb_text_primary"
+                android:textColorHint="@color/fb_text_secondary"
+                android:textSize="14.5sp" />
+
+            <TextView
+                android:id="@+id/btnClearInboxSearch"
+                style="@style/TextAppearance.Loopi.Body"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/inbox_clear_search"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="×"
+                android:textColor="@color/fb_text_secondary"
+                android:textSize="22sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chipFilterAll"
+                style="@style/TextAppearance.Loopi.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_inbox_segment_tab"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:minWidth="76dp"
+                android:minHeight="48dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/inbox_all"
+                android:textColor="@color/loopi_primary"
+                android:textSize="13.5sp" />
+
+            <LinearLayout
+                android:id="@+id/tabInboxUnread"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_inbox_segment_tab"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    android:id="@+id/chipFilterUnread"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:text="@string/inbox_unread"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp" />
+
+                <TextView
+                    android:id="@+id/tvInboxCountBadge"
+                    style="@style/TextAppearance.Loopi.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_fb_chat_unread_badge"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:minWidth="20dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="1dp"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/loopi_text_caption_min"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/fb_circle_btn"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutInboxResults"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/fb_surface_gray"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvInboxResults"
+            style="@style/TextAppearance.Loopi.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:paddingVertical="8dp"
+            android:textColor="@color/fb_text_secondary" />
+
+        <TextView
+            android:id="@+id/btnClearInboxType"
+            style="@style/TextAppearance.Loopi.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/inbox_clear_type"
+            android:textColor="@color/loopi_primary" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/fb_surface_gray">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvInboxConversations"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/fb_surface_gray"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingTop="6dp"
+            android:paddingBottom="24dp" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/layoutEmptyInbox"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/fb_surface_gray"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_fb_inbox_empty_card"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="24dp"
+                    android:paddingVertical="32dp">
+
+                    <ImageView
+                        android:id="@+id/ivEmptyInboxIcon"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:background="@drawable/bg_fb_inbox_icon_ring"
+                        android:importantForAccessibility="no"
+                        android:padding="18dp"
+                        android:src="@drawable/cs_ic_chat"
+                        app:tint="@color/loopi_primary" />
+
+                    <TextView
+                        android:id="@+id/tvEmptyInboxTitle"
+                        style="@style/TextAppearance.Loopi.Title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="center"
+                        android:text="@string/inbox_empty_title"
+                        android:textColor="@color/fb_text_primary"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/tvEmptyInbox"
+                        style="@style/TextAppearance.Loopi.Body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:paddingHorizontal="4dp"
+                        android:textColor="@color/fb_text_secondary"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnResetInboxFilter"
+                        style="@style/Widget.Loopi.PrimaryButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/be_vietnam_pro"
+                        android:minWidth="180dp"
+                        android:minHeight="48dp"
+                        android:paddingHorizontal="24dp"
+                        android:text="@string/inbox_reset"
+                        android:textColor="@color/white"
+                        android:textSize="14.5sp"
+                        app:backgroundTint="@color/loopi_primary"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</LinearLayout>

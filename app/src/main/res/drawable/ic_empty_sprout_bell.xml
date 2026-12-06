@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <!-- Soft Circular Sky-Blue Backdrop -->
+    <path
+        android:fillColor="#EBF4FF"
+        android:pathData="M128,134 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+
+    <!-- Bell Clapper -->
+    <path
+        android:fillColor="#1877F2"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M128,190 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0" />
+
+    <!-- Spark Star above Bell -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M128,28 Q131,50 152,53 Q131,56 128,78 Q125,56 104,53 Q125,50 128,28 Z" />
+
+    <!-- Friendly Bell Dome -->
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M128,76 C158,76 176,98 176,128 C176,152 186,164 196,174 C200,178 198,186 190,186 H66 C58,186 56,178 60,174 C70,164 80,152 80,128 C80,98 98,76 128,76 Z" />
+
+    <!-- Soft Left Highlight Curve -->
+    <path
+        android:strokeColor="#DBEAFE"
+        android:strokeWidth="11"
+        android:strokeLineCap="round"
+        android:pathData="M108,96 C95,102 90,115 90,130 C90,141 88,150 84,158" />
+
+    <!-- Lower Bell Rim Accent Line -->
+    <path
+        android:strokeColor="#0F3A7D"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:pathData="M76,170 H180" />
+</vector>

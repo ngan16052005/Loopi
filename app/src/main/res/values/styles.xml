@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.Loopi.Heading" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/loopi_text</item>
+    </style>
+    <style name="TextAppearance.Loopi.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/loopi_text</item>
+    </style>
+    <style name="TextAppearance.Loopi.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/loopi_text</item>
+    </style>
+    <style name="TextAppearance.Loopi.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.Loopi.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Loopi.Price" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/loopi_primary</item>
+    </style>
+    <style name="TextAppearance.Loopi.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Widget.Loopi.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/loopi_button_height</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/loopi_primary_button_tint</item>
+        <item name="android:textColor">@color/loopi_primary_button_text</item>
+        <item name="cornerRadius">@dimen/loopi_radius_pill</item>
+        <item name="rippleColor">@color/loopi_secondary</item>
+    </style>
+    <style name="Widget.Loopi.SecondaryButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/loopi_button_height</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/loopi_secondary_button_tint</item>
+        <item name="android:textColor">@color/loopi_primary</item>
+        <item name="strokeColor">@color/loopi_outline</item>
+        <item name="cornerRadius">@dimen/loopi_radius_pill</item>
+        <item name="rippleColor">@color/loopi_secondary</item>
+    </style>
+    <style name="Widget.Loopi.PaymentOption" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:buttonTint">@color/loopi_primary</item>
+        <item name="android:background">@drawable/bg_loopi_payment_option</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/loopi_text</item>
+    </style>
+
+    <style name="Widget.Loopi.FilterChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/loopi_chip_background</item>
+        <item name="android:textColor">@color/loopi_chip_text</item>
+        <item name="chipStrokeColor">@color/loopi_outline</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="android:textSize">12sp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">@dimen/loopi_radius_pill</item>
+        <item name="android:minHeight">@dimen/loopi_touch_target</item>
+    </style>
+</resources>

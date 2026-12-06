@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Primary Colors (Loopi) -->
+    <color name="loopi_green_lime">#8CD838</color>
+    <color name="loopi_green_primary">#5BBD36</color>
+    <color name="loopi_green_dark">#0E782B</color>
+    <color name="loopi_forest_text">#0B3014</color>
+    <color name="loopi_swoosh_accent">#82D135</color>
+    
+    <!-- Backgrounds & Pastels -->
+    <color name="loopi_bg_mint">#EDF9E4</color>
+    <color name="loopi_bg_hill">#B1DC8D</color>
+    <color name="loopi_surface_white">#FFFFFF</color>
+</resources>

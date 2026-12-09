@@ -74,6 +74,7 @@ final class AccountLocalDataCleaner {
         }
         ChatUiState.clearAccountState(target, project, uid);
         GroupMemberPreferences.clearAccountState(target, project, uid);
+        SavedAccountsStore.removeByUid(target, app, uid);
         target.getSharedPreferences("email_verification_resend_v1", Context.MODE_PRIVATE)
                 .edit().remove("sent_at_" + uid).commit();
         // Files are UUIDs in a shared directory. Keep anything referenced by any other preferences,

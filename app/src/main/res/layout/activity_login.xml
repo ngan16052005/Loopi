@@ -75,6 +75,78 @@
                     android:textColor="@color/fb_text_secondary"
                     android:textSize="13.5sp" />
 
+                <!-- Saved Accounts 1-Tap Quick Login Section (visible when >= 1 saved account exists) -->
+                <LinearLayout
+                    android:id="@+id/layoutSavedAccountsSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/TextAppearance.Loopi.Label"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/login_quick_section_title"
+                            android:textColor="@color/fb_text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            style="@style/TextAppearance.Loopi.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/login_quick_section_hint"
+                            android:textColor="@color/loopi_primary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/containerSavedAccounts"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/fb_circle_btn"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            style="@style/TextAppearance.Loopi.Caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="10dp"
+                            android:text="@string/login_other_account_divider"
+                            android:textColor="@color/fb_text_secondary"
+                            android:textSize="12sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/fb_circle_btn"
+                            android:importantForAccessibility="no" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <TextView
                     style="@style/TextAppearance.Loopi.Label"
                     android:layout_width="match_parent"
@@ -158,6 +230,21 @@
                         android:src="@drawable/cs_ic_eye"
                         app:tint="@color/fb_text_secondary" />
                 </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatCheckBox
+                    android:id="@+id/cbRememberAccount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:checked="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:minHeight="48dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/login_remember_account"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp"
+                    app:buttonTint="@color/loopi_primary" />
 
                 <TextView
                     android:id="@+id/tvAuthError"

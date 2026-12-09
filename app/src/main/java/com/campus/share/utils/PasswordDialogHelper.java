@@ -35,6 +35,7 @@ import com.campus.share.ui.common.LoopiDialogs;
 import com.campus.share.auth.AuthErrorMessages;
 import com.campus.share.auth.AuthPolicy;
 import com.campus.share.auth.FirebaseAuthGateway;
+import com.campus.share.auth.SavedAccountsStore;
 import com.campus.share.databinding.DialogChangePasswordBinding;
 import com.campus.share.ui.auth.LoginActivity;
 import com.google.android.gms.tasks.Task;
@@ -72,6 +73,7 @@ public final class PasswordDialogHelper {
     public static class ChangePasswordState extends ViewModel {
         Task<Void> request;
         String feedback;
+        String pendingNewPassword;
     }
 
     public static class ChangePasswordDialog extends DialogFragment {
@@ -158,6 +160,7 @@ public final class PasswordDialogHelper {
             }
             hideSoftKeyboard(binding.getRoot());
             state.feedback = null;
+            state.pendingNewPassword = newPassword;
             binding.tvPasswordError.setVisibility(View.GONE);
             state.request = auth.changePassword(oldPassword, newPassword);
             setBusy(true);
@@ -192,8 +195,14 @@ public final class PasswordDialogHelper {
                 observing = false;
                 if (!isAdded() || binding == null || state.request != request) return;
                 state.request = null;
+                String updatedPassword = state.pendingNewPassword;
+                state.pendingNewPassword = null;
                 setBusy(false);
                 if (task.isSuccessful()) {
+                    if (updatedPassword != null && !updatedPassword.isEmpty()) {
+                        SavedAccountsStore.updatePasswordIfSaved(
+                                requireContext(), auth.getCurrentUser(), updatedPassword);
+                    }
                     binding.etOldPassword.setText("");
                     binding.etNewPassword.setText("");
                     binding.etConfirmNewPassword.setText("");

@@ -1,5 +1,6 @@
 package com.campus.share.ui.auth;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -11,25 +12,35 @@ import android.text.InputType;
 import android.text.TextWatcher;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
 import com.campus.share.MainActivity;
 import com.campus.share.R;
 import com.campus.share.auth.AuthErrorMessages;
 import com.campus.share.auth.FirebaseAuthGateway;
 import com.campus.share.auth.GoogleSignInHelper;
+import com.campus.share.auth.SavedAccountsStore;
 import com.campus.share.data.MockDataRepository;
 import com.campus.share.databinding.ActivityLoginBinding;
+import com.campus.share.databinding.ItemSavedAccountBinding;
 import com.campus.share.ui.splash.LaunchRoutePolicy;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuthException;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseUser;
 
-/** Real account authentication with optional Guest marketplace browsing. */
+import java.util.List;
+
+/** Real account authentication with 1-tap Saved Account quick login and Guest marketplace browsing. */
 public class LoginActivity extends AppCompatActivity {
     private ActivityLoginBinding binding;
     private FirebaseAuthGateway auth;
@@ -43,6 +54,19 @@ public class LoginActivity extends AppCompatActivity {
     public static class LoginState extends ViewModel {
         Task<AuthResult> request;
         String feedback;
+        String pendingEmail;
+        String pendingPassword;
+        boolean pendingRemember;
+        boolean pendingGoogle;
+        boolean pendingQuickLogin;
+
+        void clearPendingSecrets() {
+            pendingEmail = null;
+            pendingPassword = null;
+            pendingRemember = false;
+            pendingGoogle = false;
+            pendingQuickLogin = false;
+        }
     }
 
     @Override
@@ -85,11 +109,13 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         });
+        renderSavedAccounts();
     }
 
     @Override
     protected void onStart() {
         super.onStart();
+        renderSavedAccounts();
         if (state.feedback != null) showFeedback(state.feedback);
         if (state.request != null) {
             setBusy(true);
@@ -119,13 +145,93 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    private void signIn() {
+    private void renderSavedAccounts() {
+        if (binding == null) return;
+        List<SavedAccountsStore.SavedAccount> saved = SavedAccountsStore.list(this);
+        binding.containerSavedAccounts.removeAllViews();
+        if (saved.isEmpty()) {
+            binding.layoutSavedAccountsSection.setVisibility(View.GONE);
+            return;
+        }
+        binding.layoutSavedAccountsSection.setVisibility(View.VISIBLE);
+        boolean busy = state.request != null || requestingGoogleCredential;
+        for (SavedAccountsStore.SavedAccount account : saved) {
+            ItemSavedAccountBinding row = ItemSavedAccountBinding.inflate(
+                    getLayoutInflater(), binding.containerSavedAccounts, false);
+            row.tvSavedDisplayName.setText(account.getDisplayName());
+            row.tvSavedEmail.setText(account.getEmail());
+            row.tvSavedAvatarInitials.setText(account.getInitials());
+            if (account.isGoogle()) {
+                row.tvSavedMethodBadge.setText(R.string.login_badge_google);
+            } else if (account.hasQuickPassword()) {
+                row.tvSavedMethodBadge.setText(R.string.login_badge_one_tap);
+            } else {
+                row.tvSavedMethodBadge.setText(R.string.login_badge_email_only);
+            }
+
+            if (!account.getAvatarUri().isEmpty()) {
+                row.ivSavedAvatar.setVisibility(View.VISIBLE);
+                Glide.with(this)
+                        .load(account.getAvatarUri())
+                        .circleCrop()
+                        .into(row.ivSavedAvatar);
+            } else {
+                row.ivSavedAvatar.setVisibility(View.GONE);
+            }
+
+            row.rowSavedAccount.setEnabled(!busy);
+            row.rowSavedAccount.setAlpha(busy ? 0.6f : 1.0f);
+            row.btnRemoveSavedAccount.setEnabled(!busy);
+            row.rowSavedAccount.setOnClickListener(v -> onSavedAccountClicked(account));
+            row.btnRemoveSavedAccount.setOnClickListener(v -> {
+                if (state.request != null || requestingGoogleCredential) return;
+                SavedAccountsStore.removeByEmail(this, account.getEmail());
+                renderSavedAccounts();
+                Toast.makeText(this, "Đã xóa tài khoản khỏi danh sách đăng nhập nhanh",
+                        Toast.LENGTH_SHORT).show();
+            });
+            binding.containerSavedAccounts.addView(row.getRoot());
+        }
+    }
+
+    private void onSavedAccountClicked(SavedAccountsStore.SavedAccount account) {
         if (state.request != null || requestingGoogleCredential || navigating) return;
+        clearValidationStates();
+        if (account.isGoogle()) {
+            binding.cbRememberAccount.setChecked(true);
+            signInWithGoogle();
+            return;
+        }
+        binding.etEmail.setText(account.getEmail());
+        binding.etEmail.setSelection(binding.etEmail.length());
+        binding.cbRememberAccount.setChecked(true);
+        if (account.hasQuickPassword()) {
+            String savedPassword = SavedAccountsStore.decryptPassword(this, account.getEmail());
+            if (!savedPassword.isEmpty()) {
+                startEmailSignIn(account.getEmail(), savedPassword, true, true);
+                return;
+            }
+            renderSavedAccounts();
+        }
+        binding.etPassword.setText("");
+        binding.etPassword.requestFocus();
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null) imm.showSoftInput(binding.etPassword, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    private void clearValidationStates() {
         state.feedback = null;
         binding.tvAuthError.setVisibility(View.GONE);
+        binding.etEmail.setError(null);
+        binding.etPassword.setError(null);
         binding.etEmail.setActivated(false);
         binding.etPassword.setActivated(false);
         binding.layoutPasswordField.setActivated(false);
+    }
+
+    private void signIn() {
+        if (state.request != null || requestingGoogleCredential || navigating) return;
+        clearValidationStates();
         String email = binding.etEmail.getText().toString().trim();
         String password = binding.etPassword.getText().toString();
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
@@ -141,6 +247,15 @@ public class LoginActivity extends AppCompatActivity {
             binding.etPassword.requestFocus();
             return;
         }
+        startEmailSignIn(email, password, binding.cbRememberAccount.isChecked(), false);
+    }
+
+    private void startEmailSignIn(String email, String password, boolean remember, boolean quickLogin) {
+        state.pendingEmail = email;
+        state.pendingPassword = remember ? password : null;
+        state.pendingRemember = remember;
+        state.pendingGoogle = false;
+        state.pendingQuickLogin = quickLogin;
         setBusy(true);
         state.request = auth.signIn(email, password);
         observeSignIn();
@@ -148,8 +263,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void signInWithGoogle() {
         if (state.request != null || requestingGoogleCredential || navigating) return;
-        state.feedback = null;
-        binding.tvAuthError.setVisibility(View.GONE);
+        clearValidationStates();
         String webClientId = GoogleSignInHelper.resolveWebClientId(this);
         if (webClientId.isEmpty()) {
             state.feedback = AuthErrorMessages.forCode(
@@ -160,6 +274,9 @@ public class LoginActivity extends AppCompatActivity {
         if (googleSignal != null) googleSignal.cancel();
         googleSignal = new CancellationSignal();
         requestingGoogleCredential = true;
+        state.clearPendingSecrets();
+        state.pendingRemember = binding.cbRememberAccount.isChecked();
+        state.pendingGoogle = true;
         setBusy(true);
         GoogleSignInHelper.requestIdToken(this, webClientId, googleSignal,
                 new GoogleSignInHelper.TokenCallback() {
@@ -174,6 +291,7 @@ public class LoginActivity extends AppCompatActivity {
                     @Override
                     public void onCancelled() {
                         requestingGoogleCredential = false;
+                        state.clearPendingSecrets();
                         if (isFinishing() || isDestroyed()) return;
                         setBusy(false);
                     }
@@ -181,6 +299,7 @@ public class LoginActivity extends AppCompatActivity {
                     @Override
                     public void onError(String authErrorCode) {
                         requestingGoogleCredential = false;
+                        state.clearPendingSecrets();
                         if (isFinishing() || isDestroyed()) return;
                         setBusy(false);
                         state.feedback = AuthErrorMessages.forCode(
@@ -198,17 +317,53 @@ public class LoginActivity extends AppCompatActivity {
             observing = false;
             if (isFinishing() || isDestroyed() || state.request != request) return;
             state.request = null;
+            String attemptedEmail = state.pendingEmail;
+            String passwordToSave = state.pendingPassword;
+            boolean shouldRemember = state.pendingRemember;
+            boolean wasGoogle = state.pendingGoogle;
+            boolean wasQuickLogin = state.pendingQuickLogin;
+            state.clearPendingSecrets();
             setBusy(false);
-            if (task.isSuccessful() && auth.getCurrentUser() != null && task.getResult() != null
-                    && task.getResult().getUser() != null && auth.getCurrentUser().getUid()
+
+            FirebaseUser current = auth.getCurrentUser();
+            if (task.isSuccessful() && current != null && task.getResult() != null
+                    && task.getResult().getUser() != null && current.getUid()
                     .equals(task.getResult().getUser().getUid())) {
+                if (wasGoogle) {
+                    if (shouldRemember) {
+                        SavedAccountsStore.saveGoogleAccount(this, current);
+                    }
+                } else if (shouldRemember && passwordToSave != null && !passwordToSave.isEmpty()) {
+                    SavedAccountsStore.savePasswordAccount(this, current, attemptedEmail, passwordToSave);
+                } else if (!shouldRemember && attemptedEmail != null && !attemptedEmail.isEmpty()) {
+                    SavedAccountsStore.removeByEmail(this, attemptedEmail);
+                }
                 binding.etPassword.setText("");
                 openAccount();
             } else {
-                state.feedback = FirebaseAuthGateway.errorMessage(task.getException(), AuthErrorMessages.Operation.SIGN_IN);
+                Exception error = task.getException();
+                if (wasQuickLogin && attemptedEmail != null && isInvalidPasswordError(error)) {
+                    SavedAccountsStore.clearBrokenPassword(this, attemptedEmail);
+                    renderSavedAccounts();
+                    binding.etEmail.setText(attemptedEmail);
+                    binding.etPassword.setText("");
+                    binding.etPassword.requestFocus();
+                    state.feedback = "Mật khẩu đã lưu không còn hiệu lực. Vui lòng nhập mật khẩu mới để cập nhật.";
+                } else {
+                    state.feedback = FirebaseAuthGateway.errorMessage(error, AuthErrorMessages.Operation.SIGN_IN);
+                }
                 showFeedback(state.feedback);
             }
         });
+    }
+
+    private static boolean isInvalidPasswordError(Exception error) {
+        if (error instanceof FirebaseAuthInvalidCredentialsException) return true;
+        if (error instanceof FirebaseAuthException) {
+            String code = ((FirebaseAuthException) error).getErrorCode();
+            return "ERROR_WRONG_PASSWORD".equals(code) || "ERROR_INVALID_CREDENTIAL".equals(code);
+        }
+        return false;
     }
 
     private void setBusy(boolean value) {
@@ -223,11 +378,20 @@ public class LoginActivity extends AppCompatActivity {
         binding.etEmail.setEnabled(!value);
         binding.etPassword.setEnabled(!value);
         binding.ivPasswordToggle.setEnabled(!value);
+        binding.cbRememberAccount.setEnabled(!value);
         binding.tvForgotPassword.setEnabled(!value);
         binding.tvSignUp.setEnabled(!value);
         binding.tvSignUp.setAlpha(value ? .6f : 1f);
         binding.btnExploreDemo.setEnabled(!value);
         binding.btnExploreDemo.setAlpha(value ? .6f : 1f);
+        int childCount = binding.containerSavedAccounts.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View row = binding.containerSavedAccounts.getChildAt(i);
+            row.setEnabled(!value);
+            row.setAlpha(value ? 0.6f : 1.0f);
+            View removeBtn = row.findViewById(R.id.btnRemoveSavedAccount);
+            if (removeBtn != null) removeBtn.setEnabled(!value);
+        }
     }
 
     private void showFeedback(String message) {

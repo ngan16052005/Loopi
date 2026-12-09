@@ -13,4 +13,12 @@
     <string name="auth_forgot_toolbar_title">Khôi phục tài khoản</string>
     <string name="auth_account_center_title">Trung tâm tài khoản</string>
     <string name="auth_confirm_password_hint">Nhập lại mật khẩu</string>
+    <string name="login_remember_account">Lưu thông tin đăng nhập cho lần sau</string>
+    <string name="login_quick_section_title">Đăng nhập nhanh</string>
+    <string name="login_quick_section_hint">Chạm để vào ngay</string>
+    <string name="login_other_account_divider">Hoặc dùng tài khoản khác</string>
+    <string name="login_remove_saved_account">Xóa tài khoản đã lưu</string>
+    <string name="login_badge_one_tap">1 chạm</string>
+    <string name="login_badge_google">Google</string>
+    <string name="login_badge_email_only">Điền nhanh</string>
 </resources>

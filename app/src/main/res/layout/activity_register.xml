@@ -212,12 +212,27 @@
                         app:tint="@color/fb_text_secondary" />
                 </LinearLayout>
 
+                <androidx.appcompat.widget.AppCompatCheckBox
+                    android:id="@+id/cbRememberRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:checked="true"
+                    android:fontFamily="@font/be_vietnam_pro"
+                    android:minHeight="48dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="4dp"
+                    android:text="@string/login_remember_account"
+                    android:textColor="@color/fb_text_primary"
+                    android:textSize="13.5sp"
+                    app:buttonTint="@color/loopi_primary" />
+
                 <TextView
                     android:id="@+id/tvTerms"
                     style="@style/TextAppearance.Loopi.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
                     android:text="Khi tạo tài khoản, bạn đồng ý với quy định cộng đồng Loopi. Sau khi đăng ký, hãy xác minh email để bảo vệ tài khoản."
                     android:textColor="@color/fb_text_secondary" />

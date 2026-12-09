@@ -22,6 +22,7 @@ import com.campus.share.auth.AuthErrorMessages;
 import com.campus.share.auth.AuthPolicy;
 import com.campus.share.auth.FirebaseAuthGateway;
 import com.campus.share.auth.GoogleSignInHelper;
+import com.campus.share.auth.SavedAccountsStore;
 import com.campus.share.databinding.ActivityRegisterBinding;
 import com.campus.share.ui.common.LoopiLegalDialogFragment;
 import com.campus.share.ui.splash.LaunchRoutePolicy;
@@ -43,6 +44,17 @@ public class RegisterActivity extends AppCompatActivity {
         Task<AuthResult> request;
         String feedback;
         boolean sendVerificationAfterSuccess;
+        String pendingEmail;
+        String pendingPassword;
+        boolean pendingRemember;
+        boolean pendingGoogle;
+
+        void clearPendingSecrets() {
+            pendingEmail = null;
+            pendingPassword = null;
+            pendingRemember = false;
+            pendingGoogle = false;
+        }
     }
 
     @Override
@@ -140,6 +152,10 @@ public class RegisterActivity extends AppCompatActivity {
         }
         setBusy(true);
         state.sendVerificationAfterSuccess = true;
+        state.pendingEmail = email;
+        state.pendingRemember = binding.cbRememberRegister.isChecked();
+        state.pendingPassword = state.pendingRemember ? password : null;
+        state.pendingGoogle = false;
         state.request = auth.register(email, password);
         observeRegistration();
     }
@@ -157,6 +173,9 @@ public class RegisterActivity extends AppCompatActivity {
         if (googleSignal != null) googleSignal.cancel();
         googleSignal = new CancellationSignal();
         requestingGoogleCredential = true;
+        state.clearPendingSecrets();
+        state.pendingRemember = binding.cbRememberRegister.isChecked();
+        state.pendingGoogle = true;
         setBusy(true);
         GoogleSignInHelper.requestIdToken(this, webClientId, googleSignal,
                 new GoogleSignInHelper.TokenCallback() {
@@ -172,6 +191,7 @@ public class RegisterActivity extends AppCompatActivity {
                     @Override
                     public void onCancelled() {
                         requestingGoogleCredential = false;
+                        state.clearPendingSecrets();
                         if (isFinishing() || isDestroyed()) return;
                         setBusy(false);
                     }
@@ -179,6 +199,7 @@ public class RegisterActivity extends AppCompatActivity {
                     @Override
                     public void onError(String authErrorCode) {
                         requestingGoogleCredential = false;
+                        state.clearPendingSecrets();
                         if (isFinishing() || isDestroyed()) return;
                         setBusy(false);
                         showFeedback(AuthErrorMessages.forCode(
@@ -195,6 +216,11 @@ public class RegisterActivity extends AppCompatActivity {
             observing = false;
             if (isFinishing() || isDestroyed() || state.request != request) return;
             state.request = null;
+            String attemptedEmail = state.pendingEmail;
+            String passwordToSave = state.pendingPassword;
+            boolean shouldRemember = state.pendingRemember;
+            boolean wasGoogle = state.pendingGoogle;
+            state.clearPendingSecrets();
             setBusy(false);
             if (!task.isSuccessful()) {
                 AuthErrorMessages.Operation op = state.sendVerificationAfterSuccess
@@ -209,6 +235,13 @@ public class RegisterActivity extends AppCompatActivity {
                 state.feedback = "Phiên đăng nhập đã thay đổi. Vui lòng đăng nhập lại.";
                 showFeedback(state.feedback);
                 return;
+            }
+            if (shouldRemember) {
+                if (wasGoogle) {
+                    SavedAccountsStore.saveGoogleAccount(this, user);
+                } else if (passwordToSave != null && !passwordToSave.isEmpty()) {
+                    SavedAccountsStore.savePasswordAccount(this, user, attemptedEmail, passwordToSave);
+                }
             }
             binding.etPassword.setText("");
             binding.etConfirmPassword.setText("");
@@ -240,6 +273,7 @@ public class RegisterActivity extends AppCompatActivity {
         binding.etConfirmPassword.setEnabled(!busy);
         binding.ivPasswordToggle.setEnabled(!busy);
         binding.ivConfirmPasswordToggle.setEnabled(!busy);
+        binding.cbRememberRegister.setEnabled(!busy);
         binding.btnRegisterLegal.setEnabled(!busy);
         binding.tvLogin.setEnabled(!busy);
     }

@@ -69,6 +69,7 @@ import com.campus.share.ui.admin.AdminModerationActivity;
 import com.campus.share.ui.auth.LoginActivity;
 import com.campus.share.ui.auth.AccountStatusActivity;
 import com.campus.share.auth.FirebaseAuthGateway;
+import com.campus.share.auth.SavedAccountsStore;
 import com.campus.share.ui.chat.ChatDetailActivity;
 import com.campus.share.ui.common.LoopiBottomSheets;
 import com.campus.share.ui.notification.NotificationCenterActivity;
@@ -299,27 +300,50 @@ public class SettingFragment extends Fragment {
                         + appVersion()));
         binding.tvAccountVersion.setText(appVersion());
         binding.btnLogoutAccount.setOnClickListener(v -> {
-            boolean guest = currentFirebaseUid().isEmpty();
-            if (guest) {
+            FirebaseAuthGateway gateway = new FirebaseAuthGateway(requireContext());
+            FirebaseUser currentUser = gateway.getCurrentUser();
+            if (currentUser == null) {
                 startActivity(new Intent(requireContext(), LoginActivity.class));
                 return;
             }
-            showAccountDialog(LoopiDialogs.builder(requireContext())
-                    .setTitle("Đăng xuất tài khoản?")
-                    .setMessage("Bạn sẽ đăng xuất khỏi tài khoản Loopi hiện tại trên thiết bị này.")
-                    .setPositiveButton("Đăng xuất", (d, w) -> {
-                        new FirebaseAuthGateway(requireContext()).signOut();
-                        Intent intent = new Intent(requireContext(), LoginActivity.class);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                    })
-                    .setNegativeButton("Hủy", null).create());
+            String displayName = accountProfile != null && !accountProfile.getDisplayName().isEmpty()
+                    ? accountProfile.getDisplayName()
+                    : (binding.tvHeaderUserName.getText() == null ? "" : binding.tvHeaderUserName.getText().toString());
+            boolean alreadySaved = currentUser.getEmail() != null
+                    && SavedAccountsStore.isSaved(requireContext(), currentUser.getEmail());
+            if (alreadySaved) {
+                SavedAccountsStore.syncProfileMetadataIfSaved(
+                        requireContext(), currentUser.getUid(), currentUser.getEmail(), displayName, selectedAvatarUri);
+                showAccountDialog(LoopiDialogs.builder(requireContext())
+                        .setTitle("Đăng xuất tài khoản?")
+                        .setMessage("Tài khoản của bạn đã được lưu trên thiết bị này để đăng nhập nhanh cho lần sau.")
+                        .setPositiveButton("Đăng xuất", (d, w) -> performSignOut(gateway))
+                        .setNegativeButton("Hủy", null).create());
+            } else {
+                showAccountDialog(LoopiDialogs.builder(requireContext())
+                        .setTitle("Lưu thông tin trước khi đăng xuất?")
+                        .setMessage("Lưu tài khoản này trên thiết bị để lần sau mở ứng dụng có thể chọn đăng nhập nhanh ngay.")
+                        .setPositiveButton("Lưu & Đăng xuất", (d, w) -> {
+                            SavedAccountsStore.saveEmailShortcut(
+                                    requireContext(), currentUser, displayName, selectedAvatarUri);
+                            performSignOut(gateway);
+                        })
+                        .setNeutralButton("Đăng xuất", (d, w) -> performSignOut(gateway))
+                        .setNegativeButton("Hủy", null).create());
+            }
         });
 
         loadUserProfileHeader();
         refreshMyPosts();
         refreshAdminPanel();
         cleanupRetiredPhotos(false);
+    }
+
+    private void performSignOut(FirebaseAuthGateway gateway) {
+        gateway.signOut();
+        Intent intent = new Intent(requireContext(), LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
     }
 
     private void showMyPosts() {
@@ -804,6 +828,8 @@ public class SettingFragment extends Fragment {
                 if ((selectedAvatarUri == null || selectedAvatarUri.isEmpty()) && pub.hasAvatar()) {
                     selectedAvatarUri = pub.getAvatarUrl();
                     applySettingAvatar(selectedAvatarUri);
+                    SavedAccountsStore.syncProfileMetadataIfSaved(
+                            requireContext(), uidForBadge, user.getEmail(), name, selectedAvatarUri);
                 }
             });
         }
@@ -827,6 +853,10 @@ public class SettingFragment extends Fragment {
                 : (unread == 0 ? "Thông báo" : "Thông báo, " + unread + " chưa đọc"));
         selectedAvatarUri = local ? "" : ProfileAvatarStore.get(requireContext());
         applySettingAvatar(selectedAvatarUri);
+        if (!local && user != null) {
+            SavedAccountsStore.syncProfileMetadataIfSaved(
+                    requireContext(), user.getUid(), user.getEmail(), name, selectedAvatarUri);
+        }
     }
 
     private void applySettingAvatar(@Nullable String avatarSource) {
